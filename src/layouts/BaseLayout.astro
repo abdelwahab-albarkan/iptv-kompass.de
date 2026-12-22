@@ -174,17 +174,6 @@ const footerColumns = [
   <body>
     <a href="#hauptinhalt" class="skip-link">Direkt zum Inhalt springen</a>
 
-    {!SITE.allowIndexing && (
-      <div class="staging-banner">
-        <div class="container">
-          <span>
-            <strong>Vorab-Entwurf:</strong> Suchmaschinen-Indexierung ist deaktiviert (<code>noindex, nofollow</code>).
-          </span>
-          <span>Datenstand: {SITE.lastVerifiedDe}</span>
-        </div>
-      </div>
-    )}
-
     <header class="site-header">
       <div class="container header-inner">
         <a href="/" class="brand-link" aria-label={`${SITE.name}, Startseite`}>
