@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.claude/
+assets-masters/
+images germany/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db

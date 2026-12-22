@@ -1,0 +1,170 @@
+---
+import CinemaReel from './CinemaReel.astro';
+import { movieItems, seriesItems, syncedDe } from '../utils/catalog';
+---
+
+<section class="catalog" id="tmdb-katalog" aria-labelledby="tmdb-katalog-heading">
+  <div class="container catalog-head">
+    <div>
+      <h2 id="tmdb-katalog-heading">Diese Woche im Trend</h2>
+      <p>Die meistgefragten Serien und Filme, jeweils mit der legalen Plattform für Deutschland. Stand: {syncedDe}.</p>
+    </div>
+    <button type="button" class="btn btn-ghost btn-small motion-toggle" data-reel-pause aria-pressed="false">Laufband anhalten</button>
+  </div>
+
+  <CinemaReel title="Serien" items={seriesItems} format="still" speed={34} />
+  <CinemaReel title="Filme" items={movieItems} format="poster" speed={-26} />
+
+  <p class="container catalog-source">
+    Titel, Bilder und Bewertungen: TMDB, Plattformdaten: JustWatch. Alle Bilder liegen auf unserem Server, Ihr Browser ruft
+    keine Drittanbieter auf. Dieses Produkt nutzt die TMDB API, wird jedoch nicht von TMDB unterstützt oder zertifiziert.
+  </p>
+</section>
+
+<script>
+  const pauseBtn = document.querySelector<HTMLButtonElement>('[data-reel-pause]');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let userPaused = false;
+  const wakeAll: (() => void)[] = [];
+
+  const initReels = () => {
+    document.querySelectorAll<HTMLElement>('[data-reel]').forEach((reel) => {
+      const view = reel.querySelector<HTMLElement>('.reel-window')!;
+      const track = reel.querySelector<HTMLElement>('.reel-track')!;
+      const stepButtons = reel.querySelectorAll<HTMLButtonElement>('[data-step]');
+      const cardWidth = () => track.firstElementChild!.getBoundingClientRect().width;
+
+      if (reducedMotion) {
+        stepButtons.forEach((btn) =>
+          btn.addEventListener('click', () => view.scrollBy({ left: Number(btn.dataset.step) * cardWidth() * 2 }))
+        );
+        return;
+      }
+
+      // A second, hidden set of cards makes the loop seamless
+      for (const card of [...track.children]) {
+        const copy = card.cloneNode(true) as HTMLElement;
+        copy.setAttribute('aria-hidden', 'true');
+        track.append(copy);
+      }
+      view.scrollLeft = 0;
+      view.removeAttribute('tabindex');
+      reel.classList.add('is-moving');
+
+      // One loop lasts LOOP ms at rate 1; the rate alone sets speed and direction
+      const LOOP = 100_000;
+      const loopWidth = () => track.scrollWidth / 2;
+      const cruise = () => (Number(reel.dataset.speed) * (LOOP / 1000)) / loopWidth();
+      const run = track.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-50%)' }], {
+        duration: LOOP,
+        iterations: Infinity,
+      });
+      run.currentTime = LOOP * 1000; // far from zero, so it can travel either way
+      run.playbackRate = 0;
+
+      let hovered = false;
+      let visible = false;
+      let drag: { x: number; time: number; at: number; velocity: number } | null = null;
+      let pendingStep = 0; // ms of loop time still to travel after an arrow click
+      let frame = 0;
+      let rate = 0;
+
+      const shift = (ms: number) => {
+        run.currentTime = Number(run.currentTime) + ms;
+      };
+
+      // Speed changes ease in and out, so the strip glides to a stop like a camera dolly
+      const tick = () => {
+        frame = 0;
+        if (drag) return;
+        const target = userPaused || hovered || !visible ? 0 : cruise();
+        rate += (target - rate) * 0.07;
+        if (Math.abs(target - rate) < 0.004) rate = target;
+        if (run.playbackRate !== rate) run.playbackRate = rate;
+        if (pendingStep) {
+          const part = Math.abs(pendingStep) < 6 ? pendingStep : pendingStep * 0.12;
+          shift(part);
+          pendingStep -= part;
+        }
+        if (rate !== target || pendingStep) wake();
+      };
+      const wake = () => {
+        if (!frame) frame = requestAnimationFrame(tick);
+      };
+      wakeAll.push(wake);
+
+      stepButtons.forEach((btn) =>
+        btn.addEventListener('click', () => {
+          pendingStep += (Number(btn.dataset.step) * cardWidth() * 2 * LOOP) / loopWidth();
+          wake();
+        })
+      );
+
+      view.addEventListener('pointerenter', (event) => {
+        if (event.pointerType !== 'mouse') return;
+        hovered = true;
+        wake();
+      });
+      view.addEventListener('pointerleave', () => {
+        hovered = false;
+        wake();
+      });
+
+      view.addEventListener('pointerdown', (event) => {
+        if (drag || event.button !== 0) return;
+        pendingStep = 0;
+        rate = run.playbackRate = 0;
+        drag = { x: event.clientX, time: Number(run.currentTime), at: event.timeStamp, velocity: 0 };
+        view.setPointerCapture(event.pointerId);
+        view.classList.add('is-dragging');
+      });
+      view.addEventListener('pointermove', (event) => {
+        if (!drag) return;
+        const before = Number(run.currentTime);
+        run.currentTime = drag.time - ((event.clientX - drag.x) * LOOP) / loopWidth();
+        const elapsed = Math.max(event.timeStamp - drag.at, 1);
+        drag.velocity = (Number(run.currentTime) - before) / elapsed;
+        drag.at = event.timeStamp;
+      });
+      const release = () => {
+        if (!drag) return;
+        rate = Math.max(-60, Math.min(60, drag.velocity)); // keeps rolling with the momentum of the swipe
+        drag = null;
+        view.classList.remove('is-dragging');
+        wake();
+      };
+      view.addEventListener('pointerup', release);
+      view.addEventListener('pointercancel', release);
+
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        wake();
+      }).observe(view);
+    });
+  };
+
+  // Defer marquee cloning & animation until catalog enters viewport (0ms initial TBT)
+  const catalogEl = document.getElementById('tmdb-katalog');
+  if (catalogEl && 'IntersectionObserver' in window) {
+    const bootObs = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          bootObs.disconnect();
+          initReels();
+        }
+      },
+      { rootMargin: '0px' }
+    );
+    bootObs.observe(catalogEl);
+  } else {
+    initReels();
+  }
+
+  if (pauseBtn && reducedMotion) pauseBtn.hidden = true;
+  pauseBtn?.addEventListener('click', () => {
+    userPaused = !userPaused;
+    pauseBtn.setAttribute('aria-pressed', String(userPaused));
+    pauseBtn.textContent = userPaused ? 'Laufband starten' : 'Laufband anhalten';
+    wakeAll.forEach((wake) => wake());
+  });
+</script>

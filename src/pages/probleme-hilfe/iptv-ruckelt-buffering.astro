@@ -1,0 +1,143 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageFigure from '../../components/PageFigure.astro';
+import QuickAnswer from '../../components/QuickAnswer.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import { SITE } from '../../config/site';
+import { buildFaqSchema, buildHowToSchema, GERMAN_IPTV_ENTITIES } from '../../utils/seo';
+
+const diagSteps = [
+  { name: 'Anbieter-Störung per Mobilfunk ausschließen', text: 'Testen Sie die TV-App auf dem Smartphone ohne WLAN. Läuft der Stream dort flüssig, liegt die Ursache im Heimnetz oder TV.' },
+  { name: 'Ladekreis vs. 50-Hz-Ruckler unterscheiden', text: 'Ohne Ladekreis deutet konstantes Zucken auf 60 Hz statt 50 Hz hin.' },
+  { name: 'Geschwindigkeit direkt am TV-Standort messen', text: 'Prüfen Sie den realen Durchsatz am Fernseher gegen den Bandbreiten-Rechner.' },
+  { name: 'Cache leeren und echten Kaltstart durchführen', text: 'Router, TV und Stick 60 Sekunden vollständig vom Strom trennen und den App-Cache leeren.' },
+  { name: 'HDCP-Reset bei schwarzem Bildschirm', text: 'HDMI-Kabel direkt am TV anschließen, kurz abziehen und nach Strom-Reset erneut verbinden.' },
+  { name: 'Tonausgabe auf PCM / Stereo umstellen', text: 'Behebt stumme HD-Sender bei nicht unterstützten AC-3 / Dolby-5.1-Tonspuren.' },
+  { name: '5-GHz-WLAN, LAN und FRITZ!Box-Priorisierung aktivieren', text: 'Wechseln Sie weg von 2,4-GHz-WLAN oder Powerline und priorisieren Sie das TV-Gerät im Router.' },
+];
+
+const faqs = [
+  {
+    question: 'Warum zeigt mein Fernseher bei IPTV einen schwarzen Bildschirm, aber Ton läuft weiter (oder umgekehrt)?',
+    answer:
+      'Ein schwarzer Bildschirm mit Ton deutet meist auf einen fehlgeschlagenen HDCP-Kopierschutz-Handshake am HDMI-Kabel oder einen fehlerhaften Video-Cache der App hin. Ziehen Sie das HDMI-Kabel kurz ab, nehmen Sie TV und Stick für 30 Sekunden vom Strom und testen Sie ein anderes HDMI-Kabel.',
+  },
+  {
+    question: 'Was hilft, wenn bei einzelnen Sendern gar kein Ton zu hören ist?',
+    answer:
+      'Einige HD-Sender liefern Dolby Digital (AC-3 / 5.1) statt Stereo. Kann ein älterer Fernseher oder eine Soundbar das Format nicht dekodieren, bleibt der Ton stumm. Stellen Sie in den Audio-Einstellungen Ihres Sticks oder Fernsehers die Tonausgabe testweise fest auf „Stereo / PCM“ um.',
+  },
+  {
+    question: 'Warum lädt mein IPTV am Abend (20:00–22:00 Uhr) schlecht, obwohl der Speedtest morgens gut war?',
+    answer:
+      'Abendliche Aussetzer deuten entweder auf eine überlastete Kabel-Segmentzelle, Peering-Engpässe Ihres Internetproviders oder voll ausgelastetes Nachbar-WLAN im 2,4-GHz-Band hin. Testen Sie abends direkt per LAN-Kabel und prüfen Sie alternativ einen neutralen DNS-Server (z. B. 1.1.1.1 oder 9.9.9.9).',
+  },
+];
+---
+
+<BaseLayout
+  title="IPTV ruckelt, hängt oder kein Ton? 7-Schritte-Diagnose"
+  description="IPTV funktioniert nicht richtig? Systematische 7-Schritte-Diagnose gegen Buffering, Ladekreise, schwarzen Bildschirm, fehlenden Ton & DS-Lite."
+  canonicalPath="/probleme-hilfe/iptv-ruckelt-buffering/"
+  ogImage="/images/brand/iptv-buffering-help-1536.webp"
+  breadcrumbs={[
+    { label: 'Startseite', href: '/' },
+    { label: 'Probleme & Hilfe', href: '/probleme-hilfe/' },
+    { label: 'Buffering, Bild & Ton beheben' },
+  ]}
+  articleType="TechArticle"
+  aboutEntities={[GERMAN_IPTV_ENTITIES.iptv, GERMAN_IPTV_ENTITIES.fritzbox, GERMAN_IPTV_ENTITIES.hdmi]}
+  schemaExtra={[
+    buildHowToSchema(
+      'IPTV-Störungen in 7 Schritten beheben (Buffering, schwarzes Bild, kein Ton)',
+      'Systematische Diagnose für ruckelndes Internet-TV, Ladekreise, HDCP-Bildfehler und fehlenden HD-Ton.',
+      diagSteps
+    ),
+    buildFaqSchema(faqs),
+  ]}
+>
+  <header class="page-header" slot="header">
+    <div class="page-header-text">
+      <h1>IPTV ruckelt &amp; Buffering beheben: Ladekreise, Bild- &amp; Tonfehler lösen</h1>
+      <p class="lead">
+        Ladekreise mitten im Tatort, schwarzer Bildschirm nach dem Umschalten oder fehlender Ton auf einzelnen HD-Sendern?
+        Mit diesen 7 strukturierten Prüfschritten grenzen Sie die Ursache in unter 10 Minuten eindeutig ein.
+      </p>
+      <ul class="page-meta">
+        <li>Akut-Diagnose</li>
+        <li>Stand: {SITE.lastVerifiedDe}</li>
+      </ul>
+    </div>
+    <PageFigure
+      src="/images/brand/iptv-buffering-help.png"
+      alt="Illustration: Frau prüft den Router, während der Fernseher einen Ladekreis zeigt"
+      caption="Schwarzes Bild, Ladekreise oder fehlender Ton lassen sich mit einer strukturierten 7-Schritte-Prüfung gezielt eingrenzen."
+      priority={true}
+    />
+  </header>
+
+  <QuickAnswer
+    summary="Bei IPTV-Ladekreisen zuerst per Smartphone im Mobilfunk testen, ob der Anbieter überhaupt gestört ist. Danach 60 Sekunden Kaltstart an Router & Stick durchführen, bei schwarzem Bild HDMI/HDCP zurücksetzen, bei fehlendem Ton auf PCM/Stereo wechseln und am Router 5-GHz-WLAN oder LAN samt Geräte-Priorisierung aktivieren."
+  />
+
+  <section class="content-section prose">
+    <h2>Die 7-Schritte-Diagnose in richtiger Reihenfolge</h2>
+    <ol>
+      <li><strong>Anbieter-Störung ausschließen:</strong> Prüfen Sie die TV-App kurz auf Ihrem Smartphone im Mobilfunknetz (WLAN am Handy aus). Läuft der Sender im Mobilfunk flüssig, liegt der Fehler garantiert in Ihrem Heimnetz oder am TV-Gerät — nicht beim TV-Anbieter.</li>
+      <li><strong>Ruckler-Typ trennen (Ladekreis vs. 50 Hz):</strong> Erscheint <em>kein</em> Ladekreis, aber Laufschriften ruckeln permanent? Dann ist es kein Bandbreitenproblem — folgen Sie unserem <a href="/probleme-hilfe/iptv-50hz-60hz-ruckelt/">50-Hz-/60-Hz-Guide</a>.</li>
+      <li><strong>Echte Geschwindigkeit direkt am TV prüfen:</strong> Viele Smart-TVs besitzen schwache WLAN-Chips oder nur 100-Mbit/s-LAN. Messen Sie am TV-Standort (z. B. per Browser-Speedtest oder App) und vergleichen Sie den Wert mit unserem <a href="/recht-wissen/bandbreite-datenverbrauch-rechner/">Bandbreiten-Rechner</a>.</li>
+      <li><strong>Cache leeren &amp; echter Kaltstart:</strong> Trennen Sie Fernseher, Streaming-Stick und Router für 60 Sekunden vollständig vom Stromnetz (nicht nur Standby). Auf Android TV / Fire TV zusätzlich unter <em>Einstellungen → Apps → [TV-App] → Cache leeren</em> ausführen.</li>
+      <li><strong>Schwarzer Bildschirm (HDCP-Reset):</strong> Wenn Menüs sichtbar sind, das Live-Bild aber schwarz bleibt, liegt fast immer ein HDCP-Kopierschutzfehler vor. HDMI-Kabel tauschen, direkt am Fernseher statt über alte AV-Receiver anschließen und Strom-Reset durchführen.</li>
+      <li><strong>Kein Ton auf HD-Sendern (PCM statt Dolby):</strong> Schalten Sie in den Audio-Einstellungen des Sticks/TVs von „Automatisch / Dolby Digital Plus“ testweise auf <strong>PCM / Stereo</strong> um. Das löst Tonprobleme an älteren TVs und Soundbars sofort.</li>
+      <li><strong>Heimnetz, DNS &amp; Router prüfen:</strong> Wechseln Sie auf 5-GHz-WLAN oder LAN, deaktivieren Sie testweise Powerline-Adapter und prüfen Sie unsere <a href="/probleme-hilfe/fritzbox-iptv-einstellungen/">FRITZ!Box-Optimierungen</a> (inkl. Priorisierung und neutralem DNS wie 1.1.1.1 / 9.9.9.9).</li>
+    </ol>
+  </section>
+
+  <section class="content-section">
+    <h2>Symptom-Schnellzuordnung</h2>
+    <div class="table-wrap" role="region" aria-label="Vergleichstabelle" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th>Symptom</th>
+            <th>Wahrscheinlichste Ursache</th>
+            <th>Sofort-Maßnahme</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Ladekreis alle paar Minuten</strong></td>
+            <td>Schwaches 2,4-GHz-WLAN, Powerline-Störung oder paralleler Download</td>
+            <td>5-GHz-WLAN / LAN nutzen, TV in der FRITZ!Box priorisieren</td>
+          </tr>
+          <tr>
+            <td><strong>Schwarzes Bild, Ton läuft</strong></td>
+            <td>HDCP-Handshake-Fehler oder abgestürzter Video-Decoder</td>
+            <td>Kaltstart (60 Sek. stromlos), anderes HDMI-Kabel testen</td>
+          </tr>
+          <tr>
+            <td><strong>Bild läuft, kein Ton</strong></td>
+            <td>AC-3 / Dolby-5.1-Spur nicht vom TV/Soundbar unterstützt</td>
+            <td>Tonausgabe auf PCM / Stereo umstellen</td>
+          </tr>
+          <tr>
+            <td><strong>Konstantes Mikroruckeln bei Sport</strong></td>
+            <td>60-Hz-Ausgabe statt europäischer 50-Hz-Bildrate</td>
+            <td><a href="/probleme-hilfe/iptv-50hz-60hz-ruckelt/">Ausgabe fest auf 50 Hz stellen</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <RelatedLinks
+    items={[
+      { href: '/probleme-hilfe/iptv-50hz-60hz-ruckelt/', title: '50 Hz / 60 Hz Ruckler beheben', description: 'Lösung gegen unruhige Laufschriften und Sport-Ruckler ohne Ladekreis.', tag: 'Bildrate' },
+      { href: '/probleme-hilfe/fritzbox-iptv-einstellungen/', title: 'FRITZ!Box optimal einstellen', description: 'Priorisierung, IGMPv3-Multicast, 5 GHz und Powerline-Check.', tag: 'Router' },
+      { href: '/recht-wissen/bandbreite-datenverbrauch-rechner/', title: 'Mbit/s- & GB-Rechner', description: 'Prüfen Sie, ob Ihre Leitung für alle parallelen Streams ausreicht.', tag: 'Rechner' },
+    ]}
+  />
+
+  <FaqSection items={faqs} />
+</BaseLayout>

@@ -1,0 +1,195 @@
+---
+import { VERIFIED_PLANS, calc24MonthTco, formatEur } from '../data/providers';
+import { SITE } from '../config/site';
+
+const serializedPlans = JSON.stringify(VERIFIED_PLANS);
+---
+
+<section class="content-section" id="tco-rechner">
+  <h2>24-Monats-Kostenrechner</h2>
+  <p>
+    Lockangebote wie „6 Monate 0 €“ oder fehlende Zusatzoptionen verzerren den monatlichen Vergleich.
+    Filtern Sie nach Ihren realen Anforderungen — der Rechner kalkuliert die exakten Gesamtkosten über 24 Monate
+    inklusive eventueller Mobil-Aufpreise (z. B. waipu.tv Mobil-Option +3,00 €/Monat).
+  </p>
+
+  <div class="tool-panel" data-tco-tool>
+    <div class="controls-grid">
+      <div class="control-group">
+        <label for="tco-term">Vertragslaufzeit</label>
+        <select id="tco-term">
+          <option value="all">Alle Laufzeiten (Flex &amp; 24 Monate)</option>
+          <option value="flex">Nur monatlich kündbar (ohne Bindung)</option>
+          <option value="24m">Nur 24-Monats-Tarife</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="tco-streams">Parallele Streams mindestens</label>
+        <select id="tco-streams">
+          <option value="1">Ab 1 Stream (Single-Haushalt)</option>
+          <option value="2" selected>Ab 2 Streams (Paar)</option>
+          <option value="3">Ab 3 Streams</option>
+          <option value="4">4 Streams (Familie / Multiroom)</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="tco-sort">Sortierung</label>
+        <select id="tco-sort">
+          <option value="tco-asc" selected>Günstigste 24-Monats-Gesamtkosten</option>
+          <option value="streams-desc">Meiste parallele Streams</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="checkbox-row">
+      <label class="checkbox-label">
+        <input type="checkbox" id="tco-mobile" />
+        <span>Unbeschränkte Mobil-/EU-Nutzung für Privatsender nötig (+3 € waipu-Option einrechnen)</span>
+      </label>
+      <label class="checkbox-label">
+        <input type="checkbox" id="tco-dvr" />
+        <span>Cloud-Aufnahmefunktion zwingend erforderlich</span>
+      </label>
+      <label class="checkbox-label">
+        <input type="checkbox" id="tco-no-isp" checked />
+        <span>Ohne bestimmten Internet-/Mobilfunkvertrag buchbar (o2-Pflicht ausblenden)</span>
+      </label>
+    </div>
+
+    <p id="tco-status" class="tool-status" role="status">
+      Alle {VERIFIED_PLANS.length} geprüften legalen Tarife im 24-Monats-Vergleich (Stand: {SITE.lastVerifiedDe}).
+    </p>
+
+    <div class="table-wrap" role="region" aria-label="Tarife mit 24-Monats-Kosten" tabindex="0">
+      <table class="tco-table">
+        <thead>
+          <tr>
+            <th>Anbieter &amp; Tarif</th>
+            <th>24 Monate gesamt</th>
+            <th>Monatspreis</th>
+            <th>Laufzeit</th>
+            <th>Streams</th>
+            <th>Cloud-Aufnahme</th>
+          </tr>
+        </thead>
+        <tbody id="tco-tbody">
+          {VERIFIED_PLANS.map((p) => {
+            const tco = calc24MonthTco(p, false);
+            return (
+              <tr data-plan={p.id}>
+                <td>
+                  <strong>{p.planName}</strong>
+                  <span class="cell-note">{p.provider}: {p.caveatShort}</span>
+                  <a href={p.officialUrl} target="_blank" rel="noopener noreferrer">Offizielle Seite</a>
+                </td>
+                <td class="num">
+                  <strong data-cell="total">{formatEur(tco.total24Months)}</strong>
+                  <span class="cell-note" data-cell="effective">Ø {formatEur(tco.effectiveMonthly)} / Monat</span>
+                </td>
+                <td class="num" data-cell="price">
+                  {p.promoMonths > 0
+                    ? `${p.promoMonths} Mon. ${formatEur(p.promoPriceEur)}, dann ${formatEur(p.regularPriceEur)}`
+                    : formatEur(p.regularPriceEur)}
+                </td>
+                <td>{p.monthlyCancellable ? 'Monatlich kündbar' : `${p.minTermMonths} Monate`}</td>
+                <td class="num">{p.parallelStreams}</td>
+                <td>{p.hasCloudDvr ? p.dvrSummary : 'Keine Aufnahme'}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+    <p id="tco-empty" class="empty-state" hidden>
+      Kein Tarif erfüllt alle Filter gleichzeitig. Wählen Sie weniger parallele Streams oder lassen Sie alle Laufzeiten zu.
+    </p>
+  </div>
+
+  <p class="fine-print">
+    Rechenbasis: Standardkonditionen laut öffentlicher Anbieterprüfung am {SITE.lastVerifiedDe}. Kurzfristige Cashback-Aktionen,
+    optionale Miet-Hardware (z. B. 1&amp;1 TV-Box +4,99 €/Monat) oder Jahresabos sind in den Hinweisen vermerkt.
+  </p>
+</section>
+
+<script is:inline define:vars={{ serializedPlans }}>
+  (() => {
+    const plans = JSON.parse(serializedPlans);
+    const termEl = document.getElementById('tco-term');
+    const streamsEl = document.getElementById('tco-streams');
+    const sortEl = document.getElementById('tco-sort');
+    const mobileEl = document.getElementById('tco-mobile');
+    const dvrEl = document.getElementById('tco-dvr');
+    const noIspEl = document.getElementById('tco-no-isp');
+    const tbody = document.getElementById('tco-tbody');
+    const statusEl = document.getElementById('tco-status');
+    const emptyEl = document.getElementById('tco-empty');
+
+    if (!termEl || !tbody) return;
+    const rows = new Map([...tbody.rows].map((row) => [row.dataset.plan, row]));
+
+    const fmt = (n) =>
+      n.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+
+    function render() {
+      const term = termEl.value;
+      const minStreams = Number(streamsEl.value);
+      const sort = sortEl.value;
+      const needMobile = mobileEl.checked;
+      const needDvr = dvrEl.checked;
+      const noIspLock = noIspEl.checked;
+
+      const filtered = plans
+        .filter((p) => {
+          if (term === 'flex' && !p.monthlyCancellable) return false;
+          if (term === '24m' && p.monthlyCancellable) return false;
+          if (p.parallelStreams < minStreams) return false;
+          if (needDvr && !p.hasCloudDvr) return false;
+          if (noIspLock && p.requiresOwnIsp) return false;
+          // Zattoo Smart HD blocks private channels on mobile/web even with no add-on
+          if (needMobile && !p.mobileIncluded && p.mobileAddonEur === 0) return false;
+          return true;
+        })
+        .map((p) => {
+          const addon = needMobile && !p.mobileIncluded ? p.mobileAddonEur : 0;
+          const promoM = Math.min(p.promoMonths, 24);
+          const regM = 24 - promoM;
+          const total24 = Math.round((promoM * (p.promoPriceEur + addon) + regM * (p.regularPriceEur + addon)) * 100) / 100;
+          const eff = Math.round((total24 / 24) * 100) / 100;
+          return { ...p, addon, total24, eff };
+        });
+
+      filtered.sort((a, b) =>
+        sort === 'streams-desc' ? b.parallelStreams - a.parallelStreams || a.total24 - b.total24 : a.total24 - b.total24
+      );
+
+      statusEl.textContent = `${filtered.length} von ${plans.length} legalen Tarifen erfüllen Ihre Filterkriterien${
+        needMobile ? ' (inkl. Mobil-Aufpreis wo erforderlich)' : ''
+      }.`;
+
+      emptyEl.hidden = filtered.length > 0;
+      tbody.closest('.table-wrap').hidden = filtered.length === 0;
+
+      const visible = new Set(filtered.map((p) => p.id));
+      rows.forEach((row, id) => { row.hidden = !visible.has(id); });
+
+      for (const p of filtered) {
+        const row = rows.get(p.id);
+        const cell = (name) => row.querySelector(`[data-cell="${name}"]`);
+        cell('price').textContent =
+          (p.promoMonths > 0
+            ? `${p.promoMonths} Mon. ${fmt(p.promoPriceEur + p.addon)}, dann ${fmt(p.regularPriceEur + p.addon)}`
+            : fmt(p.regularPriceEur + p.addon)) + (p.addon > 0 ? ` (inkl. ${fmt(p.addon)} Mobil-Option)` : '');
+        cell('total').textContent = fmt(p.total24);
+        cell('effective').textContent = `Ø ${fmt(p.eff)} / Monat`;
+        tbody.append(row); // re-append in sorted order
+      }
+    }
+
+    [termEl, streamsEl, sortEl, mobileEl, dvrEl, noIspEl].forEach((el) => {
+      el.addEventListener('change', render);
+    });
+    render();
+  })();
+</script>

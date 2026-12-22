@@ -1,0 +1,143 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageFigure from '../../components/PageFigure.astro';
+import QuickAnswer from '../../components/QuickAnswer.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import { SITE } from '../../config/site';
+import { buildFaqSchema, GERMAN_IPTV_ENTITIES } from '../../utils/seo';
+
+const faqs = [
+  {
+    question: 'Was genau ist DVB-I einfach erklärt?',
+    answer:
+      'DVB-I (Digital Video Broadcasting – Internet) ist ein offener europäischer Standard, der Internet-TV-Streams direkt in die reguläre Senderliste Ihres Fernsehers integriert — genau neben Kabel-, Satelliten- oder Antennensendern, ganz ohne separate App für jeden Sender.',
+  },
+  {
+    question: 'Wann startet DVB-I in Deutschland im Regelbetrieb?',
+    answer:
+      'Nach dem technischen Profil der Deutschen TV-Plattform (März 2026) und der Verabschiedung des „DVB-I Book Germany“ (Mai 2026) begannen erste Implementierungen im Herbst 2026. Der breite Übergang in den Regelbetrieb und werkseitig kompatible TV-Gerätegenerationen vollziehen sich schrittweise über 2026 und 2027.',
+  },
+  {
+    question: 'Brauche ich für DVB-I zwingend einen neuen Fernseher?',
+    answer:
+      'Das im Sommer 2026 aktualisierte deutsche Implementierungsprofil (v1.1.0) zielt gezielt auf neue Smart-TV-Generationen ab 2027. Einige Bestandsgeräte könnten theoretisch per Firmware-Update nachgerüstet werden — eine Garantie gibt es dafür aber nicht. Ältere Fernseher können DVB-I künftig über kompatible Set-Top-Boxen nachrüsten oder weiterhin reguläre OTT-Apps (waipu.tv, Zattoo, MagentaTV) nutzen.',
+  },
+  {
+    question: 'Ersetzt DVB-I kostenpflichtige Dienste wie waipu.tv oder MagentaTV?',
+    answer:
+      'Nicht automatisch. Über DVB-I lassen sich frei empfangbare Programme (z. B. ARD/ZDF) komfortabel ohne Zusatz-App in die Senderliste einbinden. Verschlüsselte private HD-Sender (RTL, ProSieben in HD), Pay-TV und Cloud-Aufnahmefunktionen erfordern weiterhin entsprechende Lizenzen oder Plattform-Abos.',
+  },
+];
+---
+
+<BaseLayout
+  title="DVB-I in Deutschland (2026/2027): Start, Sender & TV-Geräte"
+  description="Neuer TV-Standard DVB-I in Deutschland: Zeitplan nach dem DVB-I Book Germany (Mai 2026), kompatible Fernseher ab 2027 & Vergleich zu IPTV/OTT."
+  canonicalPath="/recht-wissen/dvb-i-deutschland/"
+  ogImage="/images/brand/iptv-smart-tv-1536.webp"
+  breadcrumbs={[
+    { label: 'Startseite', href: '/' },
+    { label: 'Recht & Wissen', href: '/recht-wissen/' },
+    { label: 'DVB-I Deutschland' },
+  ]}
+  articleType="TechArticle"
+  aboutEntities={[GERMAN_IPTV_ENTITIES.dvbi, GERMAN_IPTV_ENTITIES.iptv, GERMAN_IPTV_ENTITIES.ott]}
+  schemaExtra={[buildFaqSchema(faqs)]}
+>
+  <header class="page-header" slot="header">
+    <div class="page-header-text">
+      <h1>DVB-I Deutschland &amp; IPTV: Was sich für Kabel, Satellit &amp; TV-Apps ändert</h1>
+      <p class="lead">
+        Mit dem „DVB-I Book Germany“ stellt Deutschland die Weichen für lineares Fernsehen über das Internet direkt in der
+        normalen TV-Senderliste — ohne App-Wechsel. Unser laufend gepflegter Überblick trennt echte Fakten von Kauf-Panik.
+      </p>
+      <ul class="page-meta">
+        <li>Standard-Tracker</li>
+        <li>Stand: {SITE.lastVerifiedDe}</li>
+      </ul>
+    </div>
+    <PageFigure
+      src="/images/brand/iptv-smart-tv.png"
+      alt="Smart-TV mit App- und Senderübersicht in einem hellen Wohnzimmer"
+      caption="Neue Smart-TV-Generationen ab 2027 integrieren DVB-I-Internetkanäle direkt neben Kabel, Satellit und Antenne."
+      priority={true}
+    />
+  </header>
+
+  <QuickAnswer
+    summary="DVB-I bindet Internet-TV-Sender direkt in die normale Senderliste des Fernsehers ein — ganz ohne separate App pro Sender. Nach der Verabschiedung des „DVB-I Book Germany“ im Mai 2026 erfolgt der Übergang in den Regelbetrieb schrittweise über 2026 und 2027, mit Schwerpunkt auf neuen Smart-TV-Generationen ab 2027."
+  />
+
+  <section class="content-section prose">
+    <h2>1. Aktueller Zeitplan in Deutschland (Stand: {SITE.lastVerifiedDe})</h2>
+    <ul>
+      <li><strong>März 2026:</strong> Die <em>Deutsche TV-Plattform (DTVP)</em> veröffentlicht ein konkretes technisches Implementierungsprofil für Deutschland.</li>
+      <li><strong>Mai 2026:</strong> Verabschiedung des <strong>„DVB-I Book Germany“</strong> durch den nationalen Runden Tisch (Sender, Medienanstalten, Gerätehersteller) — damit sind die technischen und regulatorischen Rahmenbedingungen festgelegt.</li>
+      <li><strong>Herbst 2026 bis 2027:</strong> Beginn erster kommerzieller Implementierungen und schrittweiser Übergang in den Regelbetrieb; die aktualisierte Profil-Version 1.1.0 adressiert gezielt neue Smart-TV-Generationen ab <strong>2027</strong>.</li>
+    </ul>
+  </section>
+
+  <section class="content-section">
+    <h2>2. DVB-I im Vergleich zu waipu.tv, MagentaTV &amp; HbbTV</h2>
+    <div class="table-wrap" role="region" aria-label="Vergleichstabelle" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th>Merkmal</th>
+            <th>DVB-I (Offener Standard)</th>
+            <th>OTT-Plattformen (waipu.tv, MagentaTV, Zattoo)</th>
+            <th>HbbTV (Red Button)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Bedienung</strong></td>
+            <td>Direkt in der regulären TV-Senderliste (Zappen per Zifferntasten)</td>
+            <td>Über eigene App oder Anbieter-Stick/-Box</td>
+            <td>Zusatzdienst über roten Knopf bei bestehendem Empfang</td>
+          </tr>
+          <tr>
+            <td><strong>Geräte-Verfügbarkeit heute</strong></td>
+            <td>Noch im Anlauf; Schwerpunkt neue TV-Generationen ab 2027</td>
+            <td>Sofort auf fast jedem Smart-TV, Stick, Handy &amp; Alt-TV nutzbar</td>
+            <td>Auf fast allen modernen Smart-TVs vorhanden</td>
+          </tr>
+          <tr>
+            <td><strong>Cloud-Aufnahme &amp; Pay-TV</strong></td>
+            <td>Kein eigener Cloud-Recorder im Standard</td>
+            <td>Cloud-DVR, Restart, Multiroom &amp; Pay-TV-Bundles integriert</td>
+            <td>Abruf über Sender-Mediatheken</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="content-section prose">
+    <h2>3. Handlungsempfehlung für TV-Käufer &amp; Kabel-Umsteiger</h2>
+    <div class="callout callout-legal">
+      <strong class="callout-title">Kein Grund zum überstürzten TV-Neukauf</strong>
+      <p>
+        Wenn Sie aktuell vom Kabelfernsehen wechseln, müssen Sie nicht auf DVB-I warten — ein
+        <a href="/vergleich/iptv-monatlich-kuendbar/">monatlich kündbarer IPTV-Tarif</a> oder ein
+        <a href="/geraete-apps/iptv-fuer-senioren/">Stick mit Zifferntasten</a> funktioniert sofort. Planen Sie ohnehin
+        2027 den Kauf eines neuen Fernsehers, achten Sie im Datenblatt gezielt auf die Unterstützung des deutschen DVB-I-Profils.
+      </p>
+    </div>
+    <p>
+      Primärquelle zum deutschen Implementierungsprofil:
+      <a href="https://www.tv-plattform.de/" target="_blank" rel="noopener noreferrer">Deutsche TV-Plattform (DTVP)</a>
+    </p>
+  </section>
+
+  <RelatedLinks
+    items={[
+      { href: '/recht-wissen/', title: 'IPTV vs. OTT & Glossar', description: 'Wie sich DVB-I technisch von klassischem Multicast-IPTV und OTT unterscheidet.', tag: 'Grundlagen' },
+      { href: '/vergleich/iptv-monatlich-kuendbar/', title: 'IPTV monatlich kündbar', description: 'Flexibel fernsehen ohne lange Bindung bis zum nächsten TV-Kauf.', tag: 'Flex-Tarife' },
+      { href: '/geraete-apps/', title: 'TV-Sticks & Streaming-Boxen', description: 'Aktuelle Hardware, die heute schon auf jedem HDMI-Fernseher läuft.', tag: 'Hardware' },
+    ]}
+  />
+
+  <FaqSection items={faqs} />
+</BaseLayout>

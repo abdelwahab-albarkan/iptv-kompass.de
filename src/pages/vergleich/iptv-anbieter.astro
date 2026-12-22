@@ -1,0 +1,207 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageFigure from '../../components/PageFigure.astro';
+import TcoCalculator from '../../components/TcoCalculator.astro';
+import QuickAnswer from '../../components/QuickAnswer.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import { SITE } from '../../config/site';
+import { VERIFIED_PLANS } from '../../data/providers';
+import { buildFaqSchema, buildItemListSchema, buildWebAppSchema, GERMAN_IPTV_ENTITIES } from '../../utils/seo';
+
+const faqs = [
+  {
+    question: 'Welcher legale IPTV-Anbieter ist über 24 Monate am günstigsten?',
+    answer:
+      'Für Einzelpersonen am Smart-TV ohne Aufnahmen liegen Zattoo Smart HD (6,99 €/Monat = 167,76 €/24M) und HD+ IP (6,99 €/Monat = 167,76 €/24M) vorn. Wer 3 Streams, Aufnahmen und RTL+ möchte, zahlt bei MagentaTV Smart (6 Monate 0 €, danach 11 €/Monat) über 24 Monate insgesamt 198,00 € (effektiv 8,25 €/Monat). Mit bestehendem 1&1- oder o2-Vertrag starten Basistarife ab 4,99 €/Monat.',
+  },
+  {
+    question: 'Welche versteckten Kosten übersehen viele IPTV-Vergleiche?',
+    answer:
+      'Häufig übersehen werden drei Faktoren: erstens der Preissprung nach 6 Aktionsmonaten (z. B. MagentaTV Smart von 0 € auf 11 €, Vodafone GigaTV Net von 9,99 € auf 14,99 €), zweitens die waipu.tv Mobil-Option (+3,00 €/Monat für uneingeschränktes mobiles Streaming der Privatsender) und drittens optionale Receiver-Mieten (z. B. 1&1 TV-Box ca. 4,99 €/Monat).',
+  },
+  {
+    question: 'Brauche ich für MagentaTV oder GigaTV Net einen Vertrag beim jeweiligen Internetanbieter?',
+    answer:
+      'Nein. Sowohl MagentaTV (Flex, Smart, Smart+, SmartStream, MegaStream) als auch Vodafone GigaTV Net und 1&1 HD TV (6,99 € / 9,99 €) funktionieren unabhängig vom bestehenden Internetanbieter. Nur o2 TV sowie regionale City-Carrier-Angebote (z. B. M-net TVplus, NetCologne NetTV, EWE ZuhauseTV) setzen einen Vertrag beim jeweiligen Provider voraus.',
+  },
+  {
+    question: 'Worin liegt der Unterschied zwischen klassischem IPTV und OTT-Streaming?',
+    answer:
+      'Klassisches IPTV läuft über das gemanagte Netz Ihres Festnetzanbieters (oft per Multicast/IGMP). OTT-Dienste (waipu.tv, Zattoo, MagentaTV-App, HD+ IP) übertragen über das offene Internet (HLS/MPEG-DASH) an jedem beliebigen Anschluss und sind heute der dominierende Standard in Deutschland.',
+  },
+];
+---
+
+<BaseLayout
+  title="IPTV Anbieter Vergleich: 12 legale Tarife & 24M-Kosten"
+  description="Legale IPTV-Anbieter in Deutschland im 24-Monats-Kostenvergleich: MagentaTV, waipu.tv, Zattoo, 1&1, GigaTV Net, o2 TV & HD+ IP mit TCO-Rechner."
+  canonicalPath="/vergleich/iptv-anbieter/"
+  ogImage="/images/brand/iptv-price-plans-1536.webp"
+  breadcrumbs={[
+    { label: 'Startseite', href: '/' },
+    { label: 'Vergleich', href: '/vergleich/' },
+    { label: 'IPTV-Anbieter Vergleich' },
+  ]}
+  aboutEntities={[GERMAN_IPTV_ENTITIES.iptv, GERMAN_IPTV_ENTITIES.ott, GERMAN_IPTV_ENTITIES.telekom, GERMAN_IPTV_ENTITIES.waipu, GERMAN_IPTV_ENTITIES.zattoo, GERMAN_IPTV_ENTITIES.vodafone]}
+  schemaExtra={[
+    buildWebAppSchema(
+      'IPTV 24-Monats-Gesamtkostenrechner (Deutschland)',
+      'Interaktiver TCO-Rechner für legale deutsche IPTV- und OTT-Tarife inkl. Aktionsmonaten, Mobil-Option und Cloud-DVR-Filter.',
+      '/vergleich/iptv-anbieter/',
+      'FinanceApplication'
+    ),
+    buildItemListSchema(
+      'Legale IPTV-Tarife in Deutschland im 24-Monats-Vergleich',
+      VERIFIED_PLANS.map((p) => ({ name: `${p.provider} – ${p.planName}`, url: p.officialUrl, description: `${p.channelsSummary} · ${p.caveatShort}` }))
+    ),
+    buildFaqSchema(faqs),
+  ]}
+>
+  <header class="page-header" slot="header">
+    <div class="page-header-text">
+      <h1>IPTV Anbieter Deutschland im Vergleich: Preise, Sender &amp; <span class="nowrap">24-Monats-Rechner</span></h1>
+      <p class="lead">
+        Alle großen lizenzierten IPTV- und Internet-TV-Dienste in Deutschland im direkten, transparenten Vergleich —
+        mit ehrlicher 24-Monats-Gesamtkostenrechnung statt irreführender Einstiegs-Lockpreise.
+      </p>
+      <ul class="page-meta">
+        <li>Geprüfte Preise</li>
+        <li>Stand: {SITE.lastVerifiedDe}</li>
+        <li>Umfang: 12 geprüfte Tarife von 7 nationalen Anbietern + Sky Stream, Joyn &amp; RTL+</li>
+      </ul>
+    </div>
+    <PageFigure
+      src="/images/brand/iptv-price-plans.png"
+      alt="Drei unbeschriftete Tarifkarten in Blau, Koralle und Gelb neben einer Fernbedienung"
+      caption="Entscheidend ist nicht der Einstiegspreis, sondern was ein Tarif über volle 24 Monate kostet."
+      priority={true}
+    />
+  </header>
+
+  <QuickAnswer
+    summary="Legale IPTV-Anbieter in Deutschland starten ab 4,99 € bis 6,99 €/Monat (HD+ IP, Zattoo Smart HD, 1&1/o2-Kombis) und reichen bis 14,99 €/Monat für Komplettpakete (waipu.tv Perfect Plus, Vodafone GigaTV Net). Über 24 Monate zählt der Effektivpreis inkl. Aktionsmonaten und Mobil-Option."
+    keyFacts={[
+      'Günstigster 24M-Allrounder mit 3 Streams & RTL+: MagentaTV Smart (198,00 € / 24M = eff. 8,25 €/Monat).',
+      'Flexibelster Pay-TV- & Aufnahme-Tarif: waipu.tv Perfect Plus (14,99 €/Monat, 300+ Sender, 150h Dauer-Speicher).',
+      'Stärkster Mobil-/EU-Tarif ohne Aufpreis: Zattoo Premium (9,99 €) bzw. Ultimate (13,99 € mit 100 Aufnahmen).',
+    ]}
+  />
+
+  <TcoCalculator />
+
+  <section class="content-section prose" id="versteckte-kosten">
+    <h2>Worauf Sie jenseits des Monatspreises achten sollten</h2>
+    <div class="grid-2">
+      <div class="callout callout-warning">
+        <strong class="callout-title">1. Aktions-Klippen nach 6 Monaten</strong>
+        <p>
+          Bei 24-Monats-Tarifen wie <strong>MagentaTV Smart</strong> (0 € → 11 €) oder <strong>Vodafone GigaTV Net</strong>
+          (9,99 € → 14,99 €) zählt der Effektivpreis über volle 24 Monate — nicht nur die ersten sechs Monate.
+        </p>
+      </div>
+      <div class="callout callout-warning">
+        <strong class="callout-title">2. Mobil- &amp; EU-Restriktionen</strong>
+        <p>
+          <strong>waipu.tv</strong> verlangt für unbeschränktes mobiles/EU-Streaming der Privatsender die
+          <strong>Mobil-Option (+3,00 €/Monat)</strong>. Bei <strong>Zattoo Smart HD</strong> sind RTL &amp; ProSieben
+          auf Smartphone, Tablet und Browser komplett gesperrt.
+        </p>
+      </div>
+      <div class="callout callout-warning">
+        <strong class="callout-title">3. Cloud-DVR-Fristen &amp; fehlende Aufnahmen</strong>
+        <p>
+          <strong>HD+ IP</strong>, <strong>Zattoo Smart HD/Premium</strong> und <strong>Sky Stream</strong> bieten keine
+          Cloud-Aufnahmen. <strong>MagentaTV 2.0</strong> löscht neue Aufnahmen automatisch nach 90 Tagen (ÖR/RTL) bzw.
+          60 Tagen (ProSiebenSat.1). <a href="/vergleich/iptv-aufnehmen-cloud-speicher/">Alle DVR-Regeln</a>
+        </p>
+      </div>
+      <div class="callout callout-warning">
+        <strong class="callout-title">4. Hardware-Miete &amp; Vertragsbindung</strong>
+        <p>
+          Optionale Anbieter-Boxen (z. B. 1&amp;1 TV-Box ca. 4,99 €/Monat) verteuern den Tarif spürbar. Oft lohnt der
+          einmalige Kauf eines Sticks mit Zifferntasten. <a href="/geraete-apps/">Hardware vergleichen</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section prose" id="sender-paytv-ergaenzung">
+    <h2>Ergänzende Angebote: Sky Stream, Joyn PLUS+ &amp; RTL+</h2>
+    <p>
+      Neben den klassischen Komplett-Anbietern im Rechner oben decken drei spezialisierte Plattformen besondere Anforderungen ab:
+    </p>
+    <div class="table-wrap" role="region" aria-label="Vergleichstabelle" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th>Dienst</th>
+            <th>Geprüfter Preis (Stand: 12/2026)</th>
+            <th>Fokus &amp; Live-TV-Umfang</th>
+            <th>Besonderheit / Einschränkung</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Sky Stream</strong></td>
+            <td class="num">ab ca. 10–15 € (Einstieg) / 25–40 € (Sport/Kombi)</td>
+            <td>Sky Stream Box inkl. Free-TV in HD + Sky Entertainment, Cinema, Sport/Bundesliga &amp; Netflix-Bundles</td>
+            <td>12–24 Monate Bindung; Logistikpauschale ca. 12,90 €; keine klassische Cloud-Aufnahme</td>
+          </tr>
+          <tr>
+            <td><strong>Joyn / Joyn PLUS+</strong></td>
+            <td class="num">0,00 € (Free) / 8,99 € (Monatsabo) / 6,99 € (Jahr)</td>
+            <td>Free: 60+ Live-Sender (ProSiebenSat.1, ÖR); PLUS+: Pay-TV &amp; Originals</td>
+            <td>Keine Sender der RTL-Gruppe (RTL, VOX, ntv) enthalten</td>
+          </tr>
+          <tr>
+            <td><strong>RTL+</strong></td>
+            <td class="num">5,99 € (Basic) / 9,99 € (Premium) / 12,99 € (Max)</td>
+            <td>Live-TV der RTL-Gruppe &amp; Live-Sport ab Premium (9,99 €/Monat)</td>
+            <td>Kein Ersatz für ein volles Senderpaket inkl. ProSiebenSat.1</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="content-section" id="empfehlung-nach-haushalt">
+    <h2>Welcher legale Anbieter passt zu welchem Haushalt?</h2>
+    <div class="grid-3">
+      <article class="card">
+        <h3>Günstigster 24M-Allrounder</h3>
+        <p>
+          <strong>MagentaTV Smart</strong> (198,00 € über 24 Monate inkl. RTL+ Premium, 3 Streams &amp; Mobil-Nutzung) —
+          ideal, wenn Sie 24 Monate Laufzeit und 60-/90-Tage-DVR-Fristen akzeptieren.
+        </p>
+        <a href="/vergleich/magentatv-ohne-telekom/" class="card-link">MagentaTV ohne Telekom prüfen</a>
+      </article>
+      <article class="card">
+        <h3>Flexibel &amp; maximale Senderzahl</h3>
+        <p>
+          <strong>waipu.tv Perfect Plus</strong> (14,99 €/M flexibel, 300+ Sender inkl. 70+ Pay-TV, 150h dauerhafter Speicher, 4 Streams) —
+          stark auch mit waipu.tv Stick (2. Gen.) mit Zifferntasten.
+        </p>
+        <a href="/vergleich/waipu-vs-magentatv/" class="card-link">waipu.tv vs. MagentaTV lesen</a>
+      </article>
+      <article class="card">
+        <h3>EU-Urlaub &amp; schnelle App</h3>
+        <p>
+          <strong>Zattoo Premium / Ultimate</strong> (9,99 € / 13,99 € flexibel) — schnelle Umschaltzeiten, unkomplizierte
+          EU-Portabilität (bis 90 Tage) und Full-HD 1080p ab Ultimate.
+        </p>
+        <a href="/vergleich/waipu-vs-zattoo/" class="card-link">waipu.tv vs. Zattoo lesen</a>
+      </article>
+    </div>
+  </section>
+
+  <RelatedLinks
+    items={[
+      { href: '/vergleich/iptv-monatlich-kuendbar/', title: 'IPTV monatlich kündbar', description: 'Alle flexiblen Tarife ohne 24-Monats-Bindung im Überblick.', tag: 'Ohne Laufzeit' },
+      { href: '/vergleich/iptv-aufnehmen-cloud-speicher/', title: 'Cloud-Aufnahme & 90-Tage-Frist', description: 'Wo Aufnahmen nach 60/90 Tagen verschwinden und wo Vorspulen gesperrt ist.', tag: 'Cloud-DVR' },
+      { href: '/kabel-alternativen/nebenkostenprivileg-wechsel/', title: 'Kabel-TV kündigen & wechseln', description: 'Nebenkostenabrechnung prüfen und Kabelvertrag lokal kündigen.', tag: 'Kabel-Exit' },
+    ]}
+  />
+
+  <FaqSection items={faqs} />
+</BaseLayout>

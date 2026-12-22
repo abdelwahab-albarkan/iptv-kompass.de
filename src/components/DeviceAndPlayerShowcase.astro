@@ -1,0 +1,309 @@
+---
+interface DeviceCard {
+  name: string;
+  image: string;
+  alt: string;
+  os: string;
+  note: string;
+}
+
+interface PlayerCard {
+  name: string;
+  image: string;
+  alt: string;
+  platforms: string;
+  note: string;
+}
+
+const SMART_TVS: DeviceCard[] = [
+  {
+    name: 'Samsung Smart TV (Tizen)',
+    image: '/images/devices/samsung-smart-tv-tizen.webp',
+    alt: 'Samsung Smart TV mit Tizen-Betriebssystem für deutsche IPTV-Apps',
+    os: 'Tizen OS',
+    note: 'Offizielle Apps für MagentaTV, waipu.tv, Zattoo, Joyn, RTL+, ARD/ZDF direkt im Samsung Store.',
+  },
+  {
+    name: 'LG Smart TV (webOS)',
+    image: '/images/devices/lg-smart-tv-webos.webp',
+    alt: 'LG Smart TV mit webOS für legales Internet-TV',
+    os: 'webOS',
+    note: 'Alle großen deutschen TV-Apps im LG Content Store; bei älteren Modellen TruMotion / 50 Hz beachten.',
+  },
+  {
+    name: 'Sony Bravia (Google TV)',
+    image: '/images/devices/sony-bravia-google-tv.webp',
+    alt: 'Sony Bravia Fernseher mit Google TV für Live-TV-Apps',
+    os: 'Google TV',
+    note: 'Direkter Google Play Store mit voller Auswahl an deutschen TV-Apps und sauberer 50-Hz-Ansteuerung.',
+  },
+  {
+    name: 'Android TV Fernseher',
+    image: '/images/devices/android-tv-geraet.webp',
+    alt: 'Android TV Fernseher mit App-Übersicht für Internet-Fernsehen',
+    os: 'Android TV',
+    note: 'Breites App-Ökosystem inklusive offizieller TV-Apps sowie legaler Mediaplayer wie VLC oder Kodi.',
+  },
+  {
+    name: 'Hisense Smart TV (VIDAA / Roku TV)',
+    image: '/images/devices/hisense-smart-tv-vidaa.webp',
+    alt: 'Hisense Smart TV für deutsches Internet-TV',
+    os: 'VIDAA OS / Roku TV',
+    note: 'Je nach Modellreihe laufen VIDAA OS oder Roku TV: ARD, ZDF, Joyn und ausgewählte TV-Apps direkt; bei fehlenden Einzel-Apps hilft ein HDMI-Stick.',
+  },
+  {
+    name: 'TCL Smart TV (Google TV / Roku TV)',
+    image: '/images/devices/tcl-smart-tv-google-tv.webp',
+    alt: 'TCL Smart TV für deutsche TV-Streaming-Apps',
+    os: 'Google TV / Roku TV',
+    note: 'Aktuelle TCL-Geräte mit Google TV bieten den vollen Play Store; ältere/Einstiegsmodelle mit Roku TV nutzen die Roku-App-Auswahl.',
+  },
+];
+
+const STICKS_AND_BOXES: DeviceCard[] = [
+  {
+    name: 'Amazon Fire TV Stick',
+    image: '/images/devices/amazon-fire-tv-stick.webp',
+    alt: 'Amazon Fire TV Stick mit Sprachfernbedienung',
+    os: 'Fire OS / 2026 Vega OS',
+    note: 'Achtung 2026: Neue Modelle (HD 2026 / 4K Select) nutzen Linux-Vega-OS ohne Android-APKs; 4K Max bleibt Fire OS.',
+  },
+  {
+    name: 'Amazon Fire TV Cube',
+    image: '/images/devices/amazon-fire-tv-cube.webp',
+    alt: 'Amazon Fire TV Cube Streaming-Box',
+    os: 'Fire OS',
+    note: 'Leistungsstarke Streaming-Box mit Ethernet-Anschluss und stabiler WLAN-Leistung für 4K-Live-TV.',
+  },
+  {
+    name: 'Apple TV 4K',
+    image: '/images/devices/apple-tv-4k.webp',
+    alt: 'Apple TV 4K Streaming-Box mit Siri Remote',
+    os: 'tvOS',
+    note: 'Hervorragende automatische 50-Hz-/24p-Bildratenanpassung und starke Performance; keine Zifferntasten.',
+  },
+  {
+    name: 'Google Chromecast / Google TV',
+    image: '/images/devices/google-chromecast-tv.webp',
+    alt: 'Google Chromecast Streaming-Symbol für kabelloses TV-Casting',
+    os: 'Google TV / Cast',
+    note: 'Ideal zum Nachrüsten älterer HDMI-Fernseher sowie zum direkten Übertragen (Cast) vom Smartphone.',
+  },
+  {
+    name: 'Nvidia Shield TV / Pro',
+    image: '/images/devices/nvidia-shield-tv.webp',
+    alt: 'Nvidia Shield TV Streaming-Box mit Fernbedienung',
+    os: 'Android TV',
+    note: 'Sehr schnelle Android-TV-Box mit Gigabit-LAN, starkem Upscaling und voller Play-Store-Freiheit.',
+  },
+  {
+    name: 'Zertifizierte Android-TV-Boxen',
+    image: '/images/devices/android-tv-box.webp',
+    alt: 'Android TV Box mit Fernbedienung für legales Internet-TV',
+    os: 'Android TV (Widevine L1)',
+    note: 'Beim Kauf zwingend auf offizielle Google- & Widevine-L1-Zertifizierung achten (keine No-Name-Malware-Boxen).',
+  },
+  {
+    name: 'Formuler Media-Box',
+    image: '/images/devices/formuler-media-box.webp',
+    alt: 'Formuler Media-Box Hardware für eigene lokale Streams',
+    os: 'Android (spezialisiert)',
+    note: 'Leere Hardware für lokale Netzwerke / legale FTA-Streams — oft ohne volle Netflix-/Pay-TV-L1-Zertifizierung.',
+  },
+  {
+    name: 'Roku Streaming Player',
+    image: '/images/devices/roku-streaming-player.webp',
+    alt: 'Roku Streaming-Plattform Logo',
+    os: 'Roku OS',
+    note: 'Einfache Oberfläche mit ARD/ZDF, waipu.tv, Zattoo & Joyn; deutlich kleineres deutsches App-Ökosystem als Google TV.',
+  },
+];
+
+const MOBILE_DESKTOP_CONSOLES: DeviceCard[] = [
+  {
+    name: 'Apple iPhone (iOS)',
+    image: '/images/devices/apple-iphone-ios.webp',
+    alt: 'Apple iPhone für mobiles Live-TV-Streaming in Deutschland und der EU',
+    os: 'iOS',
+    note: 'Offizielle Apps für alle deutschen Anbieter; AirPlay zu Apple TV und ideal für Mobilfunk-Gegentests.',
+  },
+  {
+    name: 'Apple iPad (iPadOS)',
+    image: '/images/devices/apple-ipad-ipados.webp',
+    alt: 'Apple iPad als Zweitbildschirm für Fernsehen über WLAN',
+    os: 'iPadOS',
+    note: 'Beliebter Zweitfernseher für Küche, Balkon, Urlaub und Wohnmobil (Datenverbrauch beachten).',
+  },
+  {
+    name: 'Android-Smartphones',
+    image: '/images/devices/android-smartphones.webp',
+    alt: 'Android-Smartphones mit Unterstützung für deutsche Live-TV-Apps',
+    os: 'Android',
+    note: 'Volle App-Auswahl im Google Play Store inkl. Chromecast-Casting auf große Bildschirme.',
+  },
+  {
+    name: 'Amazon Fire Tablet',
+    image: '/images/devices/amazon-fire-tablet.webp',
+    alt: 'Amazon Fire Tablet für mobiles Fernsehen und Mediatheken',
+    os: 'Fire OS',
+    note: 'Günstiger Zweitbildschirm für ARD/ZDF, Joyn, waipu.tv und Zattoo im heimischen WLAN.',
+  },
+  {
+    name: 'Windows PC & Laptop',
+    image: '/images/devices/windows-pc-browser.webp',
+    alt: 'Windows PC und Laptop für Live-TV im Webbrowser oder VLC Player',
+    os: 'Windows / Browser',
+    note: 'Direkt im Browser ohne Installation (MagentaTV, waipu.tv, Zattoo, Joyn) plus VLC für legale ÖR-/FRITZ!Box-Streams.',
+  },
+  {
+    name: 'Apple Mac (macOS)',
+    image: '/images/devices/apple-mac-macos.webp',
+    alt: 'Apple macOS Desktop-Plattform für Web-TV und Mediatheken',
+    os: 'macOS / Safari / Chrome',
+    note: 'Alle großen deutschen TV-Plattformen laufen direkt im Webbrowser sowie per VLC/Kodi für freie Streams.',
+  },
+  {
+    name: 'Sony PlayStation (PS4 / PS5)',
+    image: '/images/devices/sony-playstation.webp',
+    alt: 'Sony PlayStation Spielkonsole mit Streaming-Apps',
+    os: 'PlayStation OS',
+    note: 'ARD, ZDF, Joyn, RTL+, DAZN und Sky/WOW sind verfügbar — nicht jeder deutsche Live-TV-Anbieter hat eine eigene PS-App.',
+  },
+  {
+    name: 'Microsoft Xbox',
+    image: '/images/devices/microsoft-xbox.webp',
+    alt: 'Microsoft Xbox Spielkonsole mit Streaming-Apps',
+    os: 'Xbox OS',
+    note: 'Mediatheken, Zattoo, Joyn und große VOD-Apps laufen direkt; für klassisches Zappen bleibt ein TV-Stick komfortabler.',
+  },
+];
+
+const LEGAL_PLAYERS: PlayerCard[] = [
+  {
+    name: 'TiviMate',
+    image: '/images/players/tivimate-player.webp',
+    alt: 'TiviMate Mediaplayer Logo',
+    platforms: 'Android TV & Google TV',
+    note: 'Beliebter neutraler EPG-/M3U-Player mit klassischer TV-Oberfläche für legale freie Senderlisten (z. B. ÖR-FTA oder lokales FRITZ!Box DVB-C).',
+  },
+  {
+    name: 'Smart IPTV (SIPTV)',
+    image: '/images/players/smart-iptv-player.webp',
+    alt: 'Smart IPTV (SIPTV) neutraler Mediaplayer Logo',
+    platforms: 'Smart-TV (Tizen/webOS/Android TV)',
+    note: 'Klassischer, leerer Playlist-Player ohne eigene Kanäle; erfordert eigene legale M3U-Quellen.',
+  },
+  {
+    name: 'IBO Player Pro',
+    image: '/images/players/ibo-player-pro.webp',
+    alt: 'IBO Player Pro neutraler Mediaplayer Logo',
+    platforms: 'Samsung Tizen, LG webOS, Android TV, Apple TV',
+    note: 'Reiner Mediaplayer mit EPG-Unterstützung; stellt keinerlei TV-Sender oder Abonnements bereit.',
+  },
+  {
+    name: 'Hot Player',
+    image: '/images/players/hot-player.webp',
+    alt: 'Hot Player neutraler Mediaplayer Logo',
+    platforms: 'Samsung Tizen, LG webOS, Android TV',
+    note: 'Schlanker neutraler Player für eigene legale Wiedergabelisten auf Smart-TVs.',
+  },
+  {
+    name: 'Smart STB',
+    image: '/images/players/smart-stb-player.webp',
+    alt: 'Smart STB Software-Player Logo',
+    platforms: 'Samsung & LG Smart-TVs',
+    note: 'Software-Emulation einer klassischen Set-Top-Box — ausschließlich legal mit autorisierten Provider-Portalen.',
+  },
+];
+---
+
+<section class="content-section" id="alle-geraete">
+  <h2>Alle kompatiblen Endgeräte für deutsches Internet-TV im Überblick</h2>
+  <p>
+    Moderne lizenzierte TV-Anbieter laufen längst nicht mehr nur auf einer Anbieter-Box. Die folgende Übersicht ordnet alle
+    wichtigen Smart-TVs, Streaming-Sticks, Mobilgeräte, Computer und Konsolen ehrlich nach Praxistauglichkeit in Deutschland ein.
+  </p>
+
+  <h3>Smart-TV-Plattformen (Direkt ohne Zusatzgerät)</h3>
+  <div class="device-grid">
+    {SMART_TVS.map((d) => (
+      <article class="device-card">
+        <div class="device-thumb">
+          <img src={d.image} alt={d.alt} width="320" height="180" loading="lazy" decoding="async" />
+        </div>
+        <div class="device-body">
+          <h4>{d.name}</h4>
+          <span class="device-os">{d.os}</span>
+          <p>{d.note}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <h3>Streaming-Sticks &amp; TV-Boxen (Nachrüsten &amp; bessere 50-Hz-Steuerung)</h3>
+  <div class="device-grid">
+    {STICKS_AND_BOXES.map((d) => (
+      <article class="device-card">
+        <div class="device-thumb">
+          <img src={d.image} alt={d.alt} width="320" height="180" loading="lazy" decoding="async" />
+        </div>
+        <div class="device-body">
+          <h4>{d.name}</h4>
+          <span class="device-os">{d.os}</span>
+          <p>{d.note}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <h3>Smartphones, Tablets, PC/Mac &amp; Spielkonsolen</h3>
+  <div class="device-grid">
+    {MOBILE_DESKTOP_CONSOLES.map((d) => (
+      <article class="device-card">
+        <div class="device-thumb">
+          <img src={d.image} alt={d.alt} width="320" height="180" loading="lazy" decoding="async" />
+        </div>
+        <div class="device-body">
+          <h4>{d.name}</h4>
+          <span class="device-os">{d.os}</span>
+          <p>{d.note}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<section class="content-section" id="neutrale-iptv-player">
+  <h2>Neutrale IPTV-Mediaplayer (M3U / EPG): Was erlaubt ist — und wann Sie offizielle Apps nutzen sollten</h2>
+  <p>
+    Für kommerzielle deutsche Dienste (MagentaTV, waipu.tv, Zattoo, 1&amp;1 TV, HD+ IP, Joyn, RTL+) verwenden Sie immer die
+    <strong>offizielle App des jeweiligen Anbieters</strong>. Neutrale Mediaplayer kommen legal dann zum Einsatz, wenn Sie
+    frei empfangbare öffentlich-rechtliche M3U-Streams (ARD/ZDF) oder das heimische <strong>FRITZ!Box-Cable-DVB-C-Signal</strong>
+    in einer einheitlichen Programmoberfläche mit EPG bündeln möchten.
+  </p>
+
+  <div class="callout callout-danger">
+    <strong class="callout-title">Wichtiger Rechtshinweis zu neutralen Mediaplayern</strong>
+    <p>
+      Apps wie TiviMate, Smart IPTV, IBO Player Pro, Hot Player oder Smart STB sind rein <strong>leere, neutrale Abspielprogramme</strong>
+      ohne eigene Senderlisten oder Abos. Die Software selbst ist legal — das Einbinden unlizenzierter Pay-TV- oder
+      Schwarzmarkt-M3U-Listen verstößt jedoch gegen das Urheberrecht (§ 106 UrhG).
+      <a href="/recht-wissen/ist-iptv-legal/">Vollständige Rechtslage lesen</a>
+    </p>
+  </div>
+
+  <div class="player-grid">
+    {LEGAL_PLAYERS.map((p) => (
+      <article class="player-card">
+        <div class="player-logo-box">
+          <img src={p.image} alt={p.alt} width="120" height="120" loading="lazy" decoding="async" />
+        </div>
+        <div class="device-body">
+          <h3>{p.name}</h3>
+          <span class="device-os">{p.platforms}</span>
+          <p>{p.note}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

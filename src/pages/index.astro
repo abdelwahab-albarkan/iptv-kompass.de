@@ -1,0 +1,424 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CinemaHero from '../components/CinemaHero.astro';
+import StreamingCatalog from '../components/StreamingCatalog.astro';
+import PlanConfigurator from '../components/PlanConfigurator.astro';
+import QuickAnswer from '../components/QuickAnswer.astro';
+import PriceTimeline from '../components/PriceTimeline.astro';
+import PageFigure from '../components/PageFigure.astro';
+import FaqSection from '../components/FaqSection.astro';
+import Icon from '../components/Icon.astro';
+import '../styles/cinema.css';
+import { SITE, HUBS } from '../config/site';
+import { brandImage } from '../config/images';
+import { iconFor } from '../utils/icons';
+import { heroItems } from '../utils/catalog';
+import { FEATURED_PLAN_IDS, VERIFIED_PLANS, calc24MonthTco, formatEur } from '../data/providers';
+import { buildFaqSchema, buildItemListSchema, buildWebSiteSchema, GERMAN_IPTV_ENTITIES } from '../utils/seo';
+
+const featuredPlans = VERIFIED_PLANS.filter((p) => FEATURED_PLAN_IDS.includes(p.id));
+const firstHero = heroItems[0];
+
+const livingRoom = brandImage('/images/brand/iptv-deutschland-hero.png');
+
+const guides = [
+  { href: '/vergleich/waipu-vs-zattoo/', label: 'waipu.tv vs. Zattoo' },
+  { href: '/vergleich/waipu-vs-magentatv/', label: 'waipu.tv vs. MagentaTV' },
+  { href: '/vergleich/magentatv-ohne-telekom/', label: 'MagentaTV ohne Telekom Internet' },
+  { href: '/vergleich/iptv-monatlich-kuendbar/', label: 'IPTV monatlich kündbar' },
+  { href: '/vergleich/iptv-aufnehmen-cloud-speicher/', label: 'IPTV aufnehmen & Cloud-DVR' },
+  { href: '/vergleich/tuerkische-sender-legal/', label: 'IPTV türkische Sender legal' },
+  { href: '/geraete-apps/iptv-fuer-senioren/', label: 'IPTV für Senioren (0–9 Tasten)' },
+  { href: '/geraete-apps/alter-fernseher-internet/', label: 'IPTV auf altem Fernseher' },
+  { href: '/geraete-apps/fire-tv-stick-vega-os-iptv/', label: 'Fire TV Stick Vega OS 2026' },
+  { href: '/probleme-hilfe/fritzbox-iptv-einstellungen/', label: 'FRITZ!Box IPTV Einstellungen' },
+  { href: '/probleme-hilfe/iptv-ruckelt-buffering/', label: 'IPTV Buffering beheben' },
+  { href: '/regional-nischen/', label: 'Glasfaser-IPTV & EU-Ausland' },
+];
+
+const faqs = [
+  {
+    question: 'Was kostet legales IPTV in Deutschland pro Monat?',
+    answer:
+      'Geprüfte, lizenzierte IPTV- und Internet-TV-Tarife in Deutschland starten bei 6,99 €/Monat (z. B. Zattoo Smart HD oder HD+ IP) und reichen bis 14,99 €/Monat für umfangreiche Komplettpakete wie waipu.tv Perfect Plus (300+ Sender, 4 Streams). Wichtig: Bei 24-Monats-Aktionen wie MagentaTV Smart (6 Monate 0 €, danach 11,00 €) liegen die realen Effektivkosten bei 8,25 €/Monat — bei waipu.tv kommt für uneingeschränkte Smartphone-Nutzung unterwegs ggf. die Mobil-Option (+3,00 €/Monat) hinzu.',
+  },
+  {
+    question: 'Was ist der Unterschied zwischen legalem IPTV und illegalen Streaming-Angeboten?',
+    answer:
+      'Legale IPTV- und Internet-TV-Anbieter in Deutschland (z. B. MagentaTV, waipu.tv, Zattoo, Vodafone GigaTV Net, 1&1 TV, o2 TV, HD+ IP, Sky Stream) besitzen offizielle Verbreitungs- und Senderlizenzen sowie ein deutsches bzw. europäisches Impressum. Unlizenzierte Angebote, die tausende Pay-TV- und Sport-Sender für wenige Euro über WhatsApp oder Krypto bewerben, verstoßen gegen das Urheberrecht (§ 106 UrhG).',
+  },
+  {
+    question: 'Welche Internetgeschwindigkeit braucht man für IPTV und Fernsehen über das Internet?',
+    answer:
+      'Für einen einzelnen HD-Stream reichen technisch ca. 6 bis 10 Mbit/s (ca. 3,4 bis 3,7 GB Datenverbrauch pro Stunde bei 1080p50). Da in Haushalten parallel weitere Geräte laufen, empfiehlt sich ab 50 Mbit/s (VDSL, Kabel oder Glasfaser) — für mehrere parallele 4K-UHD-Streams 100 Mbit/s oder mehr.',
+  },
+  {
+    question: 'Kann ich ohne Kabelanschluss alle deutschen Sender über IPTV empfangen?',
+    answer:
+      'Ja. Seit dem Ende des Nebenkostenprivilegs (§ 2 Nr. 15 BetrKV) ersetzen legale Internet-TV-Dienste den klassischen Kabelanschluss vollständig — inklusive öffentlich-rechtlicher Programme (ARD, ZDF, Dritte) sowie privater Sender wie RTL, VOX, ProSieben und Sat.1 in HD.',
+  },
+  {
+    question: 'Brauche ich für IPTV einen neuen Fernseher oder einen Receiver?',
+    answer:
+      'Nein. Neuere Smart-TVs (Samsung Tizen, LG webOS, Sony/Philips Google TV, Android TV) laden die offiziellen IPTV-Apps direkt. Ältere Fernseher mit HDMI-Anschluss lassen sich ab ca. 37 bis 85 € mit einem Streaming-Stick nachrüsten — für Senioren auch mit echten Zifferntasten (0–9).',
+  },
+  {
+    question: 'Kann ich IPTV gleichzeitig auf dem Fernseher und auf dem Smartphone nutzen?',
+    answer:
+      'Ja, abhängig vom gewählten Tarif: MagentaTV, Zattoo Premium/Ultimate, 1&1 HD TV plus, Vodafone GigaTV Net und o2 TV Smart erlauben paralleles Streaming auf TV, Smartphone, Tablet und Browser (meist 2 bis 4 Geräte gleichzeitig). Achtung: Zattoo Smart HD sperrt Privatsender auf dem Handy, und bei waipu.tv ist für Privatsender außerhalb des Heim-WLANs die Mobil-Option (+3,00 €/Monat) nötig.',
+  },
+  {
+    question: 'Wie lange bleiben Cloud-Aufnahmen bei deutschen IPTV-Anbietern gespeichert?',
+    answer:
+      'Das unterscheidet sich stark nach Anbieter: Bei MagentaTV 2.0 werden Cloud-Aufnahmen automatisch nach 90 Tagen (ÖR & RTL) bzw. 60 Tagen (ProSiebenSat.1) gelöscht. Bei waipu.tv bleiben Aufnahmen (50 bis 150 Stunden) dauerhaft während des aktiven Abos gespeichert, bei Zattoo Ultimate bis zu 2 Jahre (100 Aufnahmeplätze).',
+  },
+  {
+    question: 'Funktioniert deutsches IPTV auch im Urlaub im EU-Ausland?',
+    answer:
+      'Ja. Dank der EU-Portabilitätsverordnung lassen sich kostenpflichtige deutsche TV-Streaming-Abos bei vorübergehenden Reisen innerhalb der Europäischen Union nutzen — vorausgesetzt, der Tarif beinhaltet mobile Nutzung bzw. bei waipu.tv ist die Mobil-Option gebucht.',
+  },
+];
+---
+
+<BaseLayout
+  title="IPTV Deutschland: Legale IPTV-Anbieter, Preise & Vergleich"
+  description="IPTV Deutschland im unabhängigen Vergleich: Legale IPTV-Anbieter, echte 24-Monats-Preise, Smart-TV- & Smartphone-Check, Kabel-TV-Wechsel & 50-Hz-Hilfe."
+  canonicalPath="/"
+  ogImage="/images/brand/iptv-deutschland-hero-1536.webp"
+  lcpImage={firstHero ? { src: firstHero.image, srcset: `${firstHero.imageSmall} 960w, ${firstHero.image} 1920w`, sizes: '(min-width: 900px) 82vw, 100vw' } : undefined}
+  articleType="WebPage"
+  aboutEntities={[GERMAN_IPTV_ENTITIES.iptv, GERMAN_IPTV_ENTITIES.ott, GERMAN_IPTV_ENTITIES.betrkv]}
+  schemaExtra={[
+    buildWebSiteSchema(),
+    buildItemListSchema(
+      'IPTV Deutschland: Themenbereiche & Vergleiche',
+      HUBS.map((h) => ({ name: h.label, url: h.slug, description: h.description }))
+    ),
+    buildFaqSchema(faqs),
+  ]}
+>
+  <div class="cinema">
+    <CinemaHero>
+      <h1>IPTV Deutschland: Legale Anbieter und echte Preise im Vergleich</h1>
+      <p class="lead">
+        Finden Sie den lizenzierten TV-Dienst, der zu Ihren Geräten passt, und sehen Sie vorab, was er über
+        24 Monate wirklich kostet. Unabhängig, ohne bezahlte Platzierungen.
+      </p>
+      <div class="btn-row">
+        <a href="#tarif-konfigurator" class="btn btn-accent"><Icon name="magic-wand-bold" />Passenden Tarif finden</a>
+        <a href="/recht-wissen/ist-iptv-legal/" class="btn btn-ghost"><Icon name="shield-check-bold" />Ist IPTV legal?</a>
+      </div>
+      <p class="hero-note">Tarife zuletzt geprüft am {SITE.lastVerifiedDe}</p>
+    </CinemaHero>
+    <StreamingCatalog />
+  </div>
+
+  <div class="band">
+    <div class="container">
+      <PlanConfigurator />
+    </div>
+  </div>
+
+  <section class="band" id="iptv-schnellvergleich">
+    <div class="container">
+      <div class="section-head">
+        <h2>Was zwei Jahre Fernsehen wirklich kosten</h2>
+        <p>
+          Viele Preisvergleiche blenden Aktionssprünge wie „6 Monate 0 €“ aus. Hier sehen Sie sechs führende legale Tarife
+          über die vollen 24 Monate, der günstigste zuerst. Zusatzkosten wie die waipu.tv Mobil-Option (+3,00 €/Monat)
+          rechnet der <a href="/vergleich/iptv-anbieter/">24-Monats-Rechner</a> mit ein.
+        </p>
+      </div>
+
+      <PriceTimeline plans={featuredPlans} />
+
+      <details class="disclosure">
+        <summary>Streams, Laufzeit und Cloud-Aufnahme als Tabelle</summary>
+        <div class="table-wrap" role="region" aria-label="Schnellvergleich der sechs Tarife" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>Anbieter &amp; Tarif</th>
+                <th>24 Monate gesamt</th>
+                <th>Laufzeit</th>
+                <th>Streams</th>
+                <th>Cloud-Aufnahme</th>
+              </tr>
+            </thead>
+            <tbody>
+              {featuredPlans.map((p) => (
+                <tr>
+                  <td>
+                    <strong>{p.planName}</strong>
+                    <span class="cell-note">{p.provider}</span>
+                  </td>
+                  <td class="num">{formatEur(calc24MonthTco(p, false).total24Months)}</td>
+                  <td>{p.monthlyCancellable ? 'Monatlich kündbar' : `${p.minTermMonths} Monate`}</td>
+                  <td class="num">{p.parallelStreams}</td>
+                  <td>{p.dvrSummary}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <div class="btn-row">
+        <a href="/vergleich/iptv-anbieter/" class="btn btn-primary"><Icon name="chart-bar-horizontal-bold" />Alle 12 Tarife vergleichen</a>
+        <a href="/vergleich/iptv-aufnehmen-cloud-speicher/" class="btn btn-secondary"><Icon name="cloud-arrow-down-bold" />Regeln zur Cloud-Aufnahme</a>
+      </div>
+    </div>
+  </section>
+
+  <nav class="intents" aria-label="Womit möchten Sie beginnen?">
+    <div class="container">
+      <a href="/vergleich/iptv-anbieter/" class="intent">
+        <Icon name="chart-bar-horizontal-duotone" />
+        <strong>Anbieter vergleichen</strong>
+        <span>12 Tarife nach 24-Monats-Kosten, Laufzeit, Streams und Cloud-Aufnahme filtern.</span>
+      </a>
+      <a href="/kabel-alternativen/nebenkostenprivileg-wechsel/" class="intent">
+        <Icon name="plugs-duotone" />
+        <strong>Kabel-TV ersetzen</strong>
+        <span>Nebenkostenabrechnung prüfen und mit fertiger Vorlage rechtssicher kündigen.</span>
+      </a>
+      <a href="/probleme-hilfe/" class="intent">
+        <Icon name="waveform-duotone" />
+        <strong>Störung beheben</strong>
+        <span>Ruckelnde Laufschrift, Ladekreise und WLAN-Aussetzer Schritt für Schritt lösen.</span>
+      </a>
+    </div>
+  </nav>
+
+  <section class="band" id="iptv-deutschland-leitfaden">
+    <div class="container">
+      <div class="split">
+        <div class="prose">
+          <h2>IPTV einfach erklärt</h2>
+          <p class="intro">
+            Wer in Deutschland nach <strong>IPTV</strong> sucht, meint meist modernes <strong>Fernsehen über das Internet</strong>:
+            Das Erste, ZDF, RTL, ProSieben, Sport- und Spartensender kommen nicht mehr über das Koaxialkabel oder die
+            Satellitenschüssel, sondern als Datenstrom über Ihren Router (z. B. FRITZ!Box) auf Smart-TV, Streaming-Stick,
+            Smartphone oder Tablet.
+          </p>
+        </div>
+        <PageFigure
+          src="/images/brand/iptv-how-it-works.png"
+          alt="Illustration: Ein WLAN-Router schickt das Fernsehsignal an Smart-TV, Tablet und Smartphone"
+        />
+      </div>
+
+      <QuickAnswer
+        summary="Legales IPTV in Deutschland ersetzt Kabelfernsehen und Satellit vollständig über die vorhandene DSL-, Kabel- oder Glasfaserleitung — ab 6,99 € bis 14,99 € im Monat und meist monatlich kündbar. Entscheidend für die Wahl des richtigen Anbieters sind die echten 24-Monats-Gesamtkosten (inkl. Aktionssprüngen und Mobil-Option), die gewünschte Gerätezahl (Smart-TV, Smartphone, Stick) sowie die Cloud-Aufnahme-Fristen."
+        keyFacts={[
+          'Lizenzierte Marktführer in Deutschland: Telekom MagentaTV, waipu.tv, Zattoo, Vodafone GigaTV Net, 1&1 TV, o2 TV, HD+ IP & Sky Stream',
+          'Technischer Bedarf: ab 10 Mbit/s pro Full-HD-Stream (~3,4–3,7 GB/Stunde); 50 Mbit/s empfohlen für Mehrpersonen-Haushalte',
+          'Rechtssicherheit: Ausschließlich offiziell lizenzierte Anbieter mit deutschem/EU-Impressum sind legal (§ 106 UrhG)',
+        ]}
+      />
+
+      <h3 class="block-title">In vier Schritten eingerichtet, ohne Kabel und Techniker</h3>
+      <ol class="steps">
+        <li>
+          <span class="step-light"><Icon name="gauge-duotone" /></span>
+          <strong>Anschluss prüfen</strong>
+          <p>Mindestens 16–50 Mbit/s stabiles Internet. <a href="/recht-wissen/bandbreite-datenverbrauch-rechner/">Bandbreite berechnen</a></p>
+        </li>
+        <li>
+          <span class="step-light"><Icon name="devices-duotone" /></span>
+          <strong>Endgerät wählen</strong>
+          <p>Vorhandenen Smart-TV, Smartphone oder HDMI-Stick nutzen. <a href="/geraete-apps/">IPTV Geräte &amp; Apps</a></p>
+        </li>
+        <li>
+          <span class="step-light"><Icon name="ticket-duotone" /></span>
+          <strong>Legalen Tarif buchen</strong>
+          <p>Flex-Tarif monatlich kündbar oder 24-Monats-Bundle. <a href="/vergleich/iptv-monatlich-kuendbar/">Ohne Laufzeit vergleichen</a></p>
+        </li>
+        <li>
+          <span class="step-light"><Icon name="wifi-high-bold" /></span>
+          <strong>Bild &amp; WLAN optimieren</strong>
+          <p>Bildrate auf 50 Hz stellen für ruckelfreien Live-Sport. <a href="/probleme-hilfe/iptv-50hz-60hz-ruckelt/">50-Hz-Anleitung</a></p>
+        </li>
+      </ol>
+
+      <div class="prose">
+        <h3>IPTV vs. OTT: Der wichtige technische Unterschied</h3>
+        <p>
+          Technisch unterscheidet man in Deutschland zwischen klassischem, netzgebundenem <strong>Managed-IPTV</strong>
+          (z. B. ältere Telekom-Multicast-Anschlüsse oder regionale Glasfaser-TV-Plattformen wie Ocilion bei M-net &amp; EWE)
+          und offenem <strong>OTT-TV-Streaming</strong> (waipu.tv, Zattoo, MagentaTV 2.0 App, 1&amp;1 TV, HD+ IP). Offenes OTT
+          funktioniert über jeden deutschen Internetanschluss (DSL, Kabel, Glasfaser, 5G) und benötigt keinen Zwangs-Receiver mehr.
+          Mehr Details finden Sie im <a href="/recht-wissen/">IPTV Technik- &amp; Rechts-Ratgeber</a> sowie im
+          <a href="/recht-wissen/dvb-i-deutschland/">DVB-I Deutschland Überblick</a>.
+        </p>
+      </div>
+
+      <h3 class="block-title">IPTV, Kabel, Satellit oder Antenne?</h3>
+      <div class="table-wrap" role="region" aria-label="Empfangswege im Vergleich" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>Kriterium</th>
+              <th>Legales IPTV / OTT</th>
+              <th>Kabel-TV (DVB-C)</th>
+              <th>Satellit (DVB-S2)</th>
+              <th>Antenne (DVB-T2 HD)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Laufende Kosten / Monat</strong></td>
+              <td>6,99 € – 14,99 € (Öffentlich-Rechtliche oft kostenlos per Mediathek/Joyn Free)</td>
+              <td>ca. 9,99 € – 14,99 € Einzelnutzervertrag (nach Ende Nebenkostenprivileg)</td>
+              <td>0 € (Öffentlich-Rechtliche) / ca. 6,99 € für HD+ Privatsender</td>
+              <td>0 € (Öffentlich-Rechtliche) / ca. 7,99 € freenet TV für Private</td>
+            </tr>
+            <tr>
+              <td><strong>Installation &amp; Hardware</strong></td>
+              <td>Kein Bohren, kein Kabel — App auf Smart-TV oder HDMI-Stick</td>
+              <td>Kabeldose in der Wohnung erforderlich</td>
+              <td>Schüssel + Verkabelung (oft Vermieter-Zustimmung nötig)</td>
+              <td>Zimmer- oder Dachantenne + DVB-T2-Tuner/CI+-Modul</td>
+            </tr>
+            <tr>
+              <td><strong>Mehrere Räume &amp; Handy</strong></td>
+              <td class="yes-tag">Ja (2–4 parallele Streams, TV + Smartphone + EU-Urlaub)</td>
+              <td>Nur an verlegten TV-Dosen (Multiroom meist kostenpflichtig)</td>
+              <td>Zusätzliche Leitungen / Unicable-Verteiler nötig</td>
+              <td>Pro Fernseher eigener Tuner &amp; ggf. eigenes freenet-Abo</td>
+            </tr>
+            <tr>
+              <td><strong>Pause, Neustart &amp; Cloud-DVR</strong></td>
+              <td class="yes-tag">Standardmäßig integriert (50–150h Cloud-Speicher)</td>
+              <td>Nur mit extra Receiver oder Festplatte</td>
+              <td>Nur mit Festplatten-Receiver / USB-Recording</td>
+              <td>Stark eingeschränkt</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-raised">
+    <div class="container legal-check">
+      <div>
+        <h2>So erkennen Sie legales IPTV</h2>
+        <p>
+          Seriöse Anbieter bestehen alle fünf Punkte. Fehlt einer, lassen Sie die Finger davon: Unlizenzierte Streams
+          sind auch für Zuschauer riskant.
+        </p>
+        <a href="/recht-wissen/ist-iptv-legal/" class="btn btn-accent"><Icon name="scales-bold" />Rechtslage 2026 nachlesen</a>
+      </div>
+      <ul class="legal-points">
+        <li><Icon name="identification-card-duotone" /><strong>Transparentes Impressum:</strong> Deutscher oder europäischer Betreiber mit ladungsfähiger Anschrift und Umsatzsteuer-ID.</li>
+        <li><Icon name="currency-eur-duotone" /><strong>Realistische Preisstruktur:</strong> Offizielle Lizenzpakete kosten ca. 6,99 € bis 16,00 €/Monat — keine „20.000 Sender + Sky/DAZN für 50 €/Jahr“.</li>
+        <li><Icon name="storefront-duotone" /><strong>Offizielle App-Stores:</strong> Die App stammt direkt aus dem Apple App Store, Google Play Store, Samsung Tizen oder LG Content Store (kein Sideloading dubioser APKs).</li>
+        <li><Icon name="credit-card-duotone" /><strong>Reguläre Zahlungsarten:</strong> SEPA-Lastschrift, Kreditkarte, PayPal oder Mobilfunk-/Festnetzrechnung — niemals anonyme Krypto- oder WhatsApp-Zahlungen.</li>
+        <li><Icon name="gavel-duotone" /><strong>Klare Rechtslage:</strong> Unlizenzierte Streams verstoßen gegen § 106 UrhG und können Abmahnungen sowie strafrechtliche Ermittlungen auslösen.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="container">
+      <div class="split split-reverse">
+        <PageFigure
+          src="/images/brand/iptv-family-viewing.png"
+          alt="Familie mit Großmutter und zwei Kindern beim gemeinsamen Fernsehabend auf dem Sofa"
+        />
+        <div>
+          <h2>Alle sechs Themenbereiche</h2>
+          <ul class="link-rows">
+            {HUBS.map((hub) => (
+              <li>
+                <a href={hub.slug}>
+                  <Icon name={iconFor(hub.slug)} />
+                  <strong>{hub.label}</strong>
+                  <span>{hub.description}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="block-title">Aktuell besonders gefragt</h2>
+      <div class="grid-2">
+        <article class="card">
+          <Icon name={iconFor('/vergleich/iptv-aufnehmen-cloud-speicher/')} class="card-icon" />
+          <h3>Cloud-DVR: 60-/90-Tage-Löschfristen &amp; Vorspulsperren</h3>
+          <p>
+            Bei MagentaTV 2.0 werden Cloud-Aufnahmen automatisch nach 90 Tagen (ÖR/RTL) bzw. 60 Tagen (ProSiebenSat.1) gelöscht.
+            Unser Vergleich zeigt, welcher Anbieter welche Grenzen setzt.
+          </p>
+          <a href="/vergleich/iptv-aufnehmen-cloud-speicher/" class="card-link">Zur Cloud-DVR-Matrix</a>
+        </article>
+
+        <article class="card">
+          <Icon name={iconFor('/geraete-apps/fire-tv-stick-vega-os-iptv/')} class="card-icon" />
+          <h3>Amazon Fire TV Stick 2026 &amp; Vega OS</h3>
+          <p>
+            Neue Fire-TV-Sticks mit Linux-basiertem Vega OS sperren Android-APKs und klassisches Sideloading. Welche deutschen
+            TV-Apps laufen und welche Alternativen sich lohnen.
+          </p>
+          <a href="/geraete-apps/fire-tv-stick-vega-os-iptv/" class="card-link">Zum Vega-OS-Check</a>
+        </article>
+
+        <article class="card">
+          <Icon name={iconFor('/geraete-apps/iptv-fuer-senioren/')} class="card-icon" />
+          <h3>IPTV für Senioren: Echte Zifferntasten (0–9)</h3>
+          <p>
+            Welche Streaming-Geräte (waipu.tv Stick 2. Gen., MagentaTV One 2. Gen., HD+ IP Stick) tatsächlich physische
+            Zahlentasten, Beleuchtung und HDMI-CEC bieten.
+          </p>
+          <a href="/geraete-apps/iptv-fuer-senioren/" class="card-link">Zum Senioren-Ratgeber</a>
+        </article>
+
+        <article class="card">
+          <Icon name={iconFor('/probleme-hilfe/iptv-50hz-60hz-ruckelt/')} class="card-icon" />
+          <h3>Laufschrift ruckelt? Das 50-Hz-/60-Hz-Problem</h3>
+          <p>
+            Deutsches Live-TV sendet mit 50 Bildern pro Sekunde, viele Sticks laufen ab Werk mit 60 Hz. Mit wenigen Klicks
+            verschwindet das Ruckeln trotz unveränderter Leitung.
+          </p>
+          <a href="/probleme-hilfe/iptv-50hz-60hz-ruckelt/" class="card-link">Zur 50-Hz-Anleitung</a>
+        </article>
+      </div>
+
+      <h3 class="block-title">Direkte Duelle &amp; Spezial-Ratgeber</h3>
+      <div class="pills">
+        {guides.map((guide) => (
+          <a href={guide.href}>
+            {guide.label}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <div class="band">
+    <div class="container">
+      <FaqSection items={faqs} />
+    </div>
+  </div>
+
+  <section class="finale">
+    <img
+      class="finale-image"
+      {...livingRoom}
+      sizes="100vw"
+      alt="Wohnzimmer am Abend mit Fußballübertragung auf dem Smart-TV, Tablet auf dem Couchtisch und Blick auf den Kölner Dom"
+      loading="lazy"
+      decoding="async"
+    />
+    <div class="container finale-inner">
+      <h2>Der nächste Fernsehabend kommt übers Internet</h2>
+      <p>Geräte antippen, und Sie sehen, welcher legale Tarif zu Ihrem Haushalt passt.</p>
+      <div class="btn-row">
+        <a href="#tarif-konfigurator" class="btn btn-accent"><Icon name="magic-wand-bold" />Passenden Tarif finden</a>
+        <a href="/kabel-alternativen/nebenkostenprivileg-wechsel/" class="btn btn-ghost"><Icon name="plugs-bold" />Kabel-TV kündigen</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

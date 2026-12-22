@@ -1,0 +1,341 @@
+---
+import '@fontsource-variable/mona-sans/wdth.css';
+import fontLatin from '@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2?url';
+import '../styles/icons.css';
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import { SITE, HUBS, FOOTER_COLUMNS } from '../config/site';
+import type { EntityRef } from '../utils/seo';
+import { addHeadingAnchors } from '../utils/toc';
+import { addCardIcons, iconFor } from '../utils/icons';
+
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+export interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  breadcrumbs?: BreadcrumbItem[];
+  articleType?: 'WebPage' | 'Article' | 'TechArticle' | 'CollectionPage';
+  schemaExtra?: Record<string, unknown>[];
+  dateModified?: string;
+  aboutEntities?: EntityRef[];
+  ogImage?: string;
+  lcpImage?: { src: string; srcset?: string; sizes?: string };
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  breadcrumbs = [],
+  articleType = 'Article',
+  schemaExtra = [],
+  dateModified = SITE.lastVerifiedIso,
+  aboutEntities = [],
+  ogImage,
+  lcpImage,
+} = Astro.props;
+
+const normalizedPath = canonicalPath.endsWith('/') ? canonicalPath : `${canonicalPath}/`;
+const canonicalUrl = `${SITE.siteUrl}${normalizedPath === '//' ? '/' : normalizedPath}`;
+const absoluteOgImage = ogImage
+  ? ogImage.startsWith('http')
+    ? ogImage
+    : `${SITE.siteUrl}${ogImage.startsWith('/') ? ogImage : `/${ogImage}`}`
+  : undefined;
+const robotsDirective = SITE.allowIndexing ? 'index, follow' : 'noindex, nofollow';
+
+const formattedAbout =
+  aboutEntities.length > 0
+    ? aboutEntities.map((e) => ({
+        '@type': e.type || 'Thing',
+        name: e.name,
+        ...(e.sameAs ? { sameAs: e.sameAs } : {}),
+      }))
+    : undefined;
+
+const breadcrumbJsonLd =
+  breadcrumbs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbs.map((item, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: item.label,
+          ...(item.href ? { item: `${SITE.siteUrl}${item.href}` } : { item: canonicalUrl }),
+        })),
+      }
+    : null;
+
+const primarySchema =
+  articleType === 'Article' || articleType === 'TechArticle'
+    ? {
+        '@context': 'https://schema.org',
+        '@type': articleType,
+        headline: title,
+        description,
+        inLanguage: 'de-DE',
+        datePublished: SITE.lastVerifiedIso,
+        dateModified,
+        isAccessibleForFree: true,
+        ...(absoluteOgImage ? { image: [absoluteOgImage] } : {}),
+        ...(formattedAbout ? { about: formattedAbout } : {}),
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': canonicalUrl,
+        },
+        author: {
+          '@type': 'Organization',
+          name: SITE.name,
+          url: `${SITE.siteUrl}/redaktion-testmethodik/`,
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: SITE.name,
+          url: `${SITE.siteUrl}/`,
+        },
+      }
+    : {
+        '@context': 'https://schema.org',
+        '@type': articleType,
+        name: title,
+        description,
+        url: canonicalUrl,
+        inLanguage: 'de-DE',
+        ...(formattedAbout ? { about: formattedAbout } : {}),
+      };
+
+const allSchemas = [primarySchema, ...(breadcrumbJsonLd ? [breadcrumbJsonLd] : []), ...schemaExtra];
+
+const currentPath = Astro.url.pathname;
+const isHome = normalizedPath === '/' || normalizedPath === '//';
+
+// Articles get anchors on every h2 and a table of contents built from them
+const { html: contentHtml, items: tocItems } = isHome
+  ? { html: '', items: [] }
+  : addHeadingAnchors(addCardIcons(await Astro.slots.render('default')));
+const showToc = articleType !== 'WebPage' && articleType !== 'CollectionPage' && tocItems.length >= 3;
+
+const footerColumns = [
+  { heading: 'Top-Vergleiche', items: FOOTER_COLUMNS.vergleiche },
+  { heading: 'Hilfe & Rechner', items: FOOTER_COLUMNS.hilfeRechner },
+  { heading: 'Redaktion & Wissen', items: FOOTER_COLUMNS.redaktion },
+  { heading: 'Rechtliches', items: FOOTER_COLUMNS.rechtliches },
+];
+---
+
+<!doctype html>
+<html lang={SITE.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robotsDirective} />
+    <meta name="theme-color" content="#000000" />
+    <link rel="preload" href={fontLatin} as="font" type="font/woff2" crossorigin />
+    {lcpImage && (
+      <link
+        rel="preload"
+        as="image"
+        href={lcpImage.src}
+        imagesrcset={lcpImage.srcset}
+        imagesizes={lcpImage.sizes}
+        fetchpriority="high"
+      />
+    )}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="de-DE" href={canonicalUrl} />
+    <link rel="alternate" hreflang="x-default" href={canonicalUrl} />
+
+    <meta property="og:locale" content={SITE.locale} />
+    <meta property="og:type" content={articleType === 'WebPage' ? 'website' : 'article'} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={SITE.name} />
+    {absoluteOgImage && <meta property="og:image" content={absoluteOgImage} />}
+
+    <meta name="twitter:card" content={absoluteOgImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {absoluteOgImage && <meta name="twitter:image" content={absoluteOgImage} />}
+
+    {allSchemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </head>
+  <body>
+    <a href="#hauptinhalt" class="skip-link">Direkt zum Inhalt springen</a>
+
+    {!SITE.allowIndexing && (
+      <div class="staging-banner">
+        <div class="container">
+          <span>
+            <strong>Vorab-Entwurf:</strong> Suchmaschinen-Indexierung ist deaktiviert (<code>noindex, nofollow</code>).
+          </span>
+          <span>Datenstand: {SITE.lastVerifiedDe}</span>
+        </div>
+      </div>
+    )}
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="brand-link" aria-label={`${SITE.name}, Startseite`}>
+          <img src="/images/brand/iptv-deutschland-logo-orange.svg" alt="IPTV Deutschland Logo" width="44" height="44" />
+          <span>{SITE.name}</span>
+        </a>
+
+        <button type="button" class="nav-toggle" id="nav-toggle-btn" aria-expanded="false" aria-controls="main-nav">
+          <span class="nav-toggle-icon" aria-hidden="true"></span>
+          Menü
+        </button>
+
+        <nav class="main-nav" id="main-nav" aria-label="Hauptnavigation">
+          <ul>
+            {HUBS.map((hub) => (
+              <li>
+                <a
+                  href={hub.slug}
+                  aria-current={currentPath === hub.slug ? 'page' : currentPath.startsWith(hub.slug) ? 'true' : undefined}
+                >
+                  <Icon name={iconFor(hub.slug)} class="nav-icon" />
+                  {hub.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a href="/vergleich/iptv-anbieter/" class="btn btn-accent btn-small"><Icon name="chart-bar-horizontal-bold" />Tarife vergleichen</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="hauptinhalt" tabindex="-1">
+      {Astro.slots.has('header') && (
+        <div class="masthead">
+          <div class="container">
+            {breadcrumbs.length > 0 && (
+              <nav class="breadcrumbs" aria-label="Brotkrümel-Navigation">
+                <ol>
+                  {breadcrumbs.map((crumb, idx) => (
+                    <li>
+                      {crumb.href && idx < breadcrumbs.length - 1 ? (
+                        <a href={crumb.href}>{crumb.label}</a>
+                      ) : (
+                        <span aria-current="page">{crumb.label}</span>
+                      )}
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            )}
+            <slot name="header" />
+          </div>
+        </div>
+      )}
+
+      {isHome ? (
+        <slot />
+      ) : (
+        <div class:list={['container', 'page-body', { 'has-toc': showToc }]}>
+          {showToc && (
+            <details class="toc" id="toc" open>
+              <summary>Auf dieser Seite</summary>
+              <nav aria-label="Inhaltsverzeichnis">
+                <ul>
+                  {tocItems.map((item) => (
+                    <li><a href={`#${item.id}`} set:html={item.label} /></li>
+                  ))}
+                </ul>
+              </nav>
+            </details>
+          )}
+          <div class="page-content" set:html={contentHtml} />
+        </div>
+      )}
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <a href="/" class="brand-link" aria-label={`${SITE.name}, Startseite`}>
+            <img src="/images/brand/iptv-deutschland-logo-orange.svg" alt="IPTV Deutschland Logo" width="44" height="44" loading="lazy" />
+            <span>{SITE.name}</span>
+          </a>
+          <p>{SITE.tagline}</p>
+        </div>
+
+        <div class="footer-grid">
+          {footerColumns.map((column) => (
+            <div>
+              <h2>{column.heading}</h2>
+              <ul>
+                {column.items.map((item) => (
+                  <li><a href={item.href}>{item.label}</a></li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <div class="footer-bottom">
+          <span>
+            Ausschließlich legale, in Deutschland lizenzierte IPTV- und Internet-TV-Angebote. Keine Bewerbung unlizenzierter Streams.
+          </span>
+          <span>Zuletzt geprüft am {SITE.lastVerifiedDe}</span>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (() => {
+        const btn = document.getElementById('nav-toggle-btn');
+        const nav = document.getElementById('main-nav');
+        if (btn && nav) {
+          const setOpen = (open) => {
+            nav.classList.toggle('open', open);
+            btn.setAttribute('aria-expanded', String(open));
+          };
+          btn.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+          document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && nav.classList.contains('open')) {
+              setOpen(false);
+              btn.focus();
+            }
+          });
+          document.addEventListener('click', (event) => {
+            if (!nav.contains(event.target) && !btn.contains(event.target)) setOpen(false);
+          });
+        }
+
+        const toc = document.getElementById('toc');
+        if (toc) {
+          // Always open beside the article, collapsed by default when stacked above it
+          const wide = window.matchMedia('(min-width: 1100px)');
+          const sync = () => { toc.open = wide.matches; };
+          sync();
+          wide.addEventListener('change', sync);
+
+          const links = new Map([...toc.querySelectorAll('a')].map((a) => [a.hash.slice(1), a]));
+          const spy = new IntersectionObserver((entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              links.forEach((a) => a.removeAttribute('aria-current'));
+              links.get(entry.target.id)?.setAttribute('aria-current', 'true');
+            }
+          }, { rootMargin: '-15% 0px -70% 0px' });
+          links.forEach((_, id) => {
+            const heading = document.getElementById(id);
+            if (heading) spy.observe(heading);
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

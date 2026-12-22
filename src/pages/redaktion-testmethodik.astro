@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout
+  title="Redaktion, Prüfmethodik & Transparenz"
+  description="Wie wir legale IPTV-Anbieter in Deutschland vergleichen: 24-Monats-Kostenrechnung, Quellenprüfung, Rechtskonformität und klare Trennung von Fakten."
+  canonicalPath="/redaktion-testmethodik/"
+  ogImage="/images/brand/iptv-deutschland-hero-1536.webp"
+  breadcrumbs={[{ label: 'Startseite', href: '/' }, { label: 'Redaktion & Prüfmethodik' }]}
+  articleType="WebPage"
+>
+  <header class="page-header" slot="header">
+    <div class="page-header-text">
+      <h1>IPTV-Testmethodik &amp; Redaktionsstandards: So prüfen wir deutsche Anbieter</h1>
+      <p class="lead">
+        Warum wir keine pauschalen Fantasie-Noten vergeben, wie wir 24-Monats-Gesamtkosten berechnen und warum auf dieser
+        Plattform ausschließlich lizenzierte deutsche TV-Angebote berücksichtigt werden.
+      </p>
+      <ul class="page-meta">
+        <li>Redaktionsstandards</li>
+        <li>Stand: {SITE.lastVerifiedDe}</li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="content-section prose">
+    <h2>1. Strikte Begrenzung auf legale, lizenzierte Anbieter</h2>
+    <p>
+      Im deutschen Suchmarkt vermischen sich seriöse Internet-TV-Dienste mit unlizenzierten Schwarzmarkt-Resellern.
+      Unsere Redaktion listet, vergleicht und verlinkt ausschließlich in Deutschland rechtmäßig betriebene IPTV-, OTT- und
+      Rundfunkangebote (z. B. Deutsche Telekom, Exaring AG/waipu.tv, Zattoo, Vodafone, 1&amp;1, Telefónica/o2, HD PLUS,
+      Sky Deutschland, ProSiebenSat.1/Joyn, RTL Deutschland sowie regionale Glasfaser-Netzbetreiber).
+    </p>
+    <p>
+      Rechtswidrige Angebote werden ausschließlich in unseren Verbraucherschutz-Ratgebern sachlich eingeordnet, damit
+      Nutzer Betrugsmerkmale und straf- bzw. zivilrechtliche Risiken frühzeitig erkennen.
+    </p>
+
+    <h2>2. Wie wir Preise &amp; 24-Monats-Gesamtkosten (TCO) prüfen</h2>
+    <ol>
+      <li><strong>Direktprüfung bei Anbietern:</strong> Alle ausgewiesenen Tarifpreise, Laufzeiten, Stream-Limits und Cloud-DVR-Bedingungen werden anhand der offiziellen Anbieterseiten und verifizierter Fachquellen dokumentiert (letzter Abgleich: {SITE.lastVerifiedDe}).</li>
+      <li><strong>Keine Verschleierung von Preissprüngen:</strong> Tarife mit kostenlosen oder vergünstigten Aktionsmonaten (z. B. 6 Monate 0 € bei MagentaTV Smart, danach 11 €/Monat) werden konsequent auf 24 Monate hochgerechnet.</li>
+      <li><strong>Zusatzoptionen einbeziehen:</strong> Notwendige Aufpreise wie die waipu.tv Mobil-Option (+3,00 €/Monat für uneingeschränktes mobiles Streaming der Privatsender) oder optionale Hardware-Mieten werden offen ausgewiesen.</li>
+      <li><strong>Keine erfundenen Testnoten:</strong> Wo keine eigenen Labor-Messreihen vorliegen, kennzeichnen wir technische Kennwerte (z. B. Datenraten oder Latenz-Werte aus Fachpublikationen) transparent und erfinden keine künstlichen 98/100-Punkte-Siegel.</li>
+    </ol>
+
+    <h2 id="transparenz">3. Finanzierung, Partnerschaften &amp; Unabhängigkeit</h2>
+    <div class="callout callout-legal">
+      <strong class="callout-title">Aktueller Status (Vorab-Version)</strong>
+      <p>{SITE.monetizationNotice}</p>
+    </div>
+    <p>
+      Sollten zukünftig Partnerprogramme (Affiliate-Links) eingesetzt werden, erfolgt eine eindeutige Kennzeichnung direkt
+      am jeweiligen Link (<code>*Werbelink</code> gemäß UWG) sowie die technische Auszeichnung mit <code>rel="sponsored noopener"</code>.
+      Partnerprovisionen haben keinen Einfluss auf die Reihenfolge in unseren 24-Monats-Kostenrechnern.
+    </p>
+
+    <h2>4. Verantwortliche Redaktion</h2>
+    <p>
+      Redaktionelle Leitung: <span class="placeholder-mark">{SITE.legal.editorialAuthor}</span><br />
+      Korrekturhinweise zu Tarifänderungen senden Sie bitte an: <span class="placeholder-mark">{SITE.legal.email}</span>
+    </p>
+  </section>
+</BaseLayout>

@@ -1,0 +1,158 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageFigure from '../../components/PageFigure.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import { SITE } from '../../config/site';
+import { buildFaqSchema, buildItemListSchema, GERMAN_IPTV_ENTITIES } from '../../utils/seo';
+
+const faqs = [
+  {
+    question: 'Wie unterscheiden sich die großen legalen IPTV-Anbieter in Deutschland?',
+    answer:
+      'Die Unterschiede liegen vor allem bei den 24-Monats-Gesamtkosten (inkl. Aktionsmonaten), den parallelen Streams (1 bis 4), der mobilen/EU-Nutzung privater Sender (waipu.tv +3,00 €/Monat Mobil-Option; Zattoo Smart HD nur Smart-TV) sowie den Cloud-Aufnahmelimits (MagentaTV löscht nach 60/90 Tagen; HD+ IP bietet keine Aufnahmen).',
+  },
+  {
+    question: 'Welche legalen IPTV-Dienste enthalten die privaten HD-Sender (RTL & ProSieben)?',
+    answer:
+      'Alle kostenpflichtigen Basistarife von MagentaTV, waipu.tv (Perfect Plus bzw. Comfort), Zattoo (ab Smart HD), 1&1 HD TV, Vodafone GigaTV Net, o2 TV und HD+ IP enthalten die großen deutschen Privatsender in HD.',
+  },
+  {
+    question: 'Kann ich mehrere Anbieter erst testen, bevor ich mich entscheide?',
+    answer:
+      'Ja. Dienste wie waipu.tv und Zattoo bieten häufig einen kostenlosen Testmonat bzw. 30 Tage Probezeitraum für Neukunden. Zudem sind Flex-Tarife (u. a. MagentaTV Flex, HD+ IP, 1&1 HD TV Flex) jederzeit monatlich kündbar.',
+  },
+];
+
+const hubItems = [
+  { name: 'IPTV-Anbieter Vergleich & 24-Monats-Rechner', url: '/vergleich/iptv-anbieter/' },
+  { name: 'IPTV monatlich kündbar', url: '/vergleich/iptv-monatlich-kuendbar/' },
+  { name: 'waipu.tv vs. Zattoo', url: '/vergleich/waipu-vs-zattoo/' },
+  { name: 'waipu.tv vs. MagentaTV', url: '/vergleich/waipu-vs-magentatv/' },
+  { name: 'MagentaTV ohne Telekom Internet', url: '/vergleich/magentatv-ohne-telekom/' },
+  { name: 'IPTV aufnehmen & Cloud-Speicher Vergleich', url: '/vergleich/iptv-aufnehmen-cloud-speicher/' },
+  { name: 'Türkische & internationale Sender legal', url: '/vergleich/tuerkische-sender-legal/' },
+];
+---
+
+<BaseLayout
+  title="IPTV Vergleich: Alle legalen Anbieter, Kosten & Duelle"
+  description="Alle legalen IPTV- und Internet-TV-Vergleiche für Deutschland: 24-Monats-Rechner, monatlich kündbare Tarife, Cloud-DVR & Direktvergleiche."
+  canonicalPath="/vergleich/"
+  ogImage="/images/brand/iptv-provider-comparison-1536.webp"
+  breadcrumbs={[{ label: 'Startseite', href: '/' }, { label: 'Vergleich' }]}
+  articleType="CollectionPage"
+  aboutEntities={[GERMAN_IPTV_ENTITIES.iptv, GERMAN_IPTV_ENTITIES.telekom, GERMAN_IPTV_ENTITIES.waipu, GERMAN_IPTV_ENTITIES.zattoo]}
+  schemaExtra={[buildItemListSchema('IPTV-Vergleiche für Deutschland', hubItems), buildFaqSchema(faqs)]}
+>
+  <header class="page-header" slot="header">
+    <div class="page-header-text">
+      <h1>IPTV Vergleich Deutschland: Alle legalen Internet-TV-Anbieter &amp; Tests</h1>
+      <p class="lead">
+        Finden Sie den passenden lizenzierten TV-Anbieter für Ihren Haushalt — mit echter 24-Monats-Gesamtkostenrechnung,
+        offenen Hinweisen zu versteckten Aufpreisen und geprüften Detailvergleichen.
+      </p>
+      <ul class="page-meta">
+        <li>Stand: {SITE.lastVerifiedDe}</li>
+      </ul>
+    </div>
+    <PageFigure
+      src="/images/brand/iptv-provider-comparison.png"
+      alt="Drei Tarifkarten auf einem Wohnzimmertisch vor einem Smart-TV mit Streaming-Oberfläche"
+      caption="Moderne legale IPTV- und OTT-Plattformen vereinen Live-TV, Mediatheken und Streaming-Dienste auf einer Oberfläche."
+      priority={true}
+    />
+  </header>
+
+  <section class="content-section">
+    <h2>Alle Vergleichs-Ratgeber &amp; Werkzeuge</h2>
+    <div class="grid-2">
+      <article class="card">
+        <h3>IPTV-Anbieter-Vergleich mit 24-Monats-Kostenrechner</h3>
+        <p>
+          Alle 12 geprüften Tarife von MagentaTV, waipu.tv, Zattoo, 1&amp;1 TV, Vodafone GigaTV Net, o2 TV und HD+ IP
+          inklusive interaktivem Filter für Mobil-Option, Streams und Cloud-DVR.
+        </p>
+        <span class="badge">Hauptvergleich + Rechner</span>
+        <a href="/vergleich/iptv-anbieter/" class="card-link">Zum Anbieter-Vergleich &amp; Rechner</a>
+      </article>
+
+      <article class="card">
+        <h3>IPTV monatlich kündbar: Alle flexiblen Tarife</h3>
+        <p>
+          Welche legalen TV-Dienste Sie jeden Monat beenden oder pausieren können — und ab wann sich ein
+          24-Monats-Vertrag tatsächlich rechnet.
+        </p>
+        <span class="badge">Ohne Laufzeit</span>
+        <a href="/vergleich/iptv-monatlich-kuendbar/" class="card-link">Flexible Tarife vergleichen</a>
+      </article>
+
+      <article class="card">
+        <h3>waipu.tv vs. Zattoo</h3>
+        <p>
+          Deutschlands beliebteste OTT-Apps im Faktencheck: 24-Monats-Kosten (inkl. +3 € Mobil-Option),
+          Full-HD 1080p50, Umschaltzeiten, EU-Urlaub (90 Tage) und Aufnahme-Regeln.
+        </p>
+        <span class="badge">Direktvergleich</span>
+        <a href="/vergleich/waipu-vs-zattoo/" class="card-link">waipu.tv vs. Zattoo öffnen</a>
+      </article>
+
+      <article class="card">
+        <h3>waipu.tv vs. MagentaTV</h3>
+        <p>
+          Lohnt sich MagentaTV Smart (0 € für 6 Monate + RTL+) oder waipu.tv Perfect Plus (300+ Sender &amp; 150h Dauer-Speicher)?
+          Inklusive 60-/90-Tage-Löschfrist-Check.
+        </p>
+        <span class="badge">Direktvergleich</span>
+        <a href="/vergleich/waipu-vs-magentatv/" class="card-link">waipu.tv vs. MagentaTV öffnen</a>
+      </article>
+
+      <article class="card">
+        <h3>MagentaTV ohne Telekom Internet</h3>
+        <p>
+          Alle fünf anbieterunabhängigen OTT-Tarife (Flex, Smart, Smart+, SmartStream, MegaStream) für
+          Vodafone-, 1&amp;1- und Glasfaser-Kunden durchgerechnet.
+        </p>
+        <span class="badge">Fremdanschluss</span>
+        <a href="/vergleich/magentatv-ohne-telekom/" class="card-link">Zum MagentaTV-OTT-Guide</a>
+      </article>
+
+      <article class="card">
+        <h3>IPTV aufnehmen: Cloud-Speicher, 60-/90-Tage-Frist &amp; Vorspulen</h3>
+        <p>
+          Wo Aufnahmen nach 60 oder 90 Tagen verschwinden, wo RTL &amp; ProSieben das Vorspulen sperren und welche
+          Dienste überhaupt keine Cloud-Aufnahme bieten.
+        </p>
+        <span class="badge">Wichtig für Aufnahmen</span>
+        <a href="/vergleich/iptv-aufnehmen-cloud-speicher/" class="card-link">Zur Cloud-DVR-Matrix</a>
+      </article>
+
+      <article class="card">
+        <h3>Türkische &amp; internationale Sender legal streamen</h3>
+        <p>
+          Geprüfte, 100 % legale Auslandspakete im Vergleich: waipu.tv Türk-Paketi (9,99 €/Monat), Zattoo,
+          MagentaTV und NetCologne statt illegaler Schwarzmarkt-Abos.
+        </p>
+        <span class="badge">Internationale Sender</span>
+        <a href="/vergleich/tuerkische-sender-legal/" class="card-link">Zu den legalen Auslandspaketen</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="content-section prose">
+    <h2>In 3 Schritten zum passenden legalen IPTV-Tarif</h2>
+    <ol>
+      <li><strong>Laufzeit &amp; Gesamtkosten prüfen:</strong> Entscheiden Sie zuerst, ob Sie maximale Flexibilität (<a href="/vergleich/iptv-monatlich-kuendbar/">monatlich kündbare Tarife</a>) bevorzugen oder über 24 Monate mit Aktionsmonaten sparen möchten (z. B. MagentaTV Smart eff. 8,25 €/Monat inkl. RTL+).</li>
+      <li><strong>Nutzungsprofil abgleichen:</strong> Prüfen Sie die drei häufigsten Fallstricke vor der Buchung — parallele Streams im Haushalt (1 bis 4), mobile/EU-Nutzung privater Sender (waipu.tv +3,00 €/Monat Mobil-Option; Zattoo Smart HD nur Smart-TV) sowie <a href="/vergleich/iptv-aufnehmen-cloud-speicher/">Cloud-Aufnahmefristen</a>.</li>
+      <li><strong>Hardware &amp; Heimnetz checken:</strong> Für ältere Fernseher oder Senioren lohnt oft direkt ein Stick mit echten Zifferntasten (<a href="/geraete-apps/">Hardware-Übersicht</a>).</li>
+    </ol>
+
+    <h2>Weiterführende Entscheidungshilfen</h2>
+    <ul>
+      <li>Unsicher wegen Kabel-Kündigung? <a href="/kabel-alternativen/nebenkostenprivileg-wechsel/">Nebenkostenprivileg-Check &amp; Kündigungsvorlage</a></li>
+      <li>Welche Hardware passt zum Tarif? <a href="/geraete-apps/">TV-Sticks, 2026 Vega OS &amp; Senioren-Boxen</a></li>
+      <li>Reicht Ihre Internetleitung? <a href="/recht-wissen/bandbreite-datenverbrauch-rechner/">Interaktiver Mbit/s- &amp; GB-Rechner</a></li>
+    </ul>
+  </section>
+
+  <FaqSection items={faqs} />
+</BaseLayout>

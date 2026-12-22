@@ -1,0 +1,9 @@
+﻿domain,https_and_url_hygiene,rendering_and_crawl_signals,freshness_hygiene,automated_access_friction,cwv_robots_sitemap_canonical_status
+iptv-anbieter.info,HTTPS; mixed legacy .html + /iptv-news/,Static HTML parses cleanly; JS tariff filter blocked extract,"Mixed (Dec/Aug 2026 on hubs, undated legacy guides, 2022 study)",Moderate (2/7 blocked),Unavailable (requires live Screaming Frog + PSI audit)
+verivox.de,HTTPS; clean semantic German folders,SSR HTML tables & breadcrumbs; heavy CMP consent DOM,Consistent baseline stamps (15.10.2026),Low (1/5 blocked),Unavailable
+internet.check24.de,HTTPS; clean subdomain + 3-tier folders,"Clean SSR tables, breadcrumbs, author bio + LinkedIn",High discipline (10.12.2026),Low (0/3 blocked),Unavailable
+waipu.tv,HTTPS; clean intent-mapped slugs,Heavy 25+ bundle DOM nodes; clean Zendesk /hilfe/,Undated landers; dated /magazin/,Low-Med (1/4 blocked),Unavailable
+telekom.de,HTTPS; clean /magenta-tv/ + /hilfe/,SSR matrix & FAQ accordion; JS-heavy configurators,Dated /hilfe/ (09/2026); undated landers,High on configurators (2/3 blocked),Unavailable
+zattoo.com/de,HTTPS; clean /de/tv-ratgeber/,Lightweight editorial templates with HTML tables & FAQs,Explicitly dated (06.10.2026),High on app/product pages (2/3 blocked),Unavailable
+chip.de / computerbild.de / connect.de,HTTPS; numeric IDs in URLs,Heavy ad-tech & CMP DOM weight; strong test boxes,Mixed (CHIP/DSLWEB 12/2026; ComputerBild 05/2025),High WAF blocking,Unavailable
+Target Architecture (This Project),HTTPS; timeless lowercase German slugs without years/extensions,Astro SSG raw HTML tables + <30KB interactive islands; zero ad/tracking bloat,Centralized data file with explicit Stand: 20.12.2026 stamps,Noindexing enforced until user approval,"Validated locally (HTML, canonicals, JSON-LD, sitemap, internal links)"

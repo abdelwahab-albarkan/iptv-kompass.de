@@ -1,0 +1,145 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageFigure from '../../components/PageFigure.astro';
+import QuickAnswer from '../../components/QuickAnswer.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import { SITE } from '../../config/site';
+import { buildFaqSchema, GERMAN_IPTV_ENTITIES } from '../../utils/seo';
+
+const faqs = [
+  {
+    question: 'Funktioniert MagentaTV auch mit Vodafone-, 1&1- oder Glasfaser-Internet?',
+    answer:
+      'Ja. Alle modernen MagentaTV-OTT-Tarife (Flex, Smart, Smart+, SmartStream, MegaStream) funktionieren über jeden ausreichend schnellen Internetanschluss in Deutschland — ganz ohne Telekom-DSL- oder Mobilfunkvertrag.',
+  },
+  {
+    question: 'Was unterscheidet MagentaTV Smart von MagentaTV Smart+?',
+    answer:
+      'Beide Tarife laufen 24 Monate (erste 6 Monate meist 0 €) und enthalten 180–210+ Sender, 100h Cloud-Speicher sowie RTL+ Premium. MagentaTV Smart+ (danach ca. 16 €/Monat statt 11 €) ergänzt zusätzlich einen monatlich frei wechselbaren Streaming-Dienst (Netflix, Disney+ oder HBO Max in der Werbe-Variante).',
+  },
+  {
+    question: 'Brauche ich für MagentaTV ohne Telekom-Internet die MagentaTV One Box?',
+    answer:
+      'Nein. Sie können MagentaTV per offizieller App auf Samsung/LG Smart-TVs, Android/Google TV, Apple TV 4K, Fire TV oder im Browser nutzen. Die MagentaTV One (2. Gen.) ist rein optional — bietet aber eine beleuchtete Zifferntasten-Fernbedienung und LAN-Anschluss.',
+  },
+];
+---
+
+<BaseLayout
+  title="MagentaTV ohne Telekom Internet: Alle 5 OTT-Tarife & Kosten"
+  description="MagentaTV unabhängig vom Internetanbieter nutzen: Flex, Smart, Smart+, SmartStream & MegaStream im 24-Monats-Check — Voraussetzungen & Tipps."
+  canonicalPath="/vergleich/magentatv-ohne-telekom/"
+  ogImage="/images/brand/iptv-apps-devices-1536.webp"
+  breadcrumbs={[
+    { label: 'Startseite', href: '/' },
+    { label: 'Vergleich', href: '/vergleich/' },
+    { label: 'MagentaTV ohne Telekom Internet' },
+  ]}
+  aboutEntities={[GERMAN_IPTV_ENTITIES.telekom, GERMAN_IPTV_ENTITIES.ott]}
+  schemaExtra={[buildFaqSchema(faqs)]}
+>
+  <header class="page-header" slot="header">
+    <div class="page-header-text">
+      <h1>MagentaTV ohne Telekom Internet: Standalone-IPTV-Tarife &amp; Check</h1>
+      <p class="lead">
+        Telekom MagentaTV ist längst kein reines DSL-Zusatzprodukt mehr. Alle fünf OTT-Tarife laufen per App an jedem
+        Vodafone-, 1&amp;1-, o2- oder Glasfaser-Anschluss — mit teils deutlichen Unterschieden bei Laufzeit und Gesamtkosten.
+      </p>
+      <ul class="page-meta">
+        <li>Unabhängig vom Internetanbieter</li>
+        <li>Stand: {SITE.lastVerifiedDe}</li>
+      </ul>
+    </div>
+    <PageFigure
+      src="/images/brand/iptv-apps-devices.png"
+      alt="Smart-TV, Streaming-Box, Smartphone und Tablet zeigen dieselbe Oberfläche"
+      caption="MagentaTV läuft per App über jeden Internetanschluss — ganz ohne Telekom-DSL oder Speedport-Router."
+      priority={true}
+    />
+  </header>
+
+  <QuickAnswer
+    summary="Ja — alle fünf MagentaTV-OTT-Tarife funktionieren ohne Telekom-Internetanschluss per App an jedem Vodafone-, 1&1-, o2- oder Glasfaser-Anschluss. MagentaTV Flex kostet 11,00 €/Monat (monatlich kündbar); die 24-Monats-Pakete Smart (11 €), Smart+ (16 €), SmartStream (20 €) und MegaStream (30 €, inkl. Apple TV+) starten häufig mit 6 Gratismonaten."
+  />
+
+  <section class="content-section">
+    <h2>Alle 5 MagentaTV-OTT-Tarife im Überblick (Stand: {SITE.lastVerifiedDe})</h2>
+    <div class="table-wrap" role="region" aria-label="Vergleichstabelle" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th>Tarif</th>
+            <th>Preisstruktur</th>
+            <th>Laufzeit</th>
+            <th>Enthaltene Streaming-Dienste</th>
+            <th>Für wen geeignet?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>MagentaTV Flex</strong></td>
+            <td class="num">ca. 11,00 €/Monat</td>
+            <td>Monatlich kündbar</td>
+            <td>MagentaTV+ (ohne RTL+/Netflix)</td>
+            <td>Maximale Flexibilität ohne 24-Monats-Bindung</td>
+          </tr>
+          <tr>
+            <td><strong>MagentaTV Smart</strong></td>
+            <td class="num">6M 0 €, danach 11,00 €/M (24M: 198,00 €)</td>
+            <td>24 Monate</td>
+            <td>MagentaTV+ &amp; <strong>RTL+ Premium</strong></td>
+            <td>Preisbewusste Dauer-Nutzer &amp; RTL+-Fans</td>
+          </tr>
+          <tr>
+            <td><strong>MagentaTV Smart+</strong></td>
+            <td class="num">6M 0 €, danach ca. 16,00 €/M</td>
+            <td>24 Monate</td>
+            <td>RTL+ Premium + <strong>1 wechselbarer Dienst</strong> (Netflix, Disney+ oder HBO Max m. Werbung)</td>
+            <td>Streamer, die jeden Monat flexibel den Dienst wechseln wollen</td>
+          </tr>
+          <tr>
+            <td><strong>MagentaTV SmartStream</strong></td>
+            <td class="num">6M 0 €, danach 20,00 €/M (24M: 360,00 € · eff. 15,00 €/M)</td>
+            <td>24 Monate</td>
+            <td>RTL+ Premium + Netflix (Standard m. Werbung) + Disney+ (Standard m. Werbung)</td>
+            <td>Haushalte, die alle drei Dienste dauerhaft parallel nutzen</td>
+          </tr>
+          <tr>
+            <td><strong>MagentaTV MegaStream</strong></td>
+            <td class="num">6M 0 €, danach 30,00 €/M (24M: 540,00 € · eff. 22,50 €/M)</td>
+            <td>24 Monate</td>
+            <td>RTL+ Premium + Netflix (Standard werbefrei) + Disney+ (Standard werbefrei) + <strong>Apple TV+</strong></td>
+            <td>Anspruchsvolle Haushalte ohne Werbeunterbrechung inkl. Apple TV+</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="content-section prose">
+    <h2>So buchen &amp; nutzen Sie MagentaTV am Fremdanschluss (Vodafone, 1&amp;1, Glasfaser)</h2>
+    <ol>
+      <li><strong>Tarif direkt als OTT-Variante wählen:</strong> Wählen Sie auf der offiziellen Seite der <a href="https://www.telekom.de/magenta-tv/tarife-und-optionen/magenta-tv-mit-app" target="_blank" rel="noopener noreferrer">Deutschen Telekom (MagentaTV mit App)</a> gezielt die Option „Unabhängig vom Internetanbieter“.</li>
+      <li><strong>App auf Endgerät installieren:</strong> Die offizielle MagentaTV-App ist für Samsung Tizen, LG webOS, Android TV / Google TV, Apple TV 4K, Fire TV sowie iOS/Android und Webbrowser verfügbar.</li>
+      <li><strong>Bestehende Konten verknüpfen:</strong> Bei Smart, Smart+, SmartStream oder MegaStream lassen sich vorhandene Netflix-, Disney+- oder RTL+-Konten in der Regel über den Telekom-Aktivierungslink übernehmen, sodass Profile und Merklisten erhalten bleiben.</li>
+    </ol>
+
+    <h2>Wichtige Hinweise vor der Buchung am Fremdanschluss</h2>
+    <ul>
+      <li><strong>Keine lokale Festplatte mehr:</strong> Aufnahmen laufen ausschließlich über den 100-Stunden-Cloud-Speicher mit automatischer Löschung nach <strong>90 Tagen</strong> (ÖR/RTL) bzw. <strong>60 Tagen</strong> (ProSiebenSat.1). <a href="/vergleich/iptv-aufnehmen-cloud-speicher/">Alle Aufnahmeregeln ansehen</a></li>
+      <li><strong>Achtung bei neuen 2026er Fire TV Sticks (Vega OS):</strong> Prüfen Sie vor dem Stick-Kauf unseren <a href="/geraete-apps/fire-tv-stick-vega-os-iptv/">Fire TV Vega OS Kompatibilitäts-Check</a>.</li>
+      <li><strong>Laufschrift-Ruckler vermeiden:</strong> Stellen Sie Ihren Stick/Apple TV auf 50 Hz ein — <a href="/probleme-hilfe/iptv-50hz-60hz-ruckelt/">zur 50-Hz-Anleitung</a>.</li>
+    </ul>
+  </section>
+
+  <RelatedLinks
+    items={[
+      { href: '/vergleich/waipu-vs-magentatv/', title: 'waipu.tv vs. MagentaTV', description: 'Preis-, Technik- und Hardware-Vergleich der beiden Marktführer.', tag: 'Duell' },
+      { href: '/vergleich/iptv-aufnehmen-cloud-speicher/', title: '60-/90-Tage-Löschfrist erklärt', description: 'Was MagentaTV-2.0-Nutzer beim Cloud-Speicher wissen müssen.', tag: 'Cloud-DVR' },
+      { href: '/geraete-apps/fire-tv-stick-vega-os-iptv/', title: 'Fire TV 2026 & Vega OS Check', description: 'App-Kompatibilität und Ruckler-Fixes auf neuen Amazon-Sticks.', tag: 'Hardware' },
+    ]}
+  />
+
+  <FaqSection items={faqs} />
+</BaseLayout>

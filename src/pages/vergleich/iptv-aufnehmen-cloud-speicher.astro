@@ -1,0 +1,175 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageFigure from '../../components/PageFigure.astro';
+import QuickAnswer from '../../components/QuickAnswer.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import { SITE } from '../../config/site';
+import { buildFaqSchema, GERMAN_IPTV_ENTITIES } from '../../utils/seo';
+
+const faqs = [
+  {
+    question: 'Warum löscht MagentaTV meine Cloud-Aufnahmen automatisch nach 60 bzw. 90 Tagen?',
+    answer:
+      'Auf neuer Hardware und MagentaTV 2.0 gibt es keine lokale Festplatte (wie beim früheren Media Receiver MR 401) mehr. Aufgrund von Lizenzvorgaben der Sendergruppen werden neue Cloud-Aufnahmen bei öffentlich-rechtlichen Sendern und der RTL-Gruppe nach 90 Tagen, bei Sendern der ProSiebenSat.1-Gruppe sogar schon nach 60 Tagen automatisch entfernt.',
+  },
+  {
+    question: 'Bei welchem legalen IPTV-Anbieter bleiben Aufnahmen besonders lange gespeichert?',
+    answer:
+      'Bei waipu.tv (50h im Comfort-Tarif, 150h bei Perfect Plus, 300h über Deutsche Glasfaser) gibt es keine pauschale 90-Tage-Löschfrist — Aufnahmen bleiben im Rahmen des Speicherlimits erhalten, solange das Abo aktiv ist. Zattoo Ultimate bietet 100 Aufnahmeplätze (erweiterbar um +50 Plätze für 1,99 €/Monat) mit einer offiziellen Aufnahmedauer von bis zu 2 Jahren in Deutschland.',
+  },
+  {
+    question: 'Warum kann ich bei RTL- oder ProSieben-Aufnahmen nicht vorspulen?',
+    answer:
+      'Werbefinanzierte Privatsendergruppen (RTL Deutschland und ProSiebenSat.1) geben den IPTV- und OTT-Plattformen per DRM-Lizenzvertrag vor, das Überspringen von Werbeblöcken bei HD-Aufnahmen und im Timeshift einzuschränken oder zu blockieren. Das betrifft nahezu alle lizenzierten Plattformen in Deutschland.',
+  },
+  {
+    question: 'Kann ich Cloud-Aufnahmen auf einen USB-Stick exportieren?',
+    answer:
+      'Nein. Bei allen lizenzierten Cloud-DVR-Diensten in Deutschland (MagentaTV, waipu.tv, Zattoo, 1&1 TV, o2 TV) sind Aufnahmen verschlüsselt an Ihr Benutzerkonto gebunden und lassen sich weder herunterladen noch auf USB-Festplatten archivieren.',
+  },
+];
+---
+
+<BaseLayout
+  title="IPTV aufnehmen: Cloud-Speicher, 60/90-Tage-Frist & Vorspulen"
+  description="IPTV-Aufnahmefunktion im Vergleich: Speicherstunden, MagentaTV 60-/90-Tage-Löschfrist, waipu.tv 150h, Zattoo Ultimate & Vorspulsperren bei RTL/ProSieben."
+  canonicalPath="/vergleich/iptv-aufnehmen-cloud-speicher/"
+  ogImage="/images/brand/iptv-cloud-recording-1536.webp"
+  breadcrumbs={[
+    { label: 'Startseite', href: '/' },
+    { label: 'Vergleich', href: '/vergleich/' },
+    { label: 'Cloud-Aufnahme & Speicher' },
+  ]}
+  aboutEntities={[GERMAN_IPTV_ENTITIES.iptv, GERMAN_IPTV_ENTITIES.telekom, GERMAN_IPTV_ENTITIES.waipu, GERMAN_IPTV_ENTITIES.zattoo]}
+  schemaExtra={[buildFaqSchema(faqs)]}
+>
+  <header class="page-header" slot="header">
+    <div class="page-header-text">
+      <h1>IPTV aufnehmen &amp; Cloud-Speicher im Vergleich: 90-Tage-Fristen &amp; Sperren</h1>
+      <p class="lead">
+        Wer vom alten Kabel- oder Sat-Receiver mit eigener Festplatte auf Internet-TV wechselt, erlebt beim Aufnehmen oft
+        böse Überraschungen: automatische 60-/90-Tage-Löschungen, Vorspulsperren bei Werbung oder Tarife komplett ohne Aufnahmefunktion.
+      </p>
+      <ul class="page-meta">
+        <li>Wichtig für Festplatten-Umsteiger</li>
+        <li>Stand: {SITE.lastVerifiedDe}</li>
+      </ul>
+    </div>
+    <PageFigure
+      src="/images/brand/iptv-cloud-recording.png"
+      alt="Illustration: Fernsehaufnahme wird vom Smart-TV in eine Cloud übertragen"
+      caption="Moderne IPTV-Plattformen speichern TV-Aufnahmen in der Cloud — mit teils deutlichen Unterschieden bei Löschfristen und Vorspulsperren."
+      priority={true}
+    />
+  </header>
+
+  <QuickAnswer
+    summary="Bei legalen IPTV-Anbietern gelten sehr unterschiedliche Cloud-Aufnahmeregeln: MagentaTV 2.0 löscht neue Cloud-Aufnahmen automatisch nach 90 Tagen (ÖR/RTL) bzw. 60 Tagen (ProSiebenSat.1). waipu.tv Perfect Plus speichert bis zu 150 Stunden dauerhaft bei aktivem Abo, Zattoo Ultimate bis zu 100 Sendungen (max. 2 Jahre in DE), während HD+ IP, Zattoo Smart HD/Premium und Sky Stream gar kein klassisches Cloud-DVR bieten."
+  />
+
+  <section class="content-section">
+    <h2>Die komplette Cloud-DVR-Matrix (Stand: {SITE.lastVerifiedDe})</h2>
+    <div class="table-wrap" role="region" aria-label="Vergleichstabelle" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th>Anbieter &amp; Tarif</th>
+            <th>Cloud-Speicher</th>
+            <th>Löschfrist (Retention)</th>
+            <th>Privatsender (RTL / ProSiebenSat.1)</th>
+            <th>Besonderheit</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>waipu.tv Perfect Plus</strong></td>
+            <td class="num">150 Stunden<br /><small>(Comfort: 50h · Dt. Glasfaser: 300h)</small></td>
+            <td class="yes-tag">Keine generelle 90-Tage-Frist (solange Abo aktiv)</td>
+            <td>Lizenzbedingte Einschränkungen (Vorspulen/Auflösung je Sender)</td>
+            <td>Stärkste Lösung für Viel-Aufnehmer ohne Lösch-Timer</td>
+          </tr>
+          <tr>
+            <td><strong>Telekom MagentaTV 2.0</strong></td>
+            <td class="num">100 Stunden</td>
+            <td class="no-tag">90 Tage (ÖR &amp; RTL) / 60 Tage (ProSiebenSat.1)</td>
+            <td>Vorspulsperren bei HD-Aufnahmen &amp; Timeshift</td>
+            <td>Keine lokale Festplatte mehr (MR 401 abgelöst); nach Frist oft nur Mediathek-Link</td>
+          </tr>
+          <tr>
+            <td><strong>Zattoo Ultimate</strong></td>
+            <td class="num">100 Aufnahmeplätze<br /><small>(+50 via Recordings Plus: 1,99 €/M)</small></td>
+            <td class="yes-tag">Bis zu 2 Jahre Speicherdauer in Deutschland (kein 60-/90T-Ablauf)</td>
+            <td>Werbe- &amp; Vorspulsperren bei RTL/ProSiebenSat.1</td>
+            <td><strong>Achtung:</strong> Zattoo Smart HD &amp; Premium bieten <strong>keine</strong> Aufnahmen</td>
+          </tr>
+          <tr>
+            <td><strong>o2 TV (Classic / Smart)</strong></td>
+            <td class="num">100h (Classic) / 150h (Smart)</td>
+            <td>Eigene Telefónica-Plattform</td>
+            <td>Lizenzvorgaben der Privatsender</td>
+            <td>Setzt bestehenden o2-Vertrag voraus</td>
+          </tr>
+          <tr>
+            <td><strong>1&amp;1 HD TV plus</strong></td>
+            <td>Cloud-Speicher (Basis 10h, erweiterbar)</td>
+            <td>Senderabhängig (u. a. 60-Tage-Limit bei ProSiebenSat.1)</td>
+            <td>Vorspulsperren bei Privatsendern</td>
+            <td>Technisch auf Zattoo-B2B-Infrastruktur</td>
+          </tr>
+          <tr>
+            <td><strong>HD+ IP</strong></td>
+            <td class="no-tag">Keine Aufnahmefunktion</td>
+            <td>—</td>
+            <td>Nur Neustart &amp; Mediatheken</td>
+            <td>Ungeeignet für Nutzer, die Sendungen aufnehmen möchten</td>
+          </tr>
+          <tr>
+            <td><strong>Sky Stream / Joyn+ / RTL+</strong></td>
+            <td class="no-tag">Kein klassisches Cloud-DVR</td>
+            <td>On-Demand-Verfügbarkeit je Rechtefenster</td>
+            <td>Merklisten &amp; Mediatheken statt echter Aufnahme</td>
+            <td>Fokus auf Abruf-Inhalte (VOD), nicht auf lineares Aufzeichnen</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="content-section prose">
+    <h2>Das Ende der lokalen Festplatte: Was MagentaTV-Umsteiger wissen müssen</h2>
+    <p>
+      Mit dem Übergang von älteren Media Receivern (z. B. MR 401 mit eingebauter Festplatte) auf <strong>MagentaTV 2.0</strong>
+      und reine Streaming-Boxen wie die MagentaTV One (2. Generation) wandern sämtliche Aufnahmen in die Cloud.
+      Dabei gelten feste Ablaufzeiten: Aufnahmen von öffentlich-rechtlichen Sendern sowie der RTL-Gruppe werden nach
+      <strong>90 Tagen</strong>, Sendungen der ProSiebenSat.1-Gruppe nach <strong>60 Tagen</strong> automatisch gelöscht.
+      Alte Festplatten-Aufnahmen lassen sich zudem nicht in die Cloud übertragen.
+    </p>
+    <div class="callout callout-legal">
+      <strong class="callout-title">Empfehlung nach Aufnahmeverhalten</strong>
+      <ul>
+        <li><strong>Sie archivieren Filme/Dokus über Monate?</strong> Wählen Sie <strong>waipu.tv Perfect Plus</strong> (150h) oder <strong>Zattoo Ultimate</strong> (100 Plätze).</li>
+        <li><strong>Sie schauen Aufnahmen binnen 1–4 Wochen?</strong> Dann stört die 60-/90-Tage-Regel bei <strong>MagentaTV</strong> im Alltag kaum.</li>
+        <li><strong>Sie nutzen nur Mediatheken?</strong> Dann sparen Sie mit <strong>HD+ IP</strong> (6,99 €/M) oder <strong>Zattoo Premium</strong> (9,99 €/M).</li>
+      </ul>
+    </div>
+    <p>
+      Direkt vergleichen: <a href="/vergleich/waipu-vs-magentatv/">waipu.tv vs. MagentaTV</a> ·
+      <a href="/vergleich/iptv-anbieter/#tco-rechner">Alle Anbieter mit DVR-Filter im Rechner</a><br />
+      Offizielle Quellen zu Aufnahmeregeln:
+      <a href="https://www.telekom.de/hilfe/geraete/magenta-tv/gleichzeitig-schauen-aufnehmen" target="_blank" rel="noopener noreferrer">Telekom Hilfe</a> ·
+      <a href="https://www.waipu.tv/" target="_blank" rel="noopener noreferrer">waipu.tv</a> ·
+      <a href="https://zattoo.com/de/angebote" target="_blank" rel="noopener noreferrer">Zattoo Deutschland</a>
+    </p>
+  </section>
+
+  <RelatedLinks
+    items={[
+      { href: '/vergleich/waipu-vs-magentatv/', title: 'waipu.tv vs. MagentaTV', description: 'Direkter Vergleich von 24-Monats-Kosten, Bildqualität und 90-Tage-Frist.', tag: 'Direktvergleich' },
+      { href: '/vergleich/waipu-vs-zattoo/', title: 'waipu.tv vs. Zattoo', description: '150 Stunden vs. 100 Aufnahmeplätze, Mobil-Option und EU-Urlaub.', tag: 'Direktvergleich' },
+      { href: '/vergleich/iptv-anbieter/', title: '24-Monats-Kostenrechner', description: 'Alle 12 Tarife gezielt nach Cloud-Aufnahmefunktion filtern.', tag: 'Rechner' },
+    ]}
+  />
+
+  <FaqSection items={faqs} />
+</BaseLayout>

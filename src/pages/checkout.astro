@@ -1,0 +1,263 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { PACKAGE_PLANS, WHATSAPP_NUMBER, WHATSAPP_DISPLAY, fmtUsd } from '../data/packages';
+import { GERMAN_IPTV_ENTITIES } from '../utils/seo';
+
+const defaultPlan = PACKAGE_PLANS[2]; // 12 Monate
+const defaultPrice = defaultPlan.prices[0].priceUsd;
+const defaultMonthly = defaultPrice / defaultPlan.months;
+---
+
+<BaseLayout
+  title="IPTV Check-out: Schnell per WhatsApp bestellen"
+  description="Einfacher Check-out: Paket (3, 6 oder 12 Monate), Gerät (TV, Smartphone, Stick, PC) wählen und direkt per WhatsApp anfragen."
+  canonicalPath="/checkout/"
+  articleType="WebPage"
+  breadcrumbs={[
+    { label: 'Startseite', href: '/' },
+    { label: 'Check-out', href: '/checkout/' },
+  ]}
+  aboutEntities={[GERMAN_IPTV_ENTITIES.iptv]}
+>
+  <div slot="header" class="page-header checkout-header-compact">
+    <a href="/#tarif-konfigurator" class="checkout-back">← Zurück zu den Paketen</a>
+    <h1>IPTV Check-out: Kurz wählen &amp; zu WhatsApp</h1>
+  </div>
+
+  <section class="checkout-simple" aria-labelledby="co-simple-h2">
+    <h2 id="co-simple-h2" class="visually-hidden">Schneller WhatsApp Check-out</h2>
+
+    <div class="checkout-grid">
+      <form id="co-form" class="checkout-card" novalidate>
+        <!-- 1. Compact Plan & Accounts -->
+        <div class="co-row">
+          <span class="co-label">1. Paket &amp; Accounts</span>
+          <div class="co-duration-grid" role="radiogroup" aria-label="Laufzeit wählen">
+            {PACKAGE_PLANS.map((plan) => (
+              <button
+                type="button"
+                class={`co-plan-option${plan.id === defaultPlan.id ? ' is-active' : ''}`}
+                data-co-plan={plan.id}
+                aria-pressed={plan.id === defaultPlan.id ? 'true' : 'false'}
+              >
+                <span class="co-plan-tag">{plan.months}M</span>
+                <strong>{plan.title}</strong>
+                <span class="co-plan-price" data-co-card-price={plan.id}>{fmtUsd(plan.prices[0].priceUsd)}</span>
+              </button>
+            ))}
+          </div>
+
+          <fieldset class="chips co-acc-chips" role="radiogroup" aria-label="Anzahl Accounts">
+            <legend class="visually-hidden">Anzahl Accounts</legend>
+            {[1, 2, 3, 4].map((count) => (
+              <label class="chip">
+                <input type="radio" name="co-accounts" value={count} checked={count === 1} />
+                <span>{count} {count === 1 ? 'Account' : 'Accounts'}</span>
+              </label>
+            ))}
+          </fieldset>
+        </div>
+
+        <!-- 2. Simple Device Choice -->
+        <div class="co-row">
+          <span class="co-label">2. Gerät wählen</span>
+          <fieldset class="chips">
+            <legend class="visually-hidden">Gerät auswählen</legend>
+            <label class="chip">
+              <input type="checkbox" name="co-device" value="Smart TV" checked />
+              <Icon name="television-duotone" />
+              <span>Smart TV</span>
+            </label>
+            <label class="chip">
+              <input type="checkbox" name="co-device" value="Smartphone" />
+              <Icon name="device-mobile-duotone" />
+              <span>Smartphone</span>
+            </label>
+            <label class="chip">
+              <input type="checkbox" name="co-device" value="Fire TV / Stick" />
+              <Icon name="usb-duotone" />
+              <span>Fire TV / Stick</span>
+            </label>
+            <label class="chip">
+              <input type="checkbox" name="co-device" value="PC / Laptop" />
+              <Icon name="laptop-duotone" />
+              <span>PC / Laptop</span>
+            </label>
+          </fieldset>
+        </div>
+
+        <!-- 3. Minimal Info (just Name + optional Device/Note) -->
+        <div class="co-row">
+          <span class="co-label">3. Ihre Daten (kurz &amp; einfach)</span>
+          <div class="plan-fields" style="margin-top:0;">
+            <div class="control-group">
+              <label for="co-name">Ihr Name (optional)</label>
+              <input type="text" id="co-name" name="name" placeholder="z. B. Max" autocomplete="name" />
+            </div>
+
+            <div class="control-group">
+              <label for="co-note">Gerät / Hinweis (optional)</label>
+              <input type="text" id="co-note" name="note" placeholder="z. B. Samsung TV, iPhone…" />
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <!-- Right Sticky Orange WhatsApp Card -->
+      <aside class="pc-summary-card" id="co-summary" aria-live="polite">
+        <h3 id="co-sum-title">{defaultPlan.title} · 1 Account</h3>
+        <p id="co-sum-sub" class="pc-sum-sub">Gerät: Smart TV</p>
+
+        <div class="pc-sum-kpis">
+          <div>
+            <span>Preis</span>
+            <strong id="co-sum-total">{fmtUsd(defaultPrice)}</strong>
+          </div>
+          <div>
+            <span>Pro Monat</span>
+            <strong id="co-sum-monthly">{fmtUsd(defaultMonthly)}</strong>
+          </div>
+        </div>
+
+        <a
+          id="co-wa-btn"
+          href={`https://wa.me/${WHATSAPP_NUMBER}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+          style="margin-top:1.35rem;"
+        >
+          <Icon name="device-mobile-duotone" />
+          <span id="co-submit-text">Weiter zu WhatsApp · {fmtUsd(defaultPrice)} →</span>
+        </a>
+
+        <p class="pc-sum-sub" style="margin:0.85rem 0 0; font-size:0.82rem; text-align:center;">
+          WhatsApp: <strong>{WHATSAPP_DISPLAY}</strong> — Nachricht ist fertig vorausgefüllt.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <script is:inline define:vars={{ packagePlans: PACKAGE_PLANS, whatsappNumber: WHATSAPP_NUMBER }}>
+    (function () {
+      const plansById = new Map(packagePlans.map((p) => [p.id, p]));
+      let selectedPlanId = '12m';
+      let selectedAccounts = 1;
+
+      const planBtns = Array.from(document.querySelectorAll('[data-co-plan]'));
+      const accRadios = Array.from(document.querySelectorAll('input[name="co-accounts"]'));
+      const deviceCbs = Array.from(document.querySelectorAll('input[name="co-device"]'));
+      const nameEl = document.getElementById('co-name');
+      const noteEl = document.getElementById('co-note');
+      const formEl = document.getElementById('co-form');
+
+      const sumTitle = document.getElementById('co-sum-title');
+      const sumSub = document.getElementById('co-sum-sub');
+      const sumTotal = document.getElementById('co-sum-total');
+      const sumMonthly = document.getElementById('co-sum-monthly');
+      const submitText = document.getElementById('co-submit-text');
+      const waBtn = document.getElementById('co-wa-btn');
+
+      function fmtUsd(v) {
+        return '$' + Number(v).toFixed(2);
+      }
+
+      function getPrice(plan, acc) {
+        const tier = plan.prices.find((t) => t.accounts === acc) || plan.prices[0];
+        return tier.priceUsd;
+      }
+
+      const qs = new URLSearchParams(window.location.search);
+      const qPlan = qs.get('plan');
+      if (qPlan && plansById.has(qPlan)) selectedPlanId = qPlan;
+      const qAcc = Number(qs.get('accounts'));
+      if ([1, 2, 3, 4].includes(qAcc)) selectedAccounts = qAcc;
+
+      function buildWaUrl() {
+        const plan = plansById.get(selectedPlanId) || packagePlans[2];
+        const total = getPrice(plan, selectedAccounts);
+        const monthly = total / plan.months;
+        const accLabel = `${selectedAccounts} ${selectedAccounts === 1 ? 'Account' : 'Accounts'}`;
+        const devices = deviceCbs.filter((cb) => cb.checked).map((cb) => cb.value);
+        const devStr = devices.length ? devices.join(', ') : 'Smart TV';
+        const name = (nameEl && nameEl.value.trim()) || '';
+        const note = (noteEl && noteEl.value.trim()) || '';
+
+        const lines = [
+          'Hallo, ich interessiere mich für dieses Paket:',
+          `• Paket: ${plan.title} (${accLabel})`,
+          `• Preis: ${fmtUsd(total)}`,
+          `• Gerät: ${devStr}`,
+          name ? `• Name: ${name}` : null,
+          note ? `• Hinweis: ${note}` : null,
+        ].filter(Boolean);
+
+        return {
+          url: `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(lines.join('\n'))}`,
+          plan,
+          total,
+          monthly,
+          accLabel,
+          devStr,
+          name,
+        };
+      }
+
+      function syncAll() {
+        accRadios.forEach((r) => {
+          r.checked = Number(r.value) === selectedAccounts;
+        });
+
+        planBtns.forEach((btn) => {
+          const id = btn.getAttribute('data-co-plan');
+          const p = plansById.get(id);
+          const active = id === selectedPlanId;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          const priceSpan = btn.querySelector(`[data-co-card-price="${id}"]`);
+          if (priceSpan && p) priceSpan.textContent = fmtUsd(getPrice(p, selectedAccounts));
+        });
+
+        const data = buildWaUrl();
+        if (sumTitle) sumTitle.textContent = `${data.plan.title} · ${data.accLabel}`;
+        if (sumSub) sumSub.textContent = `${data.name ? data.name + ' · ' : ''}Gerät: ${data.devStr}`;
+        if (sumTotal) sumTotal.textContent = fmtUsd(data.total);
+        if (sumMonthly) sumMonthly.textContent = fmtUsd(data.monthly);
+        if (submitText) submitText.textContent = `Weiter zu WhatsApp · ${fmtUsd(data.total)} →`;
+        if (waBtn) waBtn.setAttribute('href', data.url);
+      }
+
+      planBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedPlanId = btn.getAttribute('data-co-plan') || '12m';
+          syncAll();
+        });
+      });
+
+      accRadios.forEach((r) => {
+        r.addEventListener('change', () => {
+          selectedAccounts = Number(r.value) || 1;
+          syncAll();
+        });
+      });
+
+      [...deviceCbs, nameEl, noteEl].forEach((el) => {
+        if (el) {
+          el.addEventListener('input', syncAll);
+          el.addEventListener('change', syncAll);
+        }
+      });
+
+      if (formEl) {
+        formEl.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const data = buildWaUrl();
+          window.open(data.url, '_blank', 'noopener,noreferrer');
+        });
+      }
+
+      syncAll();
+    })();
+  </script>
+</BaseLayout>

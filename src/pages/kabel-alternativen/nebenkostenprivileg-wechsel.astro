@@ -1,0 +1,150 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageFigure from '../../components/PageFigure.astro';
+import QuickAnswer from '../../components/QuickAnswer.astro';
+import CancellationGenerator from '../../components/CancellationGenerator.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import { SITE } from '../../config/site';
+import { buildFaqSchema, buildHowToSchema, buildWebAppSchema, GERMAN_IPTV_ENTITIES } from '../../utils/seo';
+
+const switchHowToSteps = [
+  { name: 'Internetleitung prüfen', text: 'Prüfen Sie per Bandbreiten-Rechner, ob Ihre Leitung (ideal ab 50 Mbit/s) für alle parallelen TV-Streams ausreicht.' },
+  { name: 'Endgerät klären', text: 'Prüfen Sie, ob ein moderner Smart-TV vorhanden ist oder ein Streaming-Stick (für Senioren mit 0–9 Zifferntasten) benötigt wird.' },
+  { name: 'Flexiblen Tarif testen', text: 'Starten Sie ohne Risiko mit einem monatlich kündbaren legalen Internet-TV-Tarif (z. B. waipu.tv, Zattoo, HD+ IP oder MagentaTV Flex).' },
+  { name: 'Bildrate auf 50 Hz einstellen', text: 'Aktivieren Sie 50 Hz am Streaming-Gerät, damit Laufschriften und Sport ruckelfrei laufen.' },
+  { name: 'Kabel-Einzelvertrag in Textform kündigen', text: 'Erstellen Sie lokal das Kündigungsschreiben (§ 126b BGB) und lassen Sie separate Kabel-Internetverträge ausdrücklich unberührt.' },
+];
+
+const faqs = [
+  {
+    question: 'Darf mein Vermieter Kabel-TV noch über die Nebenkostenabrechnung 2025/2026 abrechnen?',
+    answer:
+      'Nein. Seit dem 1. Juli 2024 ist die Umlage laufender Sammel-Kabelgebühren über § 2 Nr. 15 BetrKV beendet. Taucht der Posten dennoch für Zeiträume ab Juli 2024 in Ihrer Nebenkostenabrechnung auf, sollten Sie der Position schriftlich widersprechen. (Ausnahme: reine Stromkosten für eine gemeinschaftliche Hausverteilanlage können je nach Mietvertrag weiterhin anfallen; zudem existiert im Glasfaserbereich ein separates, streng begrenztes Glasfaserbereitstellungsentgelt nach § 72 TKG.)',
+  },
+  {
+    question: 'Muss ich die Kosten für einen Sperrfilter im Keller bezahlen?',
+    answer:
+      'Nein. Wenn Sie keinen eigenen Kabel-TV-Vertrag abschließen und der Netzbetreiber bzw. Vermieter die Kabeldose oder den Kelleranschluss mit einem Sperrfilter abklemmt, handelt es sich nicht um umlagefähige Betriebskosten.',
+  },
+  {
+    question: 'Muss ich sogenannte „Medienberater“ an der Wohnungstür hereinlassen?',
+    answer:
+      'Nein. Verträge an der Haustür sollten nicht unter Zeitdruck unterschrieben werden. Seriöse Kabel- oder Internet-TV-Angebote können Sie in Ruhe online vergleichen; für die bloße Verplombung am Kellerverteiler benötigen Vertreter keinen Zugang zu Ihrer Wohnung.',
+  },
+  {
+    question: 'Wird mein Internet über Kabel abgeschaltet, wenn ich Kabel-TV kündige?',
+    answer:
+      'Nein. Ein eigenständiger Kabel-Internet-Vertrag (DOCSIS) läuft technisch und vertraglich unabhängig vom Kabelfernsehen weiter. Weisen Sie in Ihrer TV-Kündigung vorsorglich darauf hin, dass ein separater Internetvertrag unberührt bleibt.',
+  },
+];
+---
+
+<BaseLayout
+  title="Nebenkostenprivileg: Abrechnung prüfen & Kabel-TV wechseln"
+  description="Nebenkostenprivileg abgeschafft: Nebenkostenabrechnung 2025/2026 prüfen, Sperrfilter-Rechte, Empfangswege-Vergleich & lokale Kündigungsvorlage."
+  canonicalPath="/kabel-alternativen/nebenkostenprivileg-wechsel/"
+  ogImage="/images/brand/iptv-deutschland-hero-1536.webp"
+  breadcrumbs={[
+    { label: 'Startseite', href: '/' },
+    { label: 'Kabel-Alternativen', href: '/kabel-alternativen/' },
+    { label: 'Nebenkostenprivileg & Wechsel' },
+  ]}
+  aboutEntities={[GERMAN_IPTV_ENTITIES.betrkv, GERMAN_IPTV_ENTITIES.iptv]}
+  schemaExtra={[
+    buildHowToSchema(
+      'In 5 Schritten vom Kabelfernsehen auf Internet-TV wechseln',
+      'Schritt-für-Schritt-Anleitung für Mieter nach dem Wegfall des Nebenkostenprivilegs (§ 2 Nr. 15 BetrKV).',
+      switchHowToSteps
+    ),
+    buildWebAppSchema(
+      'Lokale Kabel-TV-Kündigungsvorlage (Textform § 126b BGB)',
+      '100 % lokaler Browser-Generator für rechtssichere Kabel-TV-Kündigungen ohne Datenübertragung an Server.',
+      '/kabel-alternativen/nebenkostenprivileg-wechsel/'
+    ),
+    buildFaqSchema(faqs),
+  ]}
+>
+  <header class="page-header" slot="header">
+    <div class="page-header-text">
+      <h1>Nebenkostenprivileg &amp; Kabel-TV wechseln: Rechtssicher zu legalem IPTV</h1>
+      <p class="lead">
+        Weil Nebenkostenabrechnungen oft bis zu 12 Monate rückwirkend eintreffen, entdecken viele Mieter erst in den
+        Abrechnungen 2025 und 2026 unzulässige Kabel-Posten. So prüfen Sie Ihre Abrechnung, schützen sich vor
+        Sperrfilter-Forderungen und wechseln nahtlos auf legales Internet-TV.
+      </p>
+      <ul class="page-meta">
+        <li>Mieter-Check &amp; Vorlage</li>
+        <li>Stand: {SITE.lastVerifiedDe}</li>
+      </ul>
+    </div>
+    <PageFigure
+      src="/images/brand/nebenkostenprivileg-kabel-wechsel-orange.webp"
+      alt="Minimalistische TV-Wohnwand in einer Mietwohnung nach dem Umstieg auf Internet-TV"
+      caption="Mieterinnen und Mieter wählen ihren TV-Empfangsweg frei — ohne Zwangsumlage über die Betriebskostenabrechnung."
+      priority={true}
+    />
+  </header>
+
+  <QuickAnswer
+    summary="Seit dem 1. Juli 2024 dürfen Vermieter laufende Kabel-TV-Sammelgebühren nicht mehr über die Nebenkostenabrechnung (§ 2 Nr. 15 BetrKV) auf Mieter umlegen. Auch Kosten für einen Sperrfilter im Keller sind nicht umlagefähig — und bestehende Kabel-Internetverträge laufen bei einer TV-Kündigung normal weiter."
+  />
+
+  <section class="content-section prose" id="abrechnung-pruefen">
+    <h2>1. Nebenkostenabrechnung 2025/2026 richtig prüfen</h2>
+    <p>
+      Durch die Novelle des Telekommunikationsgesetzes (TKG) und die Änderung von <strong>§ 2 Nr. 15 BetrKV</strong>
+      endete die Übergangsfrist am 30. Juni 2024. Prüfen Sie Ihre aktuelle Betriebskostenabrechnung gezielt auf drei Punkte:
+    </p>
+    <ul>
+      <li><strong>Laufende Kabel-Grundgebühren ab 01.07.2024:</strong> Nicht mehr auf Mieter umlagefähig — legen Sie bei Abrechnung schriftlich Widerspruch ein (Frist: 12 Monate ab Zugang).</li>
+      <li><strong>Betriebsstrom der Hausverteilanlage:</strong> Geringe anteilige Stromkosten für den gemeinschaftlichen Verstärker können weiterhin zulässig sein, wenn vertraglich vereinbart.</li>
+      <li><strong>Glasfaserbereitstellungsentgelt (§ 72 TKG):</strong> Nur zulässig bei echtem, neu errichtetem Glasfaser-Hausnetz bis in die Wohnung (streng gedeckelt auf max. 60 €/Jahr und max. 540 € gesamt).</li>
+    </ul>
+    <p>
+      Ergänzende behördliche Informationen veröffentlichen die
+      <a href="https://www.verbraucherzentrale.de/wissen/digitale-welt/fernsehen/nebenkostenprivileg-das-bedeutet-die-abschaffung-fuer-ihr-kabeltv-53330" target="_blank" rel="noopener noreferrer">Verbraucherzentrale</a>
+      und die
+      <a href="https://www.bundesnetzagentur.de/DE/Vportal/TK/InternetTelefon/Nebenkostenprivileg/start.html" target="_blank" rel="noopener noreferrer">Bundesnetzagentur</a>.
+    </p>
+  </section>
+
+  <section class="content-section prose" id="sperrfilter-medienberater">
+    <h2>2. Sperrfilter &amp; „Medienberater“ an der Haustür: Ihre Rechte</h2>
+    <div class="callout callout-warning">
+      <strong class="callout-title">Keine Kostenpflicht für Sperrfilter</strong>
+      <p>
+        Wenn Sie keinen eigenen Kabelvertrag wünschen und der Netzbetreiber das TV-Signal per <strong>Sperrfilter</strong>
+        oder Abklemmen deaktiviert, dürfen Ihnen die Einbaukosten nicht als Betriebskosten in Rechnung gestellt werden.
+      </p>
+    </div>
+    <p>
+      Lassen Sie sich an der Wohnungstür nicht unter Druck setzen, sofort einen 24-Monats-Einzelvertrag zu unterschreiben.
+      Falls Sie bereits einen Haustürvertrag abgeschlossen haben, gilt in Deutschland in der Regel ein 14-tägiges
+      gesetzliches Widerrufsrecht (§ 312g BGB).
+    </p>
+  </section>
+
+  <section class="content-section prose" id="wechsel-checkliste">
+    <h2>3. In 5 Schritten nahtlos auf Internet-TV wechseln</h2>
+    <ol>
+      <li><strong>Internetleitung prüfen:</strong> Nutzen Sie unseren <a href="/recht-wissen/bandbreite-datenverbrauch-rechner/">Bandbreiten-Rechner</a> (ab 50 Mbit/s laufen 2–3 HD-Streams problemlos parallel).</li>
+      <li><strong>Endgerät klären:</strong> Moderner Smart-TV vorhanden oder <a href="/geraete-apps/alter-fernseher-internet/">Streaming-Stick für älteren Fernseher</a> (für Senioren: <a href="/geraete-apps/iptv-fuer-senioren/">Geräte mit Zifferntasten</a>)?</li>
+      <li><strong>Flexiblen Tarif testen:</strong> Starten Sie risikofrei mit einem <a href="/vergleich/iptv-monatlich-kuendbar/">monatlich kündbaren Tarif</a> (z. B. waipu.tv, Zattoo, HD+ IP oder MagentaTV Flex).</li>
+      <li><strong>Bildrate &amp; WLAN prüfen:</strong> Bei Laufschrift-Rucklern <a href="/probleme-hilfe/iptv-50hz-60hz-ruckelt/">50 Hz aktivieren</a>.</li>
+      <li><strong>Bestehenden Kabel-Einzelvertrag kündigen:</strong> Nutzen Sie dafür die datensparsame Vorlage unten.</li>
+    </ol>
+  </section>
+
+  <CancellationGenerator />
+
+  <RelatedLinks
+    items={[
+      { href: '/vergleich/iptv-monatlich-kuendbar/', title: 'IPTV monatlich kündbar', description: 'Flexibel ohne 24-Monats-Vertrag nach dem Kabel-Exit starten.', tag: 'Ohne Laufzeit' },
+      { href: '/geraete-apps/iptv-fuer-senioren/', title: 'IPTV für Senioren (Zifferntasten)', description: 'Einfache TV-Sticks mit echten 0–9 Zahlentasten für Kabel-Umsteiger.', tag: 'Senioren' },
+      { href: '/geraete-apps/alter-fernseher-internet/', title: 'Alten Fernseher fit machen', description: 'Bestehende HDMI-Fernseher ab ~37 € für Internet-TV nachrüsten.', tag: 'Alt-TV' },
+    ]}
+  />
+
+  <FaqSection items={faqs} />
+</BaseLayout>

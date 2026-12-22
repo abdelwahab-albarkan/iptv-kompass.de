@@ -1,0 +1,26 @@
+---
+import { brandImage } from '../config/images';
+
+export interface Props {
+  src: string;
+  alt: string;
+  caption?: string;
+  priority?: boolean;
+  sizes?: string;
+}
+
+const { src, alt, caption, priority = false, sizes = '(min-width: 1000px) 560px, 100vw' } = Astro.props;
+const image = src.endsWith('.png') ? brandImage(src) : { src, srcset: undefined, width: 1344, height: 768 };
+---
+
+<figure class="figure">
+  <img
+    {...image}
+    sizes={image.srcset ? sizes : undefined}
+    alt={alt}
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : undefined}
+    decoding="async"
+  />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

@@ -1,0 +1,25 @@
+---
+export interface FaqEntry {
+  question: string;
+  answer: string;
+}
+
+export interface Props {
+  heading?: string;
+  items: FaqEntry[];
+}
+
+const { heading = 'Häufige Fragen', items } = Astro.props;
+---
+
+<section class="content-section faq" id="faq">
+  <h2>{heading}</h2>
+  <div class="faq-list">
+    {items.map((item) => (
+      <details class="faq-item">
+        <summary>{item.question}</summary>
+        <p class="faq-answer">{item.answer}</p>
+      </details>
+    ))}
+  </div>
+</section>

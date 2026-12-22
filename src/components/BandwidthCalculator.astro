@@ -1,0 +1,177 @@
+---
+---
+
+<section class="content-section" id="bandbreiten-rechner">
+  <h2>Bandbreiten- &amp; Datenverbrauchs-Rechner</h2>
+  <p>
+    Berechnen Sie die benötigte Internetgeschwindigkeit für Ihren Haushalt sowie den realen Datenverbrauch in Gigabyte —
+    besonders wichtig für mobiles Streaming, 5G-Homespots, Camping und EU-Roamingsperren.
+  </p>
+
+  <div class="tool-panel" data-bw-tool>
+    <div class="controls-grid">
+      <div class="control-group">
+        <label for="bw-streams">Gleichzeitige TV-Streams</label>
+        <select id="bw-streams">
+          <option value="1" selected>1 Fernseher / Gerät</option>
+          <option value="2">2 Geräte gleichzeitig</option>
+          <option value="3">3 Geräte gleichzeitig</option>
+          <option value="4">4 Geräte gleichzeitig</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="bw-profile">Auflösung / Anbieter-Profil</label>
+        <select id="bw-profile">
+          <option value="sd">SD (3 Mbit/s · 1,35 GB/h)</option>
+          <option value="joyn">Joyn HD (5 Mbit/s · 2,2 GB/h)</option>
+          <option value="magentatv" selected>MagentaTV HD (7,6 Mbit/s · 3,4 GB/h)</option>
+          <option value="waipu">waipu.tv HD (7,8 Mbit/s · 3,5 GB/h)</option>
+          <option value="zattoo">Zattoo Full-HD (8,2 Mbit/s · 3,7 GB/h)</option>
+          <option value="uhd">4K / UHD (25 Mbit/s · 11,25 GB/h)</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="bw-reserve">Parallel-Reserve (Homeoffice/Web)</label>
+        <select id="bw-reserve">
+          <option value="5">Klein (+5 Mbit/s Surfen)</option>
+          <option value="15" selected>Mittel (+15 Mbit/s Videocalls)</option>
+          <option value="35">Hoch (+35 Mbit/s Gaming/Downloads)</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="bw-hours">TV-Stunden pro Tag (0,5–24 h)</label>
+        <input id="bw-hours" name="hours" type="number" inputmode="decimal" autocomplete="off" min="0.5" max="24" step="0.5" value="3" />
+      </div>
+
+      <div class="control-group">
+        <label for="bw-days">Nutzungstage pro Monat (1–31 Tage)</label>
+        <input id="bw-days" name="days" type="number" inputmode="numeric" autocomplete="off" min="1" max="31" step="1" value="30" />
+      </div>
+    </div>
+
+    <div id="bw-validation" class="validation-msg" role="status" hidden></div>
+
+    <div class="metric-strip" aria-live="polite">
+      <div class="metric-box">
+        <span class="metric-label">Empfohlene Leitung</span>
+        <span class="metric-value" id="bw-out-mbps">25 Mbit/s</span>
+      </div>
+      <div class="metric-box">
+        <span class="metric-label">Datenverbrauch / Stunde</span>
+        <span class="metric-value" id="bw-out-gbh">3,4 GB</span>
+      </div>
+      <div class="metric-box">
+        <span class="metric-label">Datenverbrauch / Tag</span>
+        <span class="metric-value" id="bw-out-gbd">10,2 GB</span>
+      </div>
+      <div class="metric-box">
+        <span class="metric-label">Datenverbrauch / Monat</span>
+        <span class="metric-value" id="bw-out-gbm">306,0 GB</span>
+      </div>
+    </div>
+
+    <div class="callout callout-legal" id="bw-recommendation" aria-live="polite">
+      <strong class="callout-title">Praxis-Empfehlung für Ihren Anschluss:</strong>
+      <span>Ein stabiler VDSL-50-, Kabel- oder Glasfaseranschluss bietet ausreichend Puffer ohne Buffering.</span>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const PROFILES = {
+      sd: { mbps: 3.0, gbh: 1.35 },
+      joyn: { mbps: 5.0, gbh: 2.2 },
+      magentatv: { mbps: 7.6, gbh: 3.4 },
+      waipu: { mbps: 7.8, gbh: 3.5 },
+      zattoo: { mbps: 8.2, gbh: 3.7 },
+      uhd: { mbps: 25.0, gbh: 11.25 },
+    };
+
+    const streamsEl = document.getElementById('bw-streams');
+    const profileEl = document.getElementById('bw-profile');
+    const reserveEl = document.getElementById('bw-reserve');
+    const hoursEl = document.getElementById('bw-hours');
+    const daysEl = document.getElementById('bw-days');
+    const valEl = document.getElementById('bw-validation');
+
+    const outMbps = document.getElementById('bw-out-mbps');
+    const outGbh = document.getElementById('bw-out-gbh');
+    const outGbd = document.getElementById('bw-out-gbd');
+    const outGbm = document.getElementById('bw-out-gbm');
+    const recEl = document.getElementById('bw-recommendation');
+
+    if (!streamsEl || !outMbps) return;
+
+    const fmt = (n, d = 1) => n.toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+    function update() {
+      const streams = Math.max(1, Number(streamsEl.value) || 1);
+      const prof = PROFILES[profileEl.value] || PROFILES.magentatv;
+      const reserve = Number(reserveEl.value) || 0;
+
+      const notices = [];
+      const rawHours = hoursEl.value === '' ? NaN : Number(hoursEl.value);
+      let hours = rawHours;
+      if (!Number.isFinite(rawHours) || rawHours < 0.5) {
+        hours = 0.5;
+        notices.push('TV-Stunden pro Tag wurden für die Berechnung auf den Mindestwert 0,5 h begrenzt.');
+      } else if (rawHours > 24) {
+        hours = 24;
+        notices.push('TV-Stunden pro Tag wurden für die Berechnung auf maximal 24 h begrenzt.');
+      }
+
+      const rawDays = daysEl.value === '' ? NaN : Number(daysEl.value);
+      let days = rawDays;
+      if (!Number.isFinite(rawDays) || rawDays < 1) {
+        days = 1;
+        notices.push('Nutzungstage pro Monat wurden auf mindestens 1 Tag begrenzt.');
+      } else if (rawDays > 31) {
+        days = 31;
+        notices.push('Nutzungstage pro Monat wurden auf maximal 31 Tage begrenzt.');
+      }
+
+      if (valEl) {
+        if (notices.length > 0) {
+          valEl.hidden = false;
+          valEl.textContent = notices.join(' ');
+        } else {
+          valEl.hidden = true;
+          valEl.textContent = '';
+        }
+      }
+
+      // 20% headroom on active video bitrate for ABR spikes and Wi-Fi overhead
+      const neededMbps = Math.ceil(streams * prof.mbps * 1.2 + reserve);
+      const gbPerHour = streams * prof.gbh;
+      const gbPerDay = gbPerHour * hours;
+      const gbPerMonth = gbPerDay * days;
+
+      outMbps.textContent = `${neededMbps} Mbit/s`;
+      outGbh.textContent = `${fmt(gbPerHour)} GB`;
+      outGbd.textContent = `${fmt(gbPerDay)} GB`;
+      outGbm.textContent = `${fmt(gbPerMonth)} GB`;
+
+      let tierText = '';
+      if (neededMbps <= 16) {
+        tierText = 'Rechnerisch reicht DSL 16, in der Praxis vermeidet erst VDSL 50 Abbrüche bei Schwankungen.';
+      } else if (neededMbps <= 45) {
+        tierText = 'Ein stabiler VDSL-50-, Kabel- oder Glasfaseranschluss (50 Mbit/s) deckt diesen Bedarf zuverlässig ab.';
+      } else if (neededMbps <= 95) {
+        tierText = 'Empfohlen: Mindestens 100 Mbit/s (VDSL 100, Kabel oder Glasfaser), idealerweise per LAN oder 5-GHz-WLAN.';
+      } else {
+        tierText = 'Für mehrere 4K-Streams parallel sind 250 Mbit/s oder ein FTTH-Glasfaseranschluss mit Gigabit-LAN ratsam.';
+      }
+      recEl.querySelector('span').textContent = tierText;
+    }
+
+    [streamsEl, profileEl, reserveEl, hoursEl, daysEl].forEach((el) => {
+      el.addEventListener('input', update);
+      el.addEventListener('change', update);
+    });
+    update();
+  })();
+</script>

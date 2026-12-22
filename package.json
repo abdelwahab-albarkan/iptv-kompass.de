@@ -1,0 +1,21 @@
+{
+  "name": "germany-iptv-ratgeber",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "images:brand": "node scripts/optimize-brand-images.mjs",
+    "sync:tmdb": "node scripts/sync-tmdb.mjs",
+    "sync:icons": "node scripts/sync-icons.mjs",
+    "indexnow": "node scripts/index-now.mjs",
+    "indexnow:dry": "node scripts/index-now.mjs --dry-run",
+    "validate:seo": "node scripts/validate-seo.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/mona-sans": "^5.3.1",
+    "astro": "^5.1.0"
+  }
+}

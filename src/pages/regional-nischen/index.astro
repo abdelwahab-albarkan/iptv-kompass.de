@@ -1,0 +1,140 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageFigure from '../../components/PageFigure.astro';
+import QuickAnswer from '../../components/QuickAnswer.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import { SITE } from '../../config/site';
+import { REGIONAL_ISPS } from '../../data/providers';
+import { buildFaqSchema, buildItemListSchema, GERMAN_IPTV_ENTITIES } from '../../utils/seo';
+
+const faqs = [
+  {
+    question: 'Brauche ich an einem regionalen Glasfaser-Anschluss zwingend das TV-Paket meines Stadtwerks?',
+    answer:
+      'Nein. Über jeden Glasfaseranschluss (FTTH) funktionieren auch unabhängige OTT-Dienste wie waipu.tv, Zattoo, MagentaTV oder HD+ IP. Ein regionales TV-Paket (wie M-net TVplus, NetCologne NetTV oder EWE ZuhauseTV) lohnt sich meist nur, wenn Sie alles auf einer Rechnung wünschen oder ein spezielles Partner-Angebot (z. B. Deutsche Glasfaser + waipu.tv mit 300h Speicher) nutzen.',
+  },
+  {
+    question: 'Darf ich deutsches IPTV im EU-Urlaub oder Wohnmobil ohne VPN schauen?',
+    answer:
+      'Ja. Durch die EU-Portabilitätsverordnung dürfen Sie bezahlte deutsche Streaming-Abos bei vorübergehenden Reisen innerhalb der EU (sowie Norwegen und Island) regulär ohne VPN nutzen. Achten Sie jedoch auf Tarifdetails: Bei Zattoo Premium/Ultimate ist die EU-Nutzung (bis 90 Tage) inklusive, bei waipu.tv benötigen Sie für volle mobile Privatsender-Nutzung die Mobil-Option (+3,00 €/Monat).',
+  },
+  {
+    question: 'Funktioniert deutsches IPTV in der Schweiz, Großbritannien oder der Türkei?',
+    answer:
+      'Außerhalb der EU/des EWR gilt die EU-Portabilitätsverordnung nicht — Live-TV-Streams werden dort in der Regel per Geoblocking gesperrt.',
+  },
+];
+---
+
+<BaseLayout
+  title="Regionales Glasfaser-IPTV, EU-Ausland & Camping-TV"
+  description="Regionale Glasfaser-IPTV-Anbieter (Deutsche Glasfaser, M-net, NetCologne, EWE) im Vergleich zu OTT sowie EU-Urlaub & Wohnmobil-Streaming."
+  canonicalPath="/regional-nischen/"
+  ogImage="/images/brand/iptv-fiber-internet-1536.webp"
+  breadcrumbs={[{ label: 'Startseite', href: '/' }, { label: 'Regional & Nischen' }]}
+  articleType="CollectionPage"
+  aboutEntities={[GERMAN_IPTV_ENTITIES.iptv, GERMAN_IPTV_ENTITIES.ott, GERMAN_IPTV_ENTITIES.waipu]}
+  schemaExtra={[
+    buildItemListSchema(
+      'Regionale Glasfaser-IPTV-Anbieter in Deutschland',
+      REGIONAL_ISPS.map((isp) => ({ name: `${isp.provider} – ${isp.productName}`, description: `${isp.region} · ${isp.verifiedPrice}` }))
+    ),
+    buildFaqSchema(faqs),
+  ]}
+>
+  <header class="page-header" slot="header">
+    <div class="page-header-text">
+      <h1>IPTV über Glasfaser, Regionalanbieter &amp; deutsches IPTV im EU-Ausland</h1>
+      <p class="lead">
+        Immer mehr deutsche Haushalte wechseln auf regionale Glasfaser-Anschlüsse (FTTH). Wir vergleichen die TV-Pakete
+        von Deutsche Glasfaser, M-net, NetCologne und EWE objektiv mit freien OTT-Alternativen — plus Praxisregeln für EU-Urlaub und Camping.
+      </p>
+      <ul class="page-meta">
+        <li>FTTH &amp; Spezialfälle</li>
+        <li>Stand: {SITE.lastVerifiedDe}</li>
+      </ul>
+    </div>
+    <PageFigure
+      src="/images/brand/iptv-fiber-internet.png"
+      alt="Leuchtende Glasfaserleitung führt vom Hausanschluss durch das Wohnzimmer zum Smart-TV"
+      caption="Regionale Glasfaseranschlüsse (FTTH) liefern ideale Voraussetzungen — sowohl für City-Carrier-TV als auch für freie OTT-Dienste."
+      priority={true}
+    />
+  </header>
+
+  <QuickAnswer
+    summary="An regionalen Glasfaseranschlüssen (Deutsche Glasfaser, M-net, NetCologne, EWE) sind Sie nicht an das TV-Paket Ihres Stadtwerks gebunden — freie OTT-Dienste wie waipu.tv, Zattoo, MagentaTV oder HD+ IP laufen genauso stabil und bleiben bei Umzug oder Anbieterwechsel bestehen. Im EU-Urlaub gelten bezahlte deutsche TV-Abos dank EU-Portabilitätsverordnung legal ohne VPN."
+  />
+
+  <section class="content-section">
+    <h2>Regionale Glasfaser- &amp; City-Carrier-Angebote im Überblick (Stand: {SITE.lastVerifiedDe})</h2>
+    <div class="table-wrap" role="region" aria-label="Vergleichstabelle" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th>Regionalanbieter</th>
+            <th>Region</th>
+            <th>TV-Produkt &amp; Technik</th>
+            <th>Geprüfter Preis</th>
+            <th>Netzbindung &amp; Besonderheiten</th>
+          </tr>
+        </thead>
+        <tbody>
+          {REGIONAL_ISPS.map((isp) => (
+            <tr>
+              <td><strong>{isp.provider}</strong></td>
+              <td>{isp.region}</td>
+              <td>{isp.productName}<br /><small>({isp.platformBackend})</small></td>
+              <td class="num">{isp.verifiedPrice}</td>
+              <td>{isp.networkLockNote}<br /><small>{isp.highlights}</small></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <div class="callout callout-legal">
+      <strong class="callout-title">Wann freie OTT-Anbieter im Vorteil sind</strong>
+      <p>
+        Wenn Sie den Internetanbieter wechseln oder umziehen, bleiben unabhängige Dienste wie
+        <a href="/vergleich/iptv-anbieter/">waipu.tv, Zattoo, MagentaTV oder HD+ IP</a> einfach bestehen — ohne
+        neue Senderliste und ohne Rücksendung einer regionalen Miet-Box. Offizielle Regional-Tarife:
+        <a href="https://www.deutsche-glasfaser.de/fernsehen" target="_blank" rel="noopener noreferrer">Deutsche Glasfaser</a> ·
+        <a href="https://www.m-net.de/privatkunden/zusatzprodukte/tvplus" target="_blank" rel="noopener noreferrer">M-net TVplus</a> ·
+        <a href="https://www.netcologne.de/privatkunden/fernsehen/nettv-tv-internet/" target="_blank" rel="noopener noreferrer">NetCologne NetTV</a> ·
+        <a href="https://www.ewe.de/internet/tv" target="_blank" rel="noopener noreferrer">EWE ZuhauseTV</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="content-section prose" id="eu-camping">
+    <h2>Deutsches IPTV im EU-Ausland &amp; im Wohnmobil (Camping)</h2>
+    <PageFigure
+      src="/images/brand/iptv-eu-travel.png"
+      alt="Frau schaut in einem Café in Florenz auf dem Smartphone deutsches Fernsehen"
+      caption="Dank EU-Portabilitätsverordnung laufen bezahlte deutsche TV-Abos auf Reisen innerhalb der EU legal auf Smartphone, Tablet und Laptop."
+    />
+    <ul>
+      <li><strong>EU-Portabilitätsverordnung (ohne VPN):</strong> Bezahlte deutsche TV-Abos laufen bei vorübergehenden Reisen in alle EU-Staaten legal weiter. Kostenlose Accounts (wie Zattoo Free) sind davon in der Regel ausgenommen.</li>
+      <li><strong>Anbieter-Unterschiede unterwegs:</strong> <strong>Zattoo Premium / Ultimate</strong> (9,99 € / 13,99 €) und <strong>MagentaTV</strong> enthalten EU-Nutzung im Tarif. Bei <strong>waipu.tv</strong> benötigen Sie für volle mobile Privatsender-Nutzung die <strong>Mobil-Option (+3,00 €/Monat)</strong>.</li>
+      <li><strong>Datenverbrauch beim Camping richtig kalkulieren:</strong> Ein Abend HD-TV (3 Stunden) verbraucht rund <strong>7 bis 11 GB</strong> — prüfen Sie EU-Fair-Use-Grenzen Ihres Mobilfunktarifs vorab im <a href="/recht-wissen/bandbreite-datenverbrauch-rechner/">Datenverbrauchs-Rechner</a> und drosseln Sie auf Camping-Bildschirmen bei Bedarf auf SD (~1,35 GB/h).</li>
+    </ul>
+  </section>
+
+  <section class="content-section">
+    <h2>Weitere Nischen-Ratgeber</h2>
+    <div class="grid-2">
+      <article class="card">
+        <h3>Türkische &amp; internationale Sender legal</h3>
+        <p>waipu.tv Türk-Paketi (9,99 €/Monat), Zattoo Fremdsprachen-Add-ons, MagentaTV &amp; NetCologne im legalen Check.</p>
+        <a href="/vergleich/tuerkische-sender-legal/" class="card-link">Zu den Auslandspaketen</a>
+      </article>
+      <article class="card">
+        <h3>FRITZ!Box an Glasfaser optimieren</h3>
+        <p>5-GHz-WLAN, Geräte-Priorisierung und warum Powerline/dLAN selbst am schnellen Glasfaser-Router bremst.</p>
+        <a href="/probleme-hilfe/fritzbox-iptv-einstellungen/" class="card-link">Zum FRITZ!Box-Guide</a>
+      </article>
+    </div>
+  </section>
+
+  <FaqSection items={faqs} />
+</BaseLayout>

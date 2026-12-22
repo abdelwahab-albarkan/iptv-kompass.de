@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageFigure from '../../components/PageFigure.astro';
+import QuickAnswer from '../../components/QuickAnswer.astro';
+import HzSelector from '../../components/HzSelector.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import { SITE } from '../../config/site';
+import { buildFaqSchema, buildHowToSchema, GERMAN_IPTV_ENTITIES } from '../../utils/seo';
+
+const hzSteps = [
+  { name: '10-Sekunden-Laufschrift-Test', text: 'Schalten Sie auf ntv, WELT oder tagesschau24: Ruckelt die Laufschrift rhythmisch ohne Ladekreis, liegt ein 60-Hz-Konflikt vor.' },
+  { name: 'Bildwiederholrate auf 50 Hz umstellen', text: 'Wählen Sie in den Video-Einstellungen Ihres Sticks oder Apple TV fest 4K 50 Hz bzw. 1080p 50 Hz.' },
+  { name: 'Automatische Bildratenanpassung (AFR) aktivieren', text: 'Aktivieren Sie auf Apple TV, Fire TV oder Android TV 12+ die Anpassung an die Original-Bildrate, damit auch 24p-Filme flüssig laufen.' },
+];
+
+const faqs = [
+  {
+    question: 'Warum ruckelt Live-TV (z. B. WELT-Laufschrift oder Fußball) trotz Glasfaser-Anschluss?',
+    answer:
+      'Europäische TV-Sender übertragen mit 50 Bildern pro Sekunde (50p / 25p). Viele Streaming-Sticks, Apple TV und Smart-TV-Oberflächen stehen ab Werk jedoch auf dem US-Standard 60 Hz. Weil 50 Bilder nicht sauber in 60 Taktungen passen, entsteht ein permanenter Mikroruckler (Pulldown-Judder) — völlig unabhängig von Ihrer Internetgeschwindigkeit.',
+  },
+  {
+    question: 'Schadet es Netflix oder YouTube, wenn ich meinen Stick fest auf 50 Hz stelle?',
+    answer:
+      'Für deutsches Live-TV (MagentaTV, waipu.tv, Zattoo, ARD/ZDF) ist 50 Hz optimal. Wenn Sie zusätzlich US-Serien (24p/60p) schauen, aktivieren Sie auf Apple TV 4K, Fire TV oder Android TV 12+ zusätzlich „An Bildrate des Inhalts anpassen“ (AFR) — so wechselt das Gerät automatisch zwischen 50 Hz und 24 Hz/60 Hz.',
+  },
+  {
+    question: 'Warum ruckelt eine App direkt auf dem LG oder Samsung Smart-TV stärker als auf einem HDMI-Stick?',
+    answer:
+      'Einige Smart-TV-Plattformen (z. B. bestimmte LG webOS- oder ältere Tizen-Versionen) geben interne Apps starr in 60 Hz aus oder bieten schwache Prozessoren. Ein externer 50-Hz-fähiger Stick (z. B. waipu.tv Stick 2. Gen., MagentaTV One 2. Gen. oder Apple TV 4K) umgeht diese Einschränkung zuverlässig.',
+  },
+];
+---
+
+<BaseLayout
+  title="IPTV ruckelt bei 50 Hz / 60 Hz? Laufschrift-Ruckler beheben"
+  description="Live-TV ruckelt trotz schnellem Glasfaser? So stellen Sie 50 Hz auf Apple TV, Fire TV, Android TV, LG webOS & Samsung Tizen richtig ein."
+  canonicalPath="/probleme-hilfe/iptv-50hz-60hz-ruckelt/"
+  ogImage="/images/brand/iptv-live-sports-1536.webp"
+  breadcrumbs={[
+    { label: 'Startseite', href: '/' },
+    { label: 'Probleme & Hilfe', href: '/probleme-hilfe/' },
+    { label: '50 Hz / 60 Hz Ruckler beheben' },
+  ]}
+  articleType="TechArticle"
+  aboutEntities={[GERMAN_IPTV_ENTITIES.iptv, GERMAN_IPTV_ENTITIES.appletv, GERMAN_IPTV_ENTITIES.firetv]}
+  schemaExtra={[
+    buildHowToSchema(
+      '50 Hz / 60 Hz Laufschrift-Ruckler bei Live-TV beheben',
+      'Anleitung zum Umstellen von Streaming-Sticks und Smart-TVs auf europäische 50 Hz gegen Live-TV-Judder.',
+      hzSteps
+    ),
+    buildFaqSchema(faqs),
+  ]}
+>
+  <header class="page-header" slot="header">
+    <div class="page-header-text">
+      <h1>IPTV 50 Hz vs. 60 Hz ruckelt: Laufschrift- &amp; Sport-Ruckler dauerhaft lösen</h1>
+      <p class="lead">
+        Kein Ladekreis, perfekte Glasfaser-Leitung — aber der Nachrichten-Ticker auf WELT oder ntv zuckt, und der Fußball
+        zieht bei langen Pässen Schlieren? In den meisten Fällen liegt kein Internetproblem vor, sondern eine falsche Bildwiederholrate (60 Hz statt 50 Hz).
+      </p>
+      <ul class="page-meta">
+        <li>Technik-Fix</li>
+        <li>Stand: {SITE.lastVerifiedDe}</li>
+      </ul>
+    </div>
+    <PageFigure
+      src="/images/brand/iptv-live-sports.png"
+      alt="Freunde verfolgen ein Fußballspiel auf einem großen Fernseher, im Fenster der Berliner Fernsehturm"
+      caption="Gerade bei schnellen Fußball-Kameraschwenks und Laufschriften fällt eine falsche 60-Hz-Ausgabe sofort als Mikroruckeln auf."
+      priority={true}
+    />
+  </header>
+
+  <QuickAnswer
+    summary="Deutsches Live-TV sendet mit 50 Bildern pro Sekunde (50 fps), während viele Streaming-Sticks ab Werk auf 60 Hz laufen. Stellen Sie in den Display-Einstellungen Ihres Apple TV, Fire TV oder Android-TV-Sticks die Ausgabe fest auf 50 Hz (1080p50 / 4K 50 Hz) um und aktivieren Sie die Bildratenanpassung — damit verschwinden Laufschrift- und Fußball-Ruckler sofort."
+  />
+
+  <section class="content-section prose">
+    <h2>1. Der 10-Sekunden-Diagnose-Test</h2>
+    <p>
+      Schalten Sie in Ihrer TV-App (waipu.tv, MagentaTV, Zattoo, ARD/ZDF) auf einen Nachrichtensender mit unterer
+      Laufschrift (z. B. <strong>ntv</strong>, <strong>WELT</strong> oder <strong>tagesschau24</strong>):
+    </p>
+    <ul>
+      <li><strong>Laufschrift zuckt rhythmisch etwa jede Sekunde, aber das Bild bleibt nie stehen?</strong> → Eindeutiges <strong>50-Hz-/60-Hz-Mismatch</strong>. Die Lösung finden Sie direkt im Konfigurator unten.</li>
+      <li><strong>Bild friert komplett ein und ein Ladekreis erscheint?</strong> → Netzwerk- oder Leitungsproblem. Nutzen Sie unsere <a href="/probleme-hilfe/iptv-ruckelt-buffering/">7-Schritte-Buffering-Diagnose</a>.</li>
+    </ul>
+  </section>
+
+  <HzSelector />
+
+  <section class="content-section prose">
+    <h2>2. Warum 50 fps auf 60 Hz mathematisch ruckeln müssen</h2>
+    <p>
+      In Europa und Deutschland basiert das lineare Fernsehen historisch auf der 50-Hz-Netzfrequenz: Moderne HD-Streams
+      (z. B. waipu.tv 1080p50, ARD/ZDF 720p50/1080p50) liefern exakt <strong>50 Vollbilder pro Sekunde</strong>.
+      US-geprägte Streaming-Geräte schalten am HDMI-Ausgang standardmäßig auf <strong>60 Hz</strong> (60 Bilder pro Sekunde).
+      Um 50 gelieferte Bilder auf 60 Taktungen zu strecken, muss jedes fünfte Bild doppelt angezeigt werden — das menschliche
+      Auge nimmt diese Ungleichmäßigkeit bei gleichmäßigen Bewegungen (Laufschrift, Fußball-Kameraschwenks) sofort als Ruckeln wahr.
+    </p>
+    <p>
+      Weitere Hilfen: <a href="/probleme-hilfe/fritzbox-iptv-einstellungen/">FRITZ!Box für Live-TV optimieren</a> ·
+      <a href="/geraete-apps/">Geeignete 4K-Streaming-Sticks vergleichen</a>
+    </p>
+  </section>
+
+  <RelatedLinks
+    items={[
+      { href: '/probleme-hilfe/iptv-ruckelt-buffering/', title: '7-Schritte-Diagnose bei Buffering', description: 'Wenn ein Ladekreis erscheint oder Bild/Ton komplett ausfallen.', tag: 'Akut-Hilfe' },
+      { href: '/probleme-hilfe/fritzbox-iptv-einstellungen/', title: 'FRITZ!Box für IPTV optimieren', description: '5-GHz-WLAN, Priorisierung und Powerline-Störungen beheben.', tag: 'Router' },
+      { href: '/geraete-apps/', title: '50-Hz-fähige Streaming-Sticks', description: 'Welche Boxen und Sticks deutsches 50p-TV besonders sauber ausgeben.', tag: 'Hardware' },
+    ]}
+  />
+
+  <FaqSection items={faqs} />
+</BaseLayout>

@@ -1,0 +1,23 @@
+---
+import Icon from './Icon.astro';
+
+export interface Props {
+  label?: string;
+  summary: string;
+  keyFacts?: string[];
+}
+
+const { label = 'Kurz beantwortet', summary, keyFacts = [] } = Astro.props;
+---
+
+<aside class="quick-answer" aria-label={label}>
+  <strong class="qa-label"><Icon name="lightning-duotone" />{label}</strong>
+  <p class="qa-text">{summary}</p>
+  {keyFacts.length > 0 && (
+    <ul class="qa-facts check-list">
+      {keyFacts.map((fact) => (
+        <li>{fact}</li>
+      ))}
+    </ul>
+  )}
+</aside>

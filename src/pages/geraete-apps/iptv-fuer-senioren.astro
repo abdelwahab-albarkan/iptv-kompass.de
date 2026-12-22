@@ -1,0 +1,165 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageFigure from '../../components/PageFigure.astro';
+import QuickAnswer from '../../components/QuickAnswer.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import { SITE } from '../../config/site';
+import { buildFaqSchema, buildItemListSchema, GERMAN_IPTV_ENTITIES } from '../../utils/seo';
+
+const seniorHardware = [
+  { name: 'waipu.tv Stick (2. Generation)', description: 'Physische 0–9 Zifferntasten, beleuchtete Fernbedienung, ab ca. 85 €.' },
+  { name: 'MagentaTV One (2. Generation)', description: 'Physischer 3×3-Ziffernblock (Taste 5 fühlbar), Sensor-Beleuchtung, Teletext & LAN-Port, ca. 138–199 €.' },
+  { name: 'HD+ IP TV-Stick', description: 'Vollwertige 10er-Zifferntastatur, günstiger Einstieg ab ca. 37–69 €.' },
+];
+
+const faqs = [
+  {
+    question: 'Welche IPTV-Geräte haben wirklich noch echte Zifferntasten (0–9) auf der Fernbedienung?',
+    answer:
+      'Laut unserer Prüfung am 20. Dezember 2026 bieten drei etablierte deutsche Geräte physische 0–9 Zifferntasten: der waipu.tv Stick (2. Generation, inkl. beleuchteter Tasten), die MagentaTV One (2. Generation, inkl. fühlbarer Markierung auf Taste 5, automatischer Beleuchtung und Teletext) sowie der HD+ IP TV-Stick (10er-Tastatur). Google TV Streamer, Apple TV 4K und Fire TV Sticks haben hingegen keine Zifferntasten.',
+  },
+  {
+    question: 'Braucht man im Alltag dann zwei Fernbedienungen?',
+    answer:
+      'In der Regel nein. Aktivieren Sie am Fernseher und am Streaming-Stick HDMI-CEC (je nach Hersteller Anynet+, Simplink, Bravia Sync oder Viera Link). Dann schaltet die Power-Taste der Stick-Fernbedienung den Fernseher direkt mit ein und regelt auch die Lautstärke.',
+  },
+  {
+    question: 'Funktioniert der klassische Teletext auch über Internet-TV?',
+    answer:
+      'Nicht auf jeder App, aber die MagentaTV One (2. Generation) unterstützt beispielsweise direkten Teletext inklusive Seiteneingabe über die physischen Zifferntasten (0–9).',
+  },
+  {
+    question: 'Warum sind normale Smart-TV-Apps für Senioren oft schwieriger als eine dedizierte Box?',
+    answer:
+      'Viele Smart-TV-Startbildschirme sind mit Werbekacheln und dutzenden Streaming-Apps überladen. Ein dedizierter TV-Stick von waipu.tv, Telekom oder HD+ lässt sich so einrichten, dass ein einziger Tastendruck sofort ins laufende Live-Fernsehen führt.',
+  },
+];
+---
+
+<BaseLayout
+  title="IPTV für Senioren: Einfache Geräte mit echten Zifferntasten"
+  description="Das einfachste legale IPTV für Senioren nach dem Kabel-Ausstieg: Geprüfte Geräte mit physischen 0–9 Zifferntasten, Beleuchtung, Teletext & HDMI-CEC."
+  canonicalPath="/geraete-apps/iptv-fuer-senioren/"
+  ogImage="/images/brand/iptv-senior-friendly-1536.webp"
+  breadcrumbs={[
+    { label: 'Startseite', href: '/' },
+    { label: 'Geräte & Apps', href: '/geraete-apps/' },
+    { label: 'IPTV für Senioren' },
+  ]}
+  aboutEntities={[GERMAN_IPTV_ENTITIES.iptv, GERMAN_IPTV_ENTITIES.waipu, GERMAN_IPTV_ENTITIES.telekom, GERMAN_IPTV_ENTITIES.hdmi]}
+  schemaExtra={[
+    buildItemListSchema('Seniorentaugliche IPTV-Geräte mit physischen 0–9 Zifferntasten', seniorHardware),
+    buildFaqSchema(faqs),
+  ]}
+>
+  <header class="page-header" slot="header">
+    <div class="page-header-text">
+      <h1>IPTV für Senioren: Einfache Fernbedienungen mit Zifferntasten (0–9) im Test</h1>
+      <p class="lead">
+        Nach dem Ende des Nebenkostenprivilegs suchen viele Angehörige eine einfache Internet-TV-Lösung für ältere Eltern
+        oder Großeltern — ohne verschachtelte App-Menüs, aber mit vertrauten <strong>0–9 Zifferntasten</strong> und nur
+        einer einzigen Fernbedienung.
+      </p>
+      <ul class="page-meta">
+        <li>Verifizierte Zifferntasten</li>
+        <li>Stand: {SITE.lastVerifiedDe}</li>
+      </ul>
+    </div>
+    <PageFigure
+      src="/images/brand/iptv-senior-friendly.png"
+      alt="Ältere Frau sitzt entspannt im Sessel und schaltet mit der Fernbedienung um"
+      caption="Entscheidend für Senioren ist die Fernbedienung: Nur wenige Modelle wie waipu.tv Stick 2, MagentaTV One 2 und HD+ IP Stick bieten echte 0–9 Zifferntasten."
+      priority={true}
+    />
+  </header>
+
+  <QuickAnswer
+    summary="Drei geprüfte deutsche Streaming-Geräte bieten 2026 echte physische Zifferntasten (0–9) für gewohntes Fernsehen ohne Kabel: der waipu.tv Stick (2. Gen., beleuchtet, ab ca. 85 €), die MagentaTV One (2. Gen., beleuchtet mit fühlbarer Taste 5, Teletext & LAN, ca. 138–199 €) sowie der günstige HD+ IP TV-Stick (ca. 37–69 €). Fire TV, Apple TV und Google TV Streamer haben hingegen keine Zifferntasten."
+  />
+
+  <section class="content-section prose">
+    <h2>Die 5 Pflichtkriterien für seniorentaugliches Internet-TV</h2>
+    <ol>
+      <li><strong>Physische Zifferntasten (0–9):</strong> „1“ für Das Erste, „2“ für ZDF — gewohntes direktes Umschalten ohne Suchen in Listen.</li>
+      <li><strong>Nur eine Fernbedienung via HDMI-CEC:</strong> Ein- und Ausschalten sowie Lautstärke des Fernsehers werden automatisch mitgesteuert.</li>
+      <li><strong>Direktstart ins Live-TV:</strong> Beim Einschalten bzw. über eine dedizierte TV-Taste startet sofort das laufende Fernsehprogramm statt eines unübersichtlichen App-Stores.</li>
+      <li><strong>Gute Lesbarkeit &amp; Tastenbeleuchtung:</strong> Beleuchtete Tasten helfen abends im abgedunkelten Wohnzimmer enorm.</li>
+      <li><strong>Optionaler Teletext &amp; LAN-Anschluss:</strong> Ein Netzwerkkabel verhindert WLAN-Aussetzer dauerhaft; Teletext ist für viele ältere Zuschauer weiterhin wichtig.</li>
+    </ol>
+  </section>
+
+  <section class="content-section">
+    <h2>Die 3 geprüften Favoriten mit physischen Zifferntasten (Stand: {SITE.lastVerifiedDe})</h2>
+    <div class="table-wrap" role="region" aria-label="Vergleichstabelle" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th>Gerät</th>
+            <th>Zifferntasten (0–9)</th>
+            <th>Beleuchtung</th>
+            <th>Besondere Senioren-Stärken</th>
+            <th>Gerätepreis &amp; Tarif</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>waipu.tv Stick (2. Gen.)</strong></td>
+            <td class="yes-tag">Ja (0–9)</td>
+            <td class="yes-tag">Ja</td>
+            <td>Klassisches TV-Gefühl, schnelle Zapping-Zeiten, direkte Senderwahl, großes Senderpaket inkl. ÖR &amp; Private</td>
+            <td>Stick ab ca. 85 € · waipu Comfort ab 7,49 €/M oder Perfect Plus 14,99 €/M</td>
+          </tr>
+          <tr>
+            <td><strong>MagentaTV One (2. Gen.)</strong></td>
+            <td class="yes-tag">Ja (3×3 + 0; Taste 5 fühlbar)</td>
+            <td class="yes-tag">Ja (Licht- &amp; Bewegungssensor)</td>
+            <td><strong>Teletext</strong> über Zifferntasten, automatische Sensor-Beleuchtung beim Anfassen, <strong>LAN-Anschluss</strong></td>
+            <td>Box ca. 138–199 € · MagentaTV Smart eff. 8,25 €/M (24M) oder Flex 11 €/M</td>
+          </tr>
+          <tr>
+            <td><strong>HD+ IP TV-Stick</strong></td>
+            <td class="yes-tag">Ja (10er-Tastatur)</td>
+            <td class="no-tag">Nein</td>
+            <td>Sehr günstiger Einstieg für klassisches Free-TV (100+ HD-Sender), kompakt, monatlich kündbar</td>
+            <td>Stick ca. 37–69 € · HD+ IP 6,99 €/M (ohne Cloud-Aufnahme)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout callout-warning">
+      <strong class="callout-title">Warum Apple TV, Fire TV &amp; Google TV Streamer für Senioren oft ungeeignet sind</strong>
+      <p>
+        Apple TV 4K, Amazon Fire TV Sticks und der Google TV Streamer liefern zwar starke Technik, verzichten aber komplett
+        auf physische Zifferntasten (0–9). Für Menschen, die seit Jahrzehnten Programmplätze eintippen, sorgt das im Alltag häufig für Frust.
+      </p>
+    </div>
+  </section>
+
+  <section class="content-section prose">
+    <h2>Einrichtungs-Checkliste für Angehörige (einmalig 20 Minuten)</h2>
+    <ul>
+      <li><strong>Lieblingssender sortieren:</strong> Legen Sie Das Erste (1), ZDF (2), das jeweilige Dritte Programm (3) sowie RTL/SAT.1/ProSieben auf die vertrauten Nummern.</li>
+      <li><strong>HDMI-CEC testen:</strong> Prüfen Sie, ob die Power-Taste der neuen Fernbedienung den Fernseher zuverlässig mit ein- und ausschaltet und die Lautstärke regelt.</li>
+      <li><strong>50 Hz fest einstellen:</strong> Vermeiden Sie unruhige Laufschriften — <a href="/probleme-hilfe/iptv-50hz-60hz-ruckelt/">zur 50-Hz-Anleitung</a>.</li>
+      <li><strong>Stromversorgung über Netzteil:</strong> Schließen Sie Sticks immer am mitgelieferten Steckdosen-Netzteil an, nicht an der TV-USB-Buchse (sonst startet der Stick jedes Mal neu).</li>
+    </ul>
+    <p>
+      Passt auch auf ältere Geräte: <a href="/geraete-apps/alter-fernseher-internet/">Alten Fernseher fit für Internet-TV machen</a><br />
+      Offizielle Produktseiten:
+      <a href="https://www.waipu.tv/geraete/" target="_blank" rel="noopener noreferrer">waipu.tv Geräte</a> ·
+      <a href="https://www.telekom.de/magenta-tv/geraete" target="_blank" rel="noopener noreferrer">Telekom MagentaTV Geräte</a> ·
+      <a href="https://www.hd-plus.de/" target="_blank" rel="noopener noreferrer">HD+ IP</a>
+    </p>
+  </section>
+
+  <RelatedLinks
+    items={[
+      { href: '/geraete-apps/alter-fernseher-internet/', title: 'Alten Fernseher fit machen', description: 'HDMI-Check und HDMI-CEC-Einstellungen für Samsung, LG, Sony & Co.', tag: 'Alt-TV' },
+      { href: '/kabel-alternativen/nebenkostenprivileg-wechsel/', title: 'Kabel-TV kündigen & wechseln', description: 'Nebenkostenabrechnung prüfen und Kabelvertrag lokal kündigen.', tag: 'Kabel-Exit' },
+      { href: '/vergleich/waipu-vs-magentatv/', title: 'waipu.tv vs. MagentaTV', description: 'Die beiden großen Zifferntasten-Plattformen im direkten Vergleich.', tag: 'Vergleich' },
+    ]}
+  />
+
+  <FaqSection items={faqs} />
+</BaseLayout>

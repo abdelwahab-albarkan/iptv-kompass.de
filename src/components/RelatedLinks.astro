@@ -1,0 +1,33 @@
+---
+import Icon from './Icon.astro';
+import { iconFor } from '../utils/icons';
+
+export interface RelatedLinkItem {
+  href: string;
+  title: string;
+  description: string;
+  tag?: string;
+}
+
+export interface Props {
+  heading?: string;
+  items: RelatedLinkItem[];
+}
+
+const { heading = 'Passt dazu', items } = Astro.props;
+---
+
+<section class="content-section" aria-label={heading}>
+  <h2>{heading}</h2>
+  <ul class="link-rows">
+    {items.map((item) => (
+      <li>
+        <a href={item.href}>
+          <Icon name={iconFor(item.href)} />
+          <strong>{item.title}</strong>
+          <span>{item.description}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>

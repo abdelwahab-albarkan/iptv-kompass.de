@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageFigure from '../../components/PageFigure.astro';
+import QuickAnswer from '../../components/QuickAnswer.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import { SITE } from '../../config/site';
+import { buildFaqSchema, GERMAN_IPTV_ENTITIES } from '../../utils/seo';
+
+const faqs = [
+  {
+    question: 'Was ist Amazon Vega OS und welche Fire TV Sticks nutzen es?',
+    answer:
+      'Vega OS ist Amazons neues, eigenständiges Linux-basiertes Betriebssystem, das auf neueren 2026er Fire-TV-Modellen (z. B. Fire TV Stick HD 2026 und Fire TV Stick 4K Select) das bisherige Android-basierte Fire OS ablöst.',
+  },
+  {
+    question: 'Funktioniert klassisches APK-Sideloading (Downloader-App) noch auf Vega OS?',
+    answer:
+      'Nein. Da Vega OS nicht mehr auf Android basiert, können klassische Android-.apk-Dateien technisch weder installiert noch ausgeführt werden. Ein spezieller Entwicklermodus ist ausschließlich für signierte Vega-Pakete (.vpkg) über Entwickler-Tools gedacht — nicht für reguläres Endnutzer-Sideloading.',
+  },
+  {
+    question: 'Laufen legale deutsche TV-Apps wie waipu.tv, Zattoo und MagentaTV auf Vega OS?',
+    answer:
+      'Offizielle deutsche Anbieter portieren bzw. veröffentlichen ihre Apps schrittweise für den Vega-Appstore. Da Anpassungen (oft auf Web-/React-Native-Basis) Zeit brauchen und es anfangs vereinzelt zu Ruckel-Bugs kam, sollten Sie vor dem Kauf direkt im Amazon-Store prüfen, ob Ihre Wunsch-App für das exakte Modell freigegeben ist.',
+  },
+  {
+    question: 'Welche Alternative empfiehlt sich, wenn ich ein offenes Android-/Google-TV-System will?',
+    answer:
+      'Wer die volle Google-Play-App-Auswahl oder klassische Android-Mediaplayer (z. B. VLC oder Kodi für legale Streams) nutzen möchte, greift besser zu älteren Fire-OS-Modellen (z. B. Fire TV Stick 4K Max mit Fire OS) oder direkt zu Google TV / Android TV (Google TV Streamer 4K, waipu.tv Stick 2. Gen., MagentaTV One 2. Gen.).',
+  },
+];
+---
+
+<BaseLayout
+  title="Fire TV Stick 2026 & Vega OS: Welche IPTV-Apps laufen noch?"
+  description="Amazon Fire TV 2026 wechselt von Android (Fire OS) auf Linux (Vega OS): Auswirkungen auf MagentaTV, waipu.tv, Zattoo, APK-Sideloading & Alternativen."
+  canonicalPath="/geraete-apps/fire-tv-stick-vega-os-iptv/"
+  ogImage="/images/brand/iptv-streaming-stick-1536.webp"
+  breadcrumbs={[
+    { label: 'Startseite', href: '/' },
+    { label: 'Geräte & Apps', href: '/geraete-apps/' },
+    { label: 'Fire TV Stick 2026 & Vega OS' },
+  ]}
+  articleType="TechArticle"
+  aboutEntities={[GERMAN_IPTV_ENTITIES.firetv, GERMAN_IPTV_ENTITIES.iptv]}
+  schemaExtra={[buildFaqSchema(faqs)]}
+>
+  <header class="page-header" slot="header">
+    <div class="page-header-text">
+      <h1>Fire TV Stick Vega OS &amp; IPTV (2026): Deutsche TV-Apps, Sideloading &amp; Alternativen</h1>
+      <p class="lead">
+        Viele Ratgeber im Netz gehen noch selbstverständlich davon aus, dass jeder Fire TV Stick auf Android läuft.
+        Seit 2026 setzt Amazon auf neuen Modellen jedoch sein eigenes Linux-System <strong>Vega OS</strong> ein —
+        mit spürbaren Folgen für App-Verfügbarkeit, Mediaplayer und Sideloading.
+      </p>
+      <ul class="page-meta">
+        <li>Plattform-Wechsel 2026</li>
+        <li>Stand: {SITE.lastVerifiedDe}</li>
+      </ul>
+    </div>
+    <PageFigure
+      src="/images/brand/iptv-streaming-stick.png"
+      alt="HDMI-Streaming-Stick mit kompakter Fernbedienung vor einem Fernseher"
+      caption="Seit 2026 trennt Amazon seine Streaming-Sticks in Android-basiertes Fire OS und das neue Linux-basierte Vega OS."
+      priority={true}
+      contain={true}
+    />
+  </header>
+
+  <QuickAnswer
+    summary="Auf neuen 2026er Amazon Fire TV Sticks (z. B. Fire TV Stick HD 2026 und 4K Select) ersetzt das Linux-basierte Vega OS das bisherige Android-System Fire OS. Klassische Android-.apk-Dateien und Downloader-Sideloading funktionieren dort nicht mehr — offizielle deutsche TV-Apps müssen speziell für Vega OS portiert sein. Wer offene Android-/Google-TV-Apps sucht, wählt besser Android TV / Google TV."
+  />
+
+  <section class="content-section">
+    <h2>Fire OS (Android) vs. Vega OS (Linux) im direkten Vergleich</h2>
+    <div class="table-wrap" role="region" aria-label="Vergleichstabelle" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th>Merkmal</th>
+            <th>Bisheriges Fire OS (z. B. Fire TV Stick 4K Max)</th>
+            <th>Neues Vega OS (z. B. Fire TV Stick HD 2026 / 4K Select)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Technische Basis</strong></td>
+            <td>Android (AOSP)</td>
+            <td>Eigenes Linux-basiertes Betriebssystem von Amazon</td>
+          </tr>
+          <tr>
+            <td><strong>Offizielle deutsche TV-Apps</strong></td>
+            <td>Breit etabliert (MagentaTV, waipu.tv, Zattoo, Joyn, RTL+, ARD/ZDF)</td>
+            <td>Müssen neu portiert/angepasst werden — vor Kauf pro App prüfen</td>
+          </tr>
+          <tr>
+            <td><strong>Android-APKs / Downloader-Sideloading</strong></td>
+            <td class="yes-tag">Technisch möglich</td>
+            <td class="no-tag">Nicht möglich (.apk-Dateien technisch inkompatibel)</td>
+          </tr>
+          <tr>
+            <td><strong>Legale Mediaplayer (VLC / Kodi)</strong></td>
+            <td>Verfügbar</td>
+            <td>Stark eingeschränkt bis nicht verfügbar</td>
+          </tr>
+          <tr>
+            <td><strong>Zifferntasten auf Fernbedienung</strong></td>
+            <td class="no-tag">Nein</td>
+            <td class="no-tag">Nein</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="content-section prose">
+    <h2>Praxis-Tipps bei Rucklern &amp; Kaufempfehlung 2026/2027</h2>
+    <ul>
+      <li><strong>Update-Pflicht bei Live-TV-Rucklern:</strong> Auf neuen Fire-TV-Modellen traten teils Wiedergabe-Ruckler (u. a. bei MagentaTV) auf, die erst durch aktuelle App-Updates behoben wurden. Installieren Sie daher unmittelbar nach der Einrichtung alle System- und App-Updates und prüfen Sie die <a href="/probleme-hilfe/iptv-50hz-60hz-ruckelt/">50-Hz-Bildausgabe</a>.</li>
+      <li><strong>Wann Sie besser zu Android TV / Google TV greifen:</strong> Wenn Sie maximale App-Auswahl, lokale Netzwerkplayer (VLC/Kodi für legale Streams) oder echte <a href="/geraete-apps/iptv-fuer-senioren/">Zifferntasten (0–9)</a> suchen, fahren Sie mit dem <strong>waipu.tv Stick (2. Gen.)</strong>, der <strong>MagentaTV One (2. Gen.)</strong>, dem <strong>HD+ IP TV-Stick</strong> oder dem <strong>Google TV Streamer (4K)</strong> deutlich sorgenfreier.</li>
+    </ul>
+    <p>
+      Zurück zur Übersicht: <a href="/geraete-apps/">Alle geprüften TV-Sticks &amp; Boxen vergleichen</a>
+    </p>
+  </section>
+
+  <RelatedLinks
+    items={[
+      { href: '/geraete-apps/', title: 'Alle TV-Sticks & Boxen vergleichen', description: 'Android TV, Google TV, Apple TV 4K & Zifferntasten-Hardware im Überblick.', tag: 'Hardware' },
+      { href: '/probleme-hilfe/iptv-50hz-60hz-ruckelt/', title: '50 Hz auf Fire TV einstellen', description: 'Laufschrift- und Sport-Ruckler auf Fire TV gezielt abstellen.', tag: '50-Hz-Fix' },
+      { href: '/vergleich/iptv-anbieter/', title: 'Legale IPTV-Anbieter', description: 'Welcher TV-Anbieter zu Ihrer Hardware passt.', tag: 'Vergleich' },
+    ]}
+  />
+
+  <FaqSection items={faqs} />
+</BaseLayout>

@@ -1,0 +1,21 @@
+﻿dimension,entity_name,entity_type,german_context_and_role,primary_hub
+Licensed National Brands,Deutsche Telekom (MagentaTV),Licensed IPTV/OTT Provider,"Flex, Smart, Smart+, SmartStream, MegaStream, MagentaTV One 2. Gen.",/vergleich/
+Licensed National Brands,waipu.tv (Exaring AG / freenet AG),Licensed OTT Provider,"Comfort, Perfect Plus, Mobil-Option, Tuerk-Paketi, waipu.tv Stick 2. Gen.",/vergleich/
+Licensed National Brands,Zattoo,Licensed OTT & B2B Provider,"Free, Smart HD, Premium, Ultimate, Recordings Plus, International Packs",/vergleich/
+Licensed National Brands,Vodafone (GigaTV Net),Licensed OTT/Cable Provider,"GigaTV Net 12M/24M, GigaTV Home Box, TV Connect",/vergleich/
+Licensed National Brands,1&1 TV,Licensed IPTV/OTT Provider,"1&1 TV, HD TV, HD TV plus (with or without 1&1 DSL)",/vergleich/
+Licensed National Brands,o2 TV (Telefonica),Licensed OTT Provider,"Classic, Smart, Premium on proprietary platform (requires o2 contract)",/vergleich/
+Licensed National Brands,HD+ IP (HD PLUS GmbH),Licensed OTT Provider,"HD+ IP 6.99 EUR/mo, HD+ IP TV-Stick with 10-key Zifferntasten, no DVR",/vergleich/
+Licensed National Brands,Sky Stream (Sky Deutschland),Licensed Pay-TV IP Platform,"Sky Stream Box, Free-TV HD + Sky Entertainment/Sport/Bundesliga",/vergleich/
+Licensed National Brands,Joyn / Joyn PLUS+ (ProSiebenSat.1),Licensed Broadcaster OTT,60+ Free Live-TV channels; PLUS+ 8.99 EUR/mo (6.99 EUR annual),/kabel-alternativen/
+Licensed National Brands,RTL+ (RTL Deutschland),Licensed Broadcaster OTT,"Basic 5.99 EUR, Premium 9.99 EUR (incl. Live-TV), Max 12.99 EUR",/kabel-alternativen/
+Regional Fiber ISPs,Deutsche Glasfaser / M-net / NetCologne / EWE / PYUR,Regional FTTH/Cable ISPs,"Partner waipu.tv (300h DVR), Ocilion (M-net, EWE), Zattoo B2B (NetCologne)",/regional-nischen/
+Broadcast & Standards,DVB-I & Deutsche TV-Plattform (DTVP),Broadcast Standard,"DVB-I Book Germany (May 2026), profile v1.1.0 targeting 2027 Smart-TVs",/recht-wissen/
+Broadcast & Standards,IPTV Multicast (IGMPv3) vs. OTT Unicast (HLS/MPEG-DASH),Streaming Protocols,"50p / 50 Hz European frame rate vs. 60 Hz output, HEVC/H.265, AC-3 5.1, Widevine L1",/probleme-hilfe/
+Hardware & OS,Amazon Fire TV Vega OS (2026) vs. Fire OS,Streaming OS,Linux-based Vega OS blocks Android .apk sideloading / Downloader,/geraete-apps/
+Hardware & OS,waipu.tv Stick 2. Gen. / MagentaTV One 2. Gen. / HD+ IP Stick,Senior-Capable TV Hardware,Live-verified physical 0-9 Zifferntasten remotes + HDMI-CEC,/geraete-apps/
+Hardware & OS,Google TV Streamer 4K / Apple TV 4K / Samsung Tizen / LG webOS,Open Streaming Ecosystems,"High performance, no physical 0-9 number keys on stock remotes",/geraete-apps/
+Home-Network Stack,"AVM FRITZ!Box (7590, 7530, 6690 Cable, 5590 Fiber) & Powerline/dLAN",Router & Home Network,"FRITZ!OS Wi-Fi 5 GHz prioritization, IGMP Snooping, DVB-C streaming, dLAN interference",/probleme-hilfe/
+Legal & Regulatory,§ 2 Nr. 15 BetrKV & TKG (Nebenkostenprivileg),German Tenancy/Telecom Law,Abolished collective cable pass-through; Sperrfilter costs not billable to tenants,/kabel-alternativen/
+Legal & Regulatory,"§ 106, § 108, § 97 UrhG; § 261 StGB; EuGH C-527/15",German/EU Copyright & Criminal Law,End-user liability for clearly unlawful streams; Dec 2-3 2026 Karlsruhe raid (165 servers),/recht-wissen/
+Legal & Regulatory,EU-Portabilitaetsverordnung,EU Regulation,Temporary access to paid German TV subscriptions inside EU/EEA without VPN,/regional-nischen/

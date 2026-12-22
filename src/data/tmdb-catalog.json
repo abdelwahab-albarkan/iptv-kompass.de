@@ -1,0 +1,571 @@
+{
+  "syncedAtIso": "2026-12-21T20:43:38.988Z",
+  "region": "DE",
+  "language": "de-DE",
+  "source": "TMDB API v3 (backend-only sync)",
+  "hero": [
+    {
+      "title": "Spider-Man: Brand New Day",
+      "mediaType": "movie",
+      "year": "2026",
+      "genres": [
+        "Science Fiction",
+        "Action"
+      ],
+      "deProviders": [
+        "Netflix",
+        "Netflix Standard with Ads"
+      ],
+      "image": "/images/tmdb/tmdb-hero-movie-969681-1920.webp",
+      "imageSmall": "/images/tmdb/tmdb-hero-movie-969681-960.webp"
+    },
+    {
+      "title": "Tantara",
+      "mediaType": "tv",
+      "year": "2026",
+      "genres": [
+        "Drama"
+      ],
+      "deProviders": [
+        "Netflix",
+        "Netflix Standard with Ads"
+      ],
+      "image": "/images/tmdb/tmdb-hero-tv-256726-1920.webp",
+      "imageSmall": "/images/tmdb/tmdb-hero-tv-256726-960.webp"
+    },
+    {
+      "title": "Bad Day",
+      "mediaType": "movie",
+      "year": "2026",
+      "genres": [
+        "Komödie"
+      ],
+      "deProviders": [
+        "Netflix",
+        "Netflix Standard with Ads"
+      ],
+      "image": "/images/tmdb/tmdb-hero-movie-1515392-1920.webp",
+      "imageSmall": "/images/tmdb/tmdb-hero-movie-1515392-960.webp"
+    },
+    {
+      "title": "FROM",
+      "mediaType": "tv",
+      "year": "2022",
+      "genres": [
+        "Mystery",
+        "Drama"
+      ],
+      "deProviders": [
+        "Netflix",
+        "Prime Video"
+      ],
+      "image": "/images/tmdb/tmdb-hero-tv-124364-1920.webp",
+      "imageSmall": "/images/tmdb/tmdb-hero-tv-124364-960.webp"
+    },
+    {
+      "title": "Der Herr der Ringe: Die Ringe der Macht",
+      "mediaType": "tv",
+      "year": "2022",
+      "genres": [
+        "Action & Adventure",
+        "Sci-Fi & Fantasy"
+      ],
+      "deProviders": [
+        "Prime Video",
+        "ZDF Mediathek"
+      ],
+      "image": "/images/tmdb/tmdb-hero-tv-84773-1920.webp",
+      "imageSmall": "/images/tmdb/tmdb-hero-tv-84773-960.webp"
+    }
+  ],
+  "series": [
+    {
+      "id": 296244,
+      "mediaType": "tv",
+      "title": "Frisco King",
+      "year": "2026",
+      "rating": 8.3,
+      "genres": [
+        "Krimi",
+        "Drama"
+      ],
+      "deProviders": [
+        "Paramount+",
+        "Paramount+ Amazon Channel"
+      ],
+      "image": "/images/tmdb/tmdb-tv-296244-still.webp",
+      "logo": {
+        "src": "/images/tmdb/tmdb-tv-296244-logo.webp",
+        "width": 400,
+        "height": 95
+      }
+    },
+    {
+      "id": 337372,
+      "mediaType": "tv",
+      "title": "Eşref Tek",
+      "year": "2026",
+      "rating": 8.7,
+      "genres": [
+        "Drama"
+      ],
+      "deProviders": [
+        "Prime Video"
+      ],
+      "image": "/images/tmdb/tmdb-tv-337372-still.webp",
+      "logo": null
+    },
+    {
+      "id": 259909,
+      "mediaType": "tv",
+      "title": "Dexter: Wiedererwachen",
+      "year": "2025",
+      "rating": 8.5,
+      "genres": [
+        "Krimi",
+        "Drama"
+      ],
+      "deProviders": [
+        "Paramount+",
+        "Paramount+ Amazon Channel"
+      ],
+      "image": "/images/tmdb/tmdb-tv-259909-still.webp",
+      "logo": {
+        "src": "/images/tmdb/tmdb-tv-259909-logo.webp",
+        "width": 400,
+        "height": 100
+      }
+    },
+    {
+      "id": 153312,
+      "mediaType": "tv",
+      "title": "Tulsa King",
+      "year": "2022",
+      "rating": 8.3,
+      "genres": [
+        "Krimi",
+        "Drama"
+      ],
+      "deProviders": [
+        "Paramount+",
+        "Paramount+ Amazon Channel"
+      ],
+      "image": "/images/tmdb/tmdb-tv-153312-still.webp",
+      "logo": {
+        "src": "/images/tmdb/tmdb-tv-153312-logo.webp",
+        "width": 400,
+        "height": 99
+      }
+    },
+    {
+      "id": 224377,
+      "mediaType": "tv",
+      "title": "Harry Potter",
+      "year": "2026",
+      "rating": null,
+      "genres": [
+        "Sci-Fi & Fantasy",
+        "Action & Adventure"
+      ],
+      "deProviders": [],
+      "image": "/images/tmdb/tmdb-tv-224377-still.webp",
+      "logo": {
+        "src": "/images/tmdb/tmdb-tv-224377-logo.webp",
+        "width": 400,
+        "height": 150
+      }
+    },
+    {
+      "id": 256726,
+      "mediaType": "tv",
+      "title": "Tantara",
+      "year": "2026",
+      "rating": 7.9,
+      "genres": [
+        "Drama"
+      ],
+      "deProviders": [
+        "Netflix",
+        "Netflix Standard with Ads"
+      ],
+      "image": "/images/tmdb/tmdb-tv-256726-still.webp",
+      "logo": {
+        "src": "/images/tmdb/tmdb-tv-256726-logo.webp",
+        "width": 400,
+        "height": 89
+      }
+    },
+    {
+      "id": 124364,
+      "mediaType": "tv",
+      "title": "FROM",
+      "year": "2022",
+      "rating": 8.5,
+      "genres": [
+        "Mystery",
+        "Drama"
+      ],
+      "deProviders": [
+        "Netflix",
+        "Prime Video"
+      ],
+      "image": "/images/tmdb/tmdb-tv-124364-still.webp",
+      "logo": {
+        "src": "/images/tmdb/tmdb-tv-124364-logo.webp",
+        "width": 400,
+        "height": 121
+      }
+    },
+    {
+      "id": 254630,
+      "mediaType": "tv",
+      "title": "12 12 12",
+      "year": "2026",
+      "rating": 6.1,
+      "genres": [
+        "Action & Adventure",
+        "Krimi"
+      ],
+      "deProviders": [
+        "Apple TV+"
+      ],
+      "image": "/images/tmdb/tmdb-tv-254630-still.webp",
+      "logo": {
+        "src": "/images/tmdb/tmdb-tv-254630-logo.webp",
+        "width": 400,
+        "height": 69
+      }
+    },
+    {
+      "id": 84773,
+      "mediaType": "tv",
+      "title": "Der Herr der Ringe: Die Ringe der Macht",
+      "year": "2022",
+      "rating": 7.2,
+      "genres": [
+        "Action & Adventure",
+        "Sci-Fi & Fantasy"
+      ],
+      "deProviders": [
+        "Prime Video",
+        "ZDF Mediathek"
+      ],
+      "image": "/images/tmdb/tmdb-tv-84773-still.webp",
+      "logo": {
+        "src": "/images/tmdb/tmdb-tv-84773-logo.webp",
+        "width": 400,
+        "height": 66
+      }
+    },
+    {
+      "id": 220542,
+      "mediaType": "tv",
+      "title": "Die Tagebücher der Apothekerin",
+      "year": "2023",
+      "rating": 8.7,
+      "genres": [
+        "Animation",
+        "Mystery"
+      ],
+      "deProviders": [
+        "Netflix",
+        "Crunchyroll"
+      ],
+      "image": "/images/tmdb/tmdb-tv-220542-still.webp",
+      "logo": {
+        "src": "/images/tmdb/tmdb-tv-220542-logo.webp",
+        "width": 377,
+        "height": 160
+      }
+    },
+    {
+      "id": 292741,
+      "mediaType": "tv",
+      "title": "Nocturne",
+      "year": "2026",
+      "rating": 7.6,
+      "genres": [
+        "Krimi",
+        "Drama"
+      ],
+      "deProviders": [
+        "Apple TV+"
+      ],
+      "image": "/images/tmdb/tmdb-tv-292741-still.webp",
+      "logo": {
+        "src": "/images/tmdb/tmdb-tv-292741-logo.webp",
+        "width": 400,
+        "height": 56
+      }
+    },
+    {
+      "id": 253372,
+      "mediaType": "tv",
+      "title": "Das Institut",
+      "year": "2025",
+      "rating": 7.5,
+      "genres": [
+        "Mystery",
+        "Sci-Fi & Fantasy"
+      ],
+      "deProviders": [
+        "MGM Plus Amazon Channel",
+        "ZDF Mediathek"
+      ],
+      "image": "/images/tmdb/tmdb-tv-253372-still.webp",
+      "logo": {
+        "src": "/images/tmdb/tmdb-tv-253372-logo.webp",
+        "width": 400,
+        "height": 32
+      }
+    },
+    {
+      "id": 291507,
+      "mediaType": "tv",
+      "title": "The Body",
+      "year": "2026",
+      "rating": 8,
+      "genres": [
+        "Mystery",
+        "Drama"
+      ],
+      "deProviders": [
+        "Netflix",
+        "Netflix Standard with Ads"
+      ],
+      "image": "/images/tmdb/tmdb-tv-291507-still.webp",
+      "logo": {
+        "src": "/images/tmdb/tmdb-tv-291507-logo.webp",
+        "width": 400,
+        "height": 134
+      }
+    },
+    {
+      "id": 291074,
+      "mediaType": "tv",
+      "title": "ted: the animated series",
+      "year": "2026",
+      "rating": null,
+      "genres": [
+        "Animation",
+        "Komödie"
+      ],
+      "deProviders": [],
+      "image": "/images/tmdb/tmdb-tv-291074-still.webp",
+      "logo": {
+        "src": "/images/tmdb/tmdb-tv-291074-logo.webp",
+        "width": 283,
+        "height": 160
+      }
+    }
+  ],
+  "movies": [
+    {
+      "id": 1003596,
+      "mediaType": "movie",
+      "title": "Avengers: Doomsday",
+      "year": "2026",
+      "rating": 6.6,
+      "genres": [
+        "Science Fiction",
+        "Action"
+      ],
+      "deProviders": [],
+      "image": "/images/tmdb/tmdb-movie-1003596-poster.webp",
+      "logo": null
+    },
+    {
+      "id": 1170608,
+      "mediaType": "movie",
+      "title": "Dune: Part Three",
+      "year": "2026",
+      "rating": 7.4,
+      "genres": [
+        "Science Fiction",
+        "Drama"
+      ],
+      "deProviders": [],
+      "image": "/images/tmdb/tmdb-movie-1170608-poster.webp",
+      "logo": null
+    },
+    {
+      "id": 940009,
+      "mediaType": "movie",
+      "title": "Ray Gunn",
+      "year": "2026",
+      "rating": 7.9,
+      "genres": [
+        "Animation",
+        "Science Fiction"
+      ],
+      "deProviders": [
+        "Netflix",
+        "Netflix Standard with Ads"
+      ],
+      "image": "/images/tmdb/tmdb-movie-940009-poster.webp",
+      "logo": null
+    },
+    {
+      "id": 969681,
+      "mediaType": "movie",
+      "title": "Spider-Man: Brand New Day",
+      "year": "2026",
+      "rating": 8.4,
+      "genres": [
+        "Science Fiction",
+        "Action"
+      ],
+      "deProviders": [
+        "Netflix",
+        "Netflix Standard with Ads"
+      ],
+      "image": "/images/tmdb/tmdb-movie-969681-poster.webp",
+      "logo": null
+    },
+    {
+      "id": 1286656,
+      "mediaType": "movie",
+      "title": "I Play Rocky",
+      "year": "2026",
+      "rating": 8.1,
+      "genres": [
+        "Drama",
+        "Historie"
+      ],
+      "deProviders": [],
+      "image": "/images/tmdb/tmdb-movie-1286656-poster.webp",
+      "logo": null
+    },
+    {
+      "id": 1117898,
+      "mediaType": "movie",
+      "title": "Der Kater mit Hut",
+      "year": "2026",
+      "rating": 7.1,
+      "genres": [
+        "Animation",
+        "Fantasy"
+      ],
+      "deProviders": [],
+      "image": "/images/tmdb/tmdb-movie-1117898-poster.webp",
+      "logo": null
+    },
+    {
+      "id": 1368337,
+      "mediaType": "movie",
+      "title": "Die Odyssee",
+      "year": "2026",
+      "rating": 8,
+      "genres": [
+        "Abenteuer",
+        "Action"
+      ],
+      "deProviders": [],
+      "image": "/images/tmdb/tmdb-movie-1368337-poster.webp",
+      "logo": null
+    },
+    {
+      "id": 1381273,
+      "mediaType": "movie",
+      "title": "Paper Tiger",
+      "year": "2026",
+      "rating": 7.1,
+      "genres": [
+        "Krimi",
+        "Drama"
+      ],
+      "deProviders": [],
+      "image": "/images/tmdb/tmdb-movie-1381273-poster.webp",
+      "logo": null
+    },
+    {
+      "id": 1623160,
+      "mediaType": "movie",
+      "title": "Im Namen der Anderen",
+      "year": "2026",
+      "rating": 7.9,
+      "genres": [
+        "Mystery",
+        "Thriller"
+      ],
+      "deProviders": [
+        "Netflix",
+        "Netflix Standard with Ads"
+      ],
+      "image": "/images/tmdb/tmdb-movie-1623160-poster.webp",
+      "logo": null
+    },
+    {
+      "id": 1515392,
+      "mediaType": "movie",
+      "title": "Bad Day",
+      "year": "2026",
+      "rating": 6.2,
+      "genres": [
+        "Komödie"
+      ],
+      "deProviders": [
+        "Netflix",
+        "Netflix Standard with Ads"
+      ],
+      "image": "/images/tmdb/tmdb-movie-1515392-poster.webp",
+      "logo": null
+    },
+    {
+      "id": 1400940,
+      "mediaType": "movie",
+      "title": "Clayface",
+      "year": "2026",
+      "rating": 7.7,
+      "genres": [
+        "Horror",
+        "Thriller"
+      ],
+      "deProviders": [],
+      "image": "/images/tmdb/tmdb-movie-1400940-poster.webp",
+      "logo": null
+    },
+    {
+      "id": 791523,
+      "mediaType": "movie",
+      "title": "Wildwood",
+      "year": "2026",
+      "rating": 8.3,
+      "genres": [
+        "Animation",
+        "Fantasy"
+      ],
+      "deProviders": [],
+      "image": "/images/tmdb/tmdb-movie-791523-poster.webp",
+      "logo": null
+    },
+    {
+      "id": 656908,
+      "mediaType": "movie",
+      "title": "Ramayana: Rise of a Legend",
+      "year": "2026",
+      "rating": 7.3,
+      "genres": [
+        "Action",
+        "Abenteuer"
+      ],
+      "deProviders": [],
+      "image": "/images/tmdb/tmdb-movie-656908-poster.webp",
+      "logo": null
+    },
+    {
+      "id": 1423191,
+      "mediaType": "movie",
+      "title": "Resident Evil",
+      "year": "2026",
+      "rating": 7.5,
+      "genres": [
+        "Horror",
+        "Science Fiction"
+      ],
+      "deProviders": [],
+      "image": "/images/tmdb/tmdb-movie-1423191-poster.webp",
+      "logo": null
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+---
+import { platforms, type CatalogItem } from '../utils/catalog';
+
+interface Props {
+  title: string;
+  items: CatalogItem[];
+  /** Widescreen stills for series, posters for films */
+  format: 'still' | 'poster';
+  /** Travel direction and speed in pixels per second; negative runs to the right */
+  speed: number;
+}
+
+const { title, items, format, speed } = Astro.props;
+const [width, height] = format === 'still' ? [640, 360] : [400, 600];
+---
+
+<div class={`reel reel-${format}`} data-reel data-speed={speed}>
+  <div class="container reel-head">
+    <h3>{title}</h3>
+    <div class="reel-nav">
+      <button type="button" class="round-btn is-prev" data-step="-1" aria-label={`${title}: zurück`}></button>
+      <button type="button" class="round-btn is-next" data-step="1" aria-label={`${title}: weiter`}></button>
+    </div>
+  </div>
+
+  {/* Without script or with reduced motion this stays a normal scrollable strip */}
+  <div class="reel-window" role="region" aria-label={title} tabindex="0">
+    <ul class="reel-track" role="list">
+      {items.map((item) => {
+        const where = platforms(item.deProviders);
+        return (
+          <li class="reel-card">
+            <div class="reel-frame">
+              <img
+                src={item.image}
+                width={width}
+                height={height}
+                alt={format === 'still' ? `Szenenbild der Serie ${item.title}` : `Filmplakat ${item.title}`}
+                loading="lazy"
+                decoding="async"
+                draggable="false"
+              />
+              {item.logo && (
+                <img
+                  class="reel-logo"
+                  src={item.logo.src}
+                  width={item.logo.width}
+                  height={item.logo.height}
+                  alt={`Schriftzug ${item.title}`}
+                  loading="lazy"
+                  decoding="async"
+                  draggable="false"
+                />
+              )}
+            </div>
+            <h4>{item.title}</h4>
+            <p class="reel-meta">
+              {[item.year, item.genres[0]].filter(Boolean).join(', ')}
+              {item.rating !== null && (
+                <span class="reel-rating" aria-label={`TMDB-Bewertung ${item.rating.toFixed(1).replace('.', ',')} von 10`}>
+                  {item.rating.toFixed(1).replace('.', ',')}
+                </span>
+              )}
+            </p>
+            <p class:list={['reel-where', { 'is-none': where.length === 0 }]}>{where.join(', ') || 'Derzeit in keinem Abo'}</p>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</div>

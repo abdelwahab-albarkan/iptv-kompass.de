@@ -1,0 +1,12 @@
+---
+import { iconSvg, type IconName } from '../utils/icons';
+
+export interface Props {
+  name: IconName;
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+---
+
+<Fragment set:html={iconSvg(name, className)} />

@@ -1,0 +1,144 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageFigure from '../../components/PageFigure.astro';
+import QuickAnswer from '../../components/QuickAnswer.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import { SITE } from '../../config/site';
+import { buildFaqSchema, buildHowToSchema, GERMAN_IPTV_ENTITIES } from '../../utils/seo';
+
+const fritzSteps = [
+  { name: 'TV-Gerät im 5-GHz-WLAN oder per LAN verbinden', text: 'Prüfen Sie unter Heimnetz → Mesh, dass der Fernseher/Stick im störungsarmen 5-GHz-Band oder per Cat6-LAN-Kabel angebunden ist.' },
+  { name: 'Echtzeit-/Priorisierte Anwendung einrichten', text: 'Fügen Sie Fernseher oder Streaming-Stick unter Internet → Filter → Priorisierung hinzu.' },
+  { name: 'Multicast / IGMPv3-Switch prüfen', text: 'Bei klassischem Multicast-IPTV nur IGMPv3-fähige Switches nutzen und in FRITZ!OS „WLAN-Übertragung für Live TV optimieren“ aktivieren.' },
+  { name: 'Powerline / dLAN auf VDSL-Störungen testen', text: 'Bei Verbindungsabbrüchen oder CRC-Fehlern Powerline-Adapter testweise trennen und per LAN oder 5-GHz-Mesh testen.' },
+];
+
+const faqs = [
+  {
+    question: 'Brauche ich für waipu.tv, Zattoo oder MagentaTV 2.0 (App) überhaupt IGMPv3 / Multicast in der FRITZ!Box?',
+    answer:
+      'Nein. Moderne OTT-Dienste (waipu.tv, Zattoo, MagentaTV-App/One 2, HD+ IP, 1&1 TV) übertragen per Unicast (HTTP/HLS/MPEG-DASH). Hier sind stabiles 5-GHz-WLAN oder Gigabit-LAN sowie die Geräte-Priorisierung in der FRITZ!Box entscheidend. IGMPv3-Multicast betrifft vor allem klassisches Netzbetreiber-IPTV (ältere Telekom-Media-Receiver oder einzelne regionale Multicast-Anschlüsse).',
+  },
+  {
+    question: 'Warum macht Powerline / dLAN bei IPTV oft Probleme?',
+    answer:
+      'Powerline-Adapter nutzen die Stromleitung im Haus und reagieren extrem empfindlich auf Schaltnetzteile, Dimmer, Waschmaschinen und VDSL-Frequenzen (insbesondere Supervectoring bis 35 MHz). Das führt zu Paketverlusten, Klötzchenbildung und sogar DSL-Abbrüchen. Ein flaches Cat6-LAN-Kabel oder ein gut positionierter 5-GHz-Mesh-Repeater ist fast immer stabiler.',
+  },
+  {
+    question: 'Was bringt die Option „WLAN-Übertragung für Live TV optimieren“ in der FRITZ!Box?',
+    answer:
+      'Diese FRITZ!OS-Funktion optimiert die Verarbeitung von Multicast-Streams im WLAN, damit klassisches Multicast-IPTV das Funknetz nicht flutet. Bei reinem OTT-Streaming (Unicast) schadet sie in der Regel nicht, entscheidend bleiben aber 5-GHz-Band, sauberer Funkkanal und Echtzeit-Priorisierung.',
+  },
+];
+---
+
+<BaseLayout
+  title="FRITZ!Box für IPTV optimieren: WLAN, IGMP-Multicast & dLAN"
+  description="FRITZ!Box optimal für legales IPTV & Live-TV einstellen: 5-GHz-WLAN, Echtzeit-Priorisierung, IGMPv3/Switches, Powerline-Fallen & DVB-C-Streaming."
+  canonicalPath="/probleme-hilfe/fritzbox-iptv-einstellungen/"
+  ogImage="/images/brand/iptv-router-wifi-1536.webp"
+  breadcrumbs={[
+    { label: 'Startseite', href: '/' },
+    { label: 'Probleme & Hilfe', href: '/probleme-hilfe/' },
+    { label: 'FRITZ!Box IPTV-Einstellungen' },
+  ]}
+  articleType="TechArticle"
+  aboutEntities={[GERMAN_IPTV_ENTITIES.fritzbox, GERMAN_IPTV_ENTITIES.iptv, GERMAN_IPTV_ENTITIES.ott]}
+  schemaExtra={[
+    buildHowToSchema(
+      'AVM FRITZ!Box optimal für IPTV und Live-TV einstellen',
+      'Schritt-für-Schritt-Optimierung für 5-GHz-WLAN, Priorisierung, IGMPv3-Multicast und Powerline-Störungen.',
+      fritzSteps
+    ),
+    buildFaqSchema(faqs),
+  ]}
+>
+  <header class="page-header" slot="header">
+    <div class="page-header-text">
+      <h1>FRITZ!Box IPTV-Einstellungen: Störungsfrei per LAN, WLAN &amp; dLAN</h1>
+      <p class="lead">
+        In deutschen Haushalten ist die AVM FRITZ!Box der Standard-Router. Mit wenigen gezielten Einstellungen in FRITZ!OS
+        beseitigen Sie Aussetzer, vermeiden Powerline-Fallen und unterscheiden sauber zwischen modernem OTT-Streaming und klassischem Multicast-IPTV.
+      </p>
+      <ul class="page-meta">
+        <li>Heimnetz-Guide</li>
+        <li>Stand: {SITE.lastVerifiedDe}</li>
+      </ul>
+    </div>
+    <PageFigure
+      src="/images/brand/iptv-router-wifi.png"
+      alt="WLAN-Router verbindet ein Smartphone und einen Smart-TV im Wohnzimmer"
+      caption="Ein sauber strukturiertes FRITZ!Box-Heimnetz mit 5-GHz-WLAN, LAN und Priorisierung verhindert Live-TV-Aussetzer."
+      priority={true}
+    />
+  </header>
+
+  <QuickAnswer
+    summary="Für modernes OTT-Fernsehen (waipu.tv, Zattoo, MagentaTV-App, HD+ IP) bringen in der FRITZ!Box drei Schritte den größten Effekt: 5-GHz-WLAN oder LAN statt 2,4 GHz, Geräte-Priorisierung unter Internet → Filter → Priorisierung und der Verzicht auf störanfällige Powerline-/dLAN-Adapter an VDSL-Anschlüssen. IGMPv3-Multicast ist primär für klassisches Netzbetreiber-IPTV relevant."
+  />
+
+  <section class="content-section prose">
+    <h2>1. Schnell-Check für modernes OTT-TV (waipu.tv, Zattoo, MagentaTV-App, HD+ IP)</h2>
+    <ol>
+      <li><strong>5-GHz-WLAN bevorzugen (oder LAN-Kabel nutzen):</strong> Das 2,4-GHz-Band ist in Mehrfamilienhäusern häufig überfüllt. Prüfen Sie unter <em>Heimnetz → Mesh</em>, ob Ihr TV oder Stick im schnellen 5-GHz-Band (ideal ab 150 Mbit/s Brutto) funkt.</li>
+      <li><strong>TV-Gerät priorisieren:</strong> Unter <em>Internet → Filter → Priorisierung → Priorisierte Anwendungen</em> fügen Sie Ihren Fernseher oder Streaming-Stick hinzu. So führen parallele Downloads oder Windows-Updates auf anderen Geräten nicht mehr zu Buffering.</li>
+      <li><strong>LAN-Ports auf Power Mode (1 Gbit/s) prüfen:</strong> Stellen Sie unter <em>Heimnetz → Netzwerk → Netzwerkeinstellungen</em> sicher, dass der genutzte LAN-Port nicht versehentlich im 100-Mbit/s-Green-Mode drosselt, wenn dahinter ein Switch hängt.</li>
+    </ol>
+  </section>
+
+  <section class="content-section prose">
+    <h2>2. Klassisches Multicast-IPTV: IGMPv3 &amp; Netzwerk-Switches</h2>
+    <PageFigure
+      src="/images/brand/wlan-signal-5ghz-iptv-orange.webp"
+      alt="WLAN-Signal-Illustration für störungsfreies 5-GHz-Live-TV-Streaming"
+      caption="Das 5-GHz-Frequenzband bietet deutlich weniger Störungen durch Nachbarnetze als das überfüllte 2,4-GHz-WLAN."
+    />
+    <p>
+      Nutzen Sie klassisches Multicast-IPTV (z. B. ältere Telekom-Receiver oder bestimmte regionale Glasfaser-Multicast-Angebote),
+      friert das Bild nach ca. 5–10 Sekunden ein, sobald IGMP-Pakete blockiert werden:
+    </p>
+    <ul>
+      <li><strong>Switch-Check:</strong> Einfache Billig-Switches ohne sauberes <strong>IGMPv3-Snooping</strong> fluten entweder das gesamte Netz oder brechen den Multicast-Stream nach wenigen Sekunden ab. Schließen Sie den Receiver testweise direkt an LAN 1–4 der FRITZ!Box an oder nutzen Sie einen IGMPv3-fähigen Managed Switch (z. B. Netgear GS108E).</li>
+      <li><strong>FRITZ!OS Live-TV-Option:</strong> Aktivieren Sie unter <em>WLAN → Funkkanal → Weitere Einstellungen</em> die Option <strong>„WLAN-Übertragung für Live TV optimieren“</strong>.</li>
+    </ul>
+  </section>
+
+  <section class="content-section prose">
+    <h2>3. Warum Powerline / dLAN häufig der verborgene Störenfried ist</h2>
+    <div class="callout callout-warning">
+      <strong class="callout-title">Achtung bei VDSL (Vectoring / Supervectoring) + Powerline</strong>
+      <p>
+        Powerline-Adapter senden auf Frequenzen, die direkt in empfindliche VDSL-Kupferleitungen einstreuen können.
+        Folge: Die FRITZ!Box meldet CRC-Fehler oder trennt die DSL-Synchronisation komplett, sobald der Fernseher läuft.
+        Prüfen Sie in der FRITZ!Box unter <em>Internet → DSL-Informationen → Störsicherheit / Statistik</em>, ob Fehlerzahlen
+        steigen — und testen Sie im Zweifel ohne Powerline (per LAN-Kabel oder sauber platziertem FRITZ!Repeater im 5-GHz-Mesh).
+      </p>
+    </div>
+  </section>
+
+  <section class="content-section prose">
+    <h2>4. Bonus: Kostenloses Heimnetz-TV per FRITZ!Box Cable (DVB-C)</h2>
+    <p>
+      Besitzer einer Kabel-FRITZ!Box (z. B. FRITZ!Box 6690 / 6660 Cable) mit aktivem Kabel-TV-Signal können unter
+      <em>DVB-C → Live TV</em> unverschlüsselte Sender direkt ins heimische WLAN streamen und über die kostenlose
+      <strong>FRITZ!App TV</strong> oder den VLC Media Player (legale Heimnetz-M3U) auf Smartphones, Tablets und Laptops sehen.
+    </p>
+    <p>
+      Weiterführend: <a href="/probleme-hilfe/iptv-ruckelt-buffering/">7-Schritte-Diagnose bei Buffering &amp; Tonproblemen</a> ·
+      <a href="/probleme-hilfe/iptv-50hz-60hz-ruckelt/">50 Hz / 60 Hz richtig einstellen</a><br />
+      Offizielle Hersteller-Dokumentation:
+      <a href="https://fritz.com/apps/knowledge-base/FRITZ-Box-7490/592_storungen-beim-fernsehen-uber-iptv-anschluss" target="_blank" rel="noopener noreferrer">AVM FRITZ! Wissensdatenbank (Störungen beim Fernsehen über IPTV)</a>
+    </p>
+  </section>
+
+  <RelatedLinks
+    items={[
+      { href: '/probleme-hilfe/iptv-ruckelt-buffering/', title: '7-Schritte-Diagnose', description: 'Akute Ladekreise, schwarzes Bild und fehlenden Ton schnell eingrenzen.', tag: 'Diagnose' },
+      { href: '/regional-nischen/', title: 'Glasfaser-IPTV & Regionalanbieter', description: 'Deutsche Glasfaser, M-net, NetCologne & EWE im Vergleich zu OTT.', tag: 'Glasfaser' },
+      { href: '/recht-wissen/bandbreite-datenverbrauch-rechner/', title: 'Bandbreiten-Rechner', description: 'Benötigte Mbit/s für mehrere TVs und Homeoffice kalkulieren.', tag: 'Rechner' },
+    ]}
+  />
+
+  <FaqSection items={faqs} />
+</BaseLayout>

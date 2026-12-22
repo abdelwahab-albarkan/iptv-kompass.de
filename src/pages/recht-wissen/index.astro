@@ -1,0 +1,158 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageFigure from '../../components/PageFigure.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import { SITE } from '../../config/site';
+import { buildFaqSchema, buildGlossarySchema, GERMAN_IPTV_ENTITIES } from '../../utils/seo';
+
+const glossaryTerms = [
+  { term: 'EPG (Electronic Program Guide)', definition: 'Digitale Programmzeitschrift in TV-Apps mit Sendungsdetails und direkter Aufnahmeprogrammierung.' },
+  { term: 'Timeshift & Restart', definition: 'Laufende Sendungen pausieren (Timeshift) oder bereits gestartete Sendungen auf Knopfdruck von Beginn an abspielen (Restart).' },
+  { term: 'Cloud-DVR / nPVR', definition: 'Aufnahmen werden im Rechenzentrum des Anbieters statt auf einer lokalen Festplatte gespeichert — oft mit senderabhängigen Löschfristen und Vorspulsperren.' },
+  { term: 'FAST-Channels', definition: 'Kostenlose, werbefinanzierte Internet-Spartensender wie Pluto TV, Samsung TV Plus oder LG Channels — 100 % legal ohne Abo.' },
+  { term: 'Widevine L1 / HDCP', definition: 'DRM- und Kopierschutzstandards, die zertifizierte Hardware voraussetzen, um HD- und 4K-Streams legaler Anbieter abzuspielen.' },
+];
+
+const faqs = [
+  {
+    question: 'Was ist der Unterschied zwischen IPTV und OTT-Streaming einfach erklärt?',
+    answer:
+      'Klassisches IPTV läuft über das eigene, priorisierte Netz Ihres Internetproviders (oft Multicast/IGMPv3). OTT-Streaming (z. B. waipu.tv, Zattoo, MagentaTV-App, HD+ IP) überträgt flexibel über das offene Internet (HLS/MPEG-DASH) an jedem beliebigen Anschluss.',
+  },
+  {
+    question: 'Ist waipu.tv echtes IPTV oder OTT-Streaming?',
+    answer:
+      'Technisch arbeitet waipu.tv über das offene Internet (OTT-Unicast), nutzt im Hintergrund jedoch eigene Glasfaser-Zuführungen und wird im deutschen Sprachgebrauch deshalb häufig zusammen mit IPTV-Anbietern verglichen.',
+  },
+  {
+    question: 'Was ändert sich durch den neuen Standard DVB-I in Deutschland?',
+    answer:
+      'DVB-I integriert Internet-TV-Sender direkt in die reguläre Senderliste neuer Smart-TVs (Schwerpunkt Geräte ab 2027), sodass Zuschauer ohne App-Wechsel zwischen klassischen und IP-Sendern zappen können.',
+  },
+];
+---
+
+<BaseLayout
+  title="Recht & Wissen: IPTV einfach erklärt, Rechtslage & DVB-I"
+  description="Grundlagen zu legalem IPTV in Deutschland: Unterschied IPTV vs. OTT, Rechtslage (§ 106 UrhG), DVB-I Start 2026/2027 & Bandbreitenrechner."
+  canonicalPath="/recht-wissen/"
+  ogImage="/images/brand/iptv-security-privacy-1536.webp"
+  breadcrumbs={[{ label: 'Startseite', href: '/' }, { label: 'Recht & Wissen' }]}
+  articleType="CollectionPage"
+  aboutEntities={[GERMAN_IPTV_ENTITIES.iptv, GERMAN_IPTV_ENTITIES.ott, GERMAN_IPTV_ENTITIES.dvbi, GERMAN_IPTV_ENTITIES.urhg]}
+  schemaExtra={[buildGlossarySchema('IPTV- & Internet-TV-Glossar Deutschland', glossaryTerms), buildFaqSchema(faqs)]}
+>
+  <header class="page-header" slot="header">
+    <div class="page-header-text">
+      <h1>IPTV Recht &amp; Wissen Deutschland: Legalität, Bandbreite &amp; DVB-I</h1>
+      <p class="lead">
+        Von der rechtssicheren Abgrenzung zwischen lizenzierten Diensten und illegalen Streams über den Unterschied
+        zwischen IPTV und OTT bis zum neuen TV-Standard DVB-I in Deutschland.
+      </p>
+      <ul class="page-meta">
+        <li>Grundlagen &amp; Recht</li>
+        <li>Stand: {SITE.lastVerifiedDe}</li>
+      </ul>
+    </div>
+    <PageFigure
+      src="/images/brand/iptv-security-privacy.png"
+      alt="Illustration: Schutzschild mit Schloss über einem Smart-TV"
+      caption="Der entscheidende Unterschied ist die Lizenz: Legale Anbieter übertragen nur Sender, für die sie die Rechte besitzen."
+      priority={true}
+    />
+  </header>
+
+  <section class="content-section">
+    <h2>Die drei wichtigsten Wissens-Ratgeber</h2>
+    <div class="grid-3">
+      <article class="card">
+        <h3>Ist IPTV in Deutschland legal?</h3>
+        <p>
+          Rechtslage (§ 106/97 UrhG, § 261 StGB, EuGH C-527/15), Razzia Dezember 2026 in Karlsruhe, 7 Betrugs-Warnsignale
+          und legale Alternativen.
+        </p>
+        <span class="badge">Pflichtlektüre</span>
+        <a href="/recht-wissen/ist-iptv-legal/" class="card-link">Rechtsratgeber öffnen</a>
+      </article>
+
+      <article class="card">
+        <h3>DVB-I in Deutschland</h3>
+        <p>
+          DVB-I Book Germany (Mai 2026), Zeitplan für den Regelbetrieb, Gerätegenerationen ab 2027 und Vergleich mit
+          waipu.tv, MagentaTV &amp; HbbTV.
+        </p>
+        <span class="badge">Neuer Standard 2026/2027</span>
+        <a href="/recht-wissen/dvb-i-deutschland/" class="card-link">Zum DVB-I-Tracker</a>
+      </article>
+
+      <article class="card">
+        <h3>Bandbreite &amp; Datenverbrauch (Mbit/s &amp; GB/h)</h3>
+        <p>
+          Berechnen Sie die benötigte Internetleitung für 1–4 TVs und den exakten GB-Verbrauch für waipu.tv, Zattoo,
+          MagentaTV und Joyn.
+        </p>
+        <span class="badge">Interaktives Tool</span>
+        <a href="/recht-wissen/bandbreite-datenverbrauch-rechner/" class="card-link">Rechner starten</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="content-section prose" id="iptv-vs-ott">
+    <h2>Technisch sauber getrennt: Klassisches IPTV vs. OTT-Streaming</h2>
+    <p>
+      Im deutschen Alltag werden beide Begriffe oft synonym als „IPTV“ bezeichnet. Technisch gibt es jedoch einen
+      klaren Unterschied, der besonders bei Router-Einstellungen (IGMP/Multicast) und Anbieterwechsel relevant ist:
+    </p>
+    <div class="table-wrap" role="region" aria-label="Vergleichstabelle" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th>Merkmal</th>
+            <th>Klassisches IPTV (Managed Network)</th>
+            <th>OTT-Streaming (Open Internet TV)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Übertragungsweg</strong></td>
+            <td>Gemanagtes Netz des eigenen Internetanbieters (oft Multicast / IGMPv3, priorisierte Bandbreite)</td>
+            <td>Offenes Internet über jeden beliebigen Provider (Unicast via HLS / MPEG-DASH)</td>
+          </tr>
+          <tr>
+            <td><strong>Vertragsbindung an ISP</strong></td>
+            <td>Ja (z. B. regionale Glasfaser-TV-Pakete oder ältere Telekom-Entertain-/MR-401-Anschlüsse)</td>
+            <td>Nein (waipu.tv, Zattoo, MagentaTV-App, HD+ IP, Vodafone GigaTV Net, 1&amp;1 HD TV)</td>
+          </tr>
+          <tr>
+            <td><strong>Latenz (Zeitversatz bei Live-Sport)</strong></td>
+            <td>Sehr gering (nahe an Kabel/Satellit)</td>
+            <td>Ca. 10–35 Sekunden Verzögerung je nach Anbieter und Endgerät</td>
+          </tr>
+          <tr>
+            <td><strong>Nutzung unterwegs / EU-Ausland</strong></td>
+            <td>Lokal ans Heimnetz gebunden</td>
+            <td>Flexibel mobil &amp; im EU-Ausland (EU-Portabilitätsverordnung)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="content-section prose" id="glossar">
+    <h2>Kompakt-Glossar wichtiger IPTV-Begriffe</h2>
+    <PageFigure
+      src="/images/brand/iptv-tv-guide.png"
+      alt="Smart-TV zeigt eine elektronische Programmzeitschrift mit farbiger Zeitleiste"
+      caption="Der EPG (Electronic Program Guide) zeigt laufende und kommende Sendungen und ermöglicht Timeshift, Restart und Cloud-Aufnahmen."
+    />
+    <ul>
+      <li><strong>EPG (Electronic Program Guide):</strong> Die digitale Programmzeitschrift in TV-Apps mit Sendungsdetails und direkter Aufnahmeprogrammierung.</li>
+      <li><strong>Timeshift &amp; Restart:</strong> Laufende Sendungen pausieren (Timeshift) oder bereits gestartete Sendungen auf Knopfdruck von Beginn an abspielen (Restart).</li>
+      <li><strong>Cloud-DVR / nPVR:</strong> Aufnahmen werden nicht auf einer lokalen Festplatte gespeichert, sondern im Rechenzentrum des Anbieters — oft mit senderabhängigen Löschfristen und Vorspulsperren.</li>
+      <li><strong>FAST-Channels:</strong> Kostenlose, werbefinanzierte Internet-Spartensender (z. B. Pluto TV, Samsung TV Plus, LG Channels), 100 % legal ohne Abo.</li>
+      <li><strong>Widevine L1 / HDCP:</strong> DRM- und Kopierschutzstandards, die zertifizierte Hardware voraussetzen, um HD- und 4K-Streams legaler Anbieter abzuspielen.</li>
+    </ul>
+  </section>
+
+  <FaqSection items={faqs} />
+</BaseLayout>

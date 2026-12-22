@@ -1,0 +1,188 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageFigure from '../../components/PageFigure.astro';
+import QuickAnswer from '../../components/QuickAnswer.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import { SITE } from '../../config/site';
+import { buildFaqSchema, GERMAN_IPTV_ENTITIES } from '../../utils/seo';
+
+const faqs = [
+  {
+    question: 'Ist IPTV in Deutschland grundsätzlich legal?',
+    answer:
+      'Ja. IPTV ist zunächst nur eine Übertragungstechnik (Fernsehen über das Internetprotokoll). Dienste mit offiziellen Sendelizenzen wie MagentaTV, waipu.tv, Zattoo, Vodafone GigaTV Net, 1&1 TV, o2 TV, HD+ IP oder Sky Stream sind zu 100 % legal.',
+  },
+  {
+    question: 'Mache ich mich als reiner Zuschauer bei illegalem IPTV strafbar?',
+    answer:
+      'Ja. Seit dem „Filmspeler“-Urteil des Europäischen Gerichtshofs (EuGH C-527/15) ist auch das reine Streamen aus offensichtlich rechtswidrigen Quellen eine unerlaubte Vervielfältigung. Es drohen strafrechtliche Ermittlungen (§ 106 UrhG), zivilrechtliche Abmahnungen (§ 97 UrhG) und bei Ermittlungen gegen Zahlungsströme teils sogar Vorladungen wegen des Verdachts auf Geldwäsche (§ 261 StGB).',
+  },
+  {
+    question: 'Sind vorprogrammierte IPTV-Boxen von eBay oder Kleinanzeigen legal?',
+    answer:
+      'Eine leere Streaming-Box (Hardware) ist legal. Sobald eine Box jedoch mit vorinstallierten, unlizenzierten Pay-TV-Zugängen oder illegalen M3U-Listen verkauft wird, ist der Betrieb der unlizenzierten Streams rechtswidrig — zudem bergen unbekannte No-Name-Boxen erhebliche Malware-Risiken im Heimnetz.',
+  },
+  {
+    question: 'Sind kostenlose M3U-Senderlisten im VLC Player legal?',
+    answer:
+      'Nur dann, wenn die Liste ausschließlich frei empfangbare, offiziell von den Sendern bereitgestellte Streams (z. B. öffentlich-rechtliche Mediatheken-Livestreams von ARD, ZDF oder Arte) enthält. M3U-Listen mit entschlüsselten Pay-TV- oder privaten HD-Streams sind rechtswidrig.',
+  },
+];
+---
+
+<BaseLayout
+  title="Ist IPTV legal? Rechtslage, Strafen & sichere Anbieter"
+  description="IPTV-Technik ist legal — unlizenzierte Abos nicht. Rechtslage (§ 106 UrhG, § 261 StGB), Razzia Dez. 2026, 7 Betrugs-Signale & sichere Anbieter."
+  canonicalPath="/recht-wissen/ist-iptv-legal/"
+  ogImage="/images/brand/iptv-legal-deutschland-waage-orange.webp"
+  breadcrumbs={[
+    { label: 'Startseite', href: '/' },
+    { label: 'Recht & Wissen', href: '/recht-wissen/' },
+    { label: 'Ist IPTV legal?' },
+  ]}
+  aboutEntities={[GERMAN_IPTV_ENTITIES.iptv, GERMAN_IPTV_ENTITIES.urhg]}
+  schemaExtra={[buildFaqSchema(faqs)]}
+>
+  <header class="page-header" slot="header">
+    <div class="page-header-text">
+      <h1>Ist IPTV in Deutschland legal? Rechtslage, Risiken &amp; legale Anbieter</h1>
+      <p class="lead">
+        IPTV selbst ist eine völlig legale Übertragungstechnik. Entscheidend ist allein, ob der Anbieter gültige
+        Verbreitungsrechte für die übertragenen TV-Sender besitzt. Wir erklären die deutsche Rechtslage, aktuelle
+        Ermittlungen und wie Sie unseriöse Angebote in 30 Sekunden erkennen.
+      </p>
+      <ul class="page-meta">
+        <li>Verbraucherschutz &amp; Rechtslage</li>
+        <li>Stand: {SITE.lastVerifiedDe}</li>
+        <li>Rechtsbezüge: UrhG, StGB, EuGH C-527/15 (keine individuelle Rechtsberatung)</li>
+      </ul>
+    </div>
+    <PageFigure
+      src="/images/brand/iptv-legal-deutschland-waage-orange.webp"
+      alt="Symbolische Waage der Justiz für die rechtliche Einordnung von IPTV in Deutschland"
+      caption="Entscheidend nach deutschem Urheberrecht (§ 106 UrhG) ist nicht die Übertragungstechnik, sondern die offizielle Sendelizenz."
+      priority={true}
+    />
+  </header>
+
+  <QuickAnswer
+    summary="IPTV als Technik ist in Deutschland zu 100 % legal — entscheidend ist allein, ob der Anbieter gültige Sendelizenzen besitzt. Offizielle Dienste wie MagentaTV, waipu.tv, Zattoo, Vodafone GigaTV Net, 1&1 TV, o2 TV, HD+ IP und Sky Stream sind legal; unlizenzierte Billig-Abos über WhatsApp oder Krypto sind nach § 106 UrhG und EuGH C-527/15 auch für Zuschauer rechtswidrig."
+    keyFacts={[
+      'Rechtsgrundlagen: EuGH C-527/15 („Filmspeler“), § 106/108 UrhG (Strafrecht), § 97 UrhG (Abmahnungen) & § 261 StGB.',
+      'Ermittlungspraxis: Am 2./3. Dez. 2026 schalteten Behörden in Karlsruhe/Ravensburg 165 illegale IPTV-Server ab.',
+    ]}
+  />
+
+  <section class="content-section prose" id="technik-vs-quelle">
+    <h2>1. Technik vs. lizenzierte Quelle: Was erlaubt ist</h2>
+    <p>
+      Der Begriff <strong>IPTV</strong> (Internet Protocol Television) beschreibt lediglich den technischen Transport von
+      Fernsehsignalen über eine Internetverbindung statt über Kabeldose, Satellitenschüssel oder Dachantenne.
+      Sowohl öffentlich-rechtliche Sender (ARD, ZDF) als auch große deutsche Plattformen nutzen diese bzw. verwandte
+      OTT-Streaming-Technologien vollkommen rechtmäßig.
+    </p>
+    <div class="callout callout-legal">
+      <strong class="callout-title">Die einfache Faustregel für Deutschland</strong>
+      <p>
+        Bietet ein Unternehmen mit klarem deutschen oder EU-Impressum reguläre, marktgerechte Pakete (ca. 4,99 € bis 15 € für Free-TV in HD;
+        Pay-TV/Sport zu regulären Lizenzpreisen) über offizielle App-Stores an, handelt es sich um legales Internet-TV.
+      </p>
+    </div>
+  </section>
+
+  <section class="content-section prose" id="rechtslage">
+    <h2>2. Deutsche &amp; europäische Rechtslage für Nutzer</h2>
+    <p>
+      Lange hielt sich der Mythos, reines Streaming ohne Download sei eine straffreie Grauzone. Diese Annahme ist
+      seit dem Grundsatzurteil des Europäischen Gerichtshofs (<strong>EuGH, Urteil vom 26.04.2017, Az. C-527/15 – „Filmspeler“</strong>)
+      überholt. Beim Streaming entstehen im Arbeitsspeicher kurzzeitige Vervielfältigungen, die bei offensichtlich
+      rechtswidrig hergestellten oder verbreiteten Quellen nicht von der Schranke des § 44a UrhG gedeckt sind.
+    </p>
+    <ul>
+      <li><strong>Strafrechtliche Verfolgung (§ 106 / § 108 UrhG):</strong> Die unerlaubte Verwertung urheberrechtlich geschützter Werke ist strafbar (<a href="https://www.gesetze-im-internet.de/urhg/__106.html" target="_blank" rel="noopener noreferrer">Gesetzestext § 106 UrhG</a>). Bei gewerbsmäßigen Betreibern drohen empfindliche Freiheitsstrafen; gegen Endkunden werden bei sichergestellten Kundendatenbanken Ermittlungsverfahren bzw. Strafbefehle eingeleitet.</li>
+      <li><strong>Zivilrechtliche Abmahnungen (§ 97 UrhG):</strong> Rechteinhaber und Pay-TV-Konzerne können Unterlassungserklärungen und Schadensersatz fordern — typische Forderungen bewegen sich in der Praxis häufig im Bereich mehrerer hundert bis über 3.000 Euro.</li>
+      <li><strong>Ermittlungen wegen Geldwäsche (§ 261 StGB):</strong> Fachanwälte berichten vermehrt über polizeiliche Vorladungen, die sich neben dem Urheberrecht auch auf Zahlungsflüsse (z. B. Überweisungen oder Kryptozahlungen an kriminelle Reseller-Konten) stützen.</li>
+    </ul>
+  </section>
+
+  <section class="content-section prose" id="razzien-2026">
+    <h2>3. Ermittlungswelle 2025/2026: Warum Nutzerdaten immer häufiger auffliegen</h2>
+    <p>
+      Europäische und deutsche Strafverfolgungsbehörden haben ihre Maßnahmen gegen illegale IPTV-Infrastrukturen deutlich intensiviert:
+    </p>
+    <ul>
+      <li><strong>Bundesweite Razzia am 2./3. Dezember 2026 (Karlsruhe / Ravensburg):</strong> Das Cybercrime-Zentrum Baden-Württemberg (CCZ) bei der Generalstaatsanwaltschaft Karlsruhe und das Polizeipräsidium Ravensburg (<a href="https://generalstaatsanwaltschaft-karlsruhe.justiz-bw.de/" target="_blank" rel="noopener noreferrer">Justizportal Baden-Württemberg</a>) durchsuchten Objekte bei 17 Beschuldigten in mehreren Bundesländern, nahmen einen 60-jährigen Hauptbeschuldigten in Berlin fest, schalteten <strong>165 Server</strong> in Deutschland, Frankreich und Großbritannien ab und sicherten Vermögenswerte von rund <strong>990.000 €</strong>. Die seit 2016 aktive Gruppierung soll mindestens sieben illegale IPTV-Marken mit geschätzt bis zu <strong>28 Mio. €</strong> Umsatz betrieben haben; ermittelt wird wegen § 106 UrhG und § 261 StGB.</li>
+      <li><strong>Europol-Initiative Operation KRATOS / KRATOS 2 (2025/2026):</strong> Koordinierte europäische Einsätze führten zur Zerschlagung mehrerer krimineller Netzwerke und zur Abschaltung zehntausender rechtswidriger Streaming-Endpunkte.</li>
+    </ul>
+    <div class="callout callout-danger">
+      <strong class="callout-title">Risiko bei beschlagnahmten Servern</strong>
+      <p>
+        Anders als seriöse Streaming-Anbieter speichern viele Schwarzmarkt-Reseller Zahlungsdaten, E-Mail-Adressen,
+        WhatsApp-Verläufe und Verbindungs-Logs ungeschützt auf ihren Panels. Bei einer Server-Beschlagnahme geraten
+        diese Kundenlisten direkt in die Ermittlungsakten.
+      </p>
+    </div>
+  </section>
+
+  <section class="content-section prose" id="warnsignale">
+    <h2>4. Checkliste: 7 eindeutige Warnsignale für illegales IPTV</h2>
+    <ol>
+      <li><strong>Unrealistische Senderzahlen &amp; Dumpingpreise:</strong> Werbeversprechen wie „20.000+ Sender inkl. Sky, DAZN, Netflix &amp; 4K-Kino für 49 € im Jahr“ sind lizenzrechtlich unmöglich.</li>
+      <li><strong>Bestellung per WhatsApp, Telegram oder Krypto:</strong> Seriöse deutsche TV-Anbieter schließen Verträge transparent im Webshop ab — niemals über Messengerdienste, PayPal „Freunde &amp; Familie“ oder Kryptowährungen.</li>
+      <li><strong>Fehlendes oder gefälschtes Impressum:</strong> Kein überprüfbares deutsches/EU-Unternehmen mit ladungsfähiger Anschrift und Handelsregistereintrag.</li>
+      <li><strong>Keine App in offiziellen Stores:</strong> Zwang zur Installation über inoffizielle Dritt-Player mit zugesandten Xtream-Codes oder M3U-Links (und typische Anleitung zum Sideloading).</li>
+      <li><strong>Künstlicher Zeitdruck &amp; Fake-Bewertungen:</strong> Countdown-Timer, Glücksräder und nicht prüfbare „99,9 % Uptime“-Garantien.</li>
+      <li><strong>Fehlender Kündigungsbutton (§ 312k BGB):</strong> In Deutschland sind seriöse Abo-Anbieter gesetzlich verpflichtet, eine einfache Online-Kündigung anzubieten.</li>
+      <li><strong>Versprechen dauerhafter Voll-Pay-TV-Freischaltung ohne Smartcard/Account:</strong> Insbesondere Bundesliga, Champions League und aktuelle Kinofilme unterliegen strengen Exklusivrechten.</li>
+    </ol>
+  </section>
+
+  <section class="content-section prose" id="apps-boxen-m3u">
+    <h2>5. Wie steht es um Mediaplayer-Apps, eBay-Boxen und M3U-Listen?</h2>
+    <PageFigure
+      src="/images/brand/iptv-m3u-senderliste-recht-orange.webp"
+      alt="Illustration einer digitalen M3U-Senderliste für neutrale Mediaplayer"
+      caption="M3U-Playlists und neutrale Player wie VLC oder TiviMate sind nur mit legalen, frei empfangbaren oder lizenzierten Quellen zulässig."
+    />
+    <ul>
+      <li><strong>Neutrale Mediaplayer (VLC, Kodi):</strong> Software wie der VLC Media Player oder Kodi ist absolut legal — entscheidend ist allein die eingespeiste Quelle.</li>
+      <li><strong>Öffentlich-rechtliche &amp; freie M3U-Listen:</strong> Frei zugängliche Streams öffentlich-rechtlicher Sender (z. B. offizielle ARD/ZDF-Livestreams) dürfen legal abgespielt werden.</li>
+      <li><strong>Fertig konfigurierte „IPTV-Boxen“:</strong> Vermeiden Sie anonyme Android-Boxen mit vorinstallierten Senderlisten. Neben der Rechtswidrigkeit finden IT-Sicherheitsforscher auf billigen No-Name-Boxen regelmäßig vorinstallierte Schadsoftware (Botnet-Malware).</li>
+    </ul>
+  </section>
+
+  <section class="content-section" id="legale-alternativen">
+    <h2>6. Sichere, 100 % legale Alternativen im Überblick</h2>
+    <p>
+      Legales Internet-TV kostet heute deutlich weniger als viele klassische Kabelverträge — und ist oft sogar monatlich kündbar.
+    </p>
+    <div class="grid-3">
+      <article class="card">
+        <h3>Kostenloses Live-TV (0 €)</h3>
+        <p>ARD &amp; ZDF Mediatheken, Joyn Free (60+ Live-Sender) und Zattoo Free (SD, ohne RTL/ProSieben).</p>
+        <a href="/kabel-alternativen/" class="card-link">Kabel-Alternativen ansehen</a>
+      </article>
+      <article class="card">
+        <h3>Alle legalen IPTV-Tarife</h3>
+        <p>Ab 4,99 € bis 14,99 €/Monat: MagentaTV, waipu.tv, Zattoo, 1&amp;1 TV, HD+ IP und Vodafone GigaTV Net.</p>
+        <a href="/vergleich/iptv-anbieter/" class="card-link">Zum 24-Monats-Vergleich</a>
+      </article>
+      <article class="card">
+        <h3>Türkische &amp; int. Sender legal</h3>
+        <p>Lizenzierte Auslandspakete wie waipu.tv Türk-Paketi (9,99 €/Monat), Zattoo &amp; MagentaTV ohne Risiko.</p>
+        <a href="/vergleich/tuerkische-sender-legal/" class="card-link">Zu den legalen Auslandspaketen</a>
+      </article>
+    </div>
+  </section>
+
+  <RelatedLinks
+    items={[
+      { href: '/vergleich/iptv-anbieter/', title: 'Legale IPTV-Anbieter vergleichen', description: '12 lizenzierte Tarife ab 4,99 €/Monat mit 24-Monats-TCO-Rechner.', tag: '100 % Legal' },
+      { href: '/vergleich/tuerkische-sender-legal/', title: 'Türkische Sender legal streamen', description: 'Lizenzierte Auslandspakete ohne Risiko von waipu.tv, Zattoo & Telekom.', tag: 'Auslandspakete' },
+      { href: '/recht-wissen/dvb-i-deutschland/', title: 'DVB-I in Deutschland 2026/2027', description: 'Der offizielle neue Internet-TV-Standard für neue Fernseher.', tag: 'Standard' },
+    ]}
+  />
+
+  <FaqSection items={faqs} />
+</BaseLayout>

@@ -1,0 +1,145 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageFigure from '../../components/PageFigure.astro';
+import QuickAnswer from '../../components/QuickAnswer.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import { SITE } from '../../config/site';
+import { buildFaqSchema, GERMAN_IPTV_ENTITIES } from '../../utils/seo';
+
+const faqs = [
+  {
+    question: 'Warum ist MagentaTV Smart über 24 Monate günstiger als waipu.tv Perfect Plus?',
+    answer:
+      'MagentaTV Smart kostet in den ersten 6 Monaten 0,00 € und danach 18 Monate lang 11,00 €/Monat = 198,00 € über 24 Monate (effektiv 8,25 €/Monat) — und enthält bereits RTL+ Premium. waipu.tv Perfect Plus kostet regulär 14,99 €/Monat (= 359,76 €/24M) bzw. rund 12,99 €/Monat im Jahrespaket (= 311,76 €/24M), ist dafür aber monatlich kündbar und bietet 70+ Pay-TV-Sender.',
+  },
+  {
+    question: 'Wie unterscheiden sich die Cloud-Aufnahmen bei MagentaTV und waipu.tv?',
+    answer:
+      'MagentaTV 2.0 bietet 100 Stunden Cloud-Speicher, löscht neue Aufnahmen aber lizenzbedingt automatisch nach 90 Tagen (ÖR & RTL) bzw. 60 Tagen (ProSiebenSat.1). waipu.tv Perfect Plus bietet 150 Stunden Speicher (300h über Deutsche Glasfaser) ohne generelle 90-Tage-Löschfrist bei aktivem Abo.',
+  },
+  {
+    question: 'Welcher Anbieter hat die bessere Box für klassisches Zappen mit Zifferntasten?',
+    answer:
+      'Beide bieten sehr gute Hardware mit physischen 0–9 Zifferntasten und beleuchteter Fernbedienung: die MagentaTV One (2. Gen., ca. 138–199 €, inkl. LAN-Port und Teletext) und der kompaktere waipu.tv Stick (2. Gen., ab ca. 85 €).',
+  },
+];
+---
+
+<BaseLayout
+  title="waipu.tv vs. MagentaTV: 24M-Kosten, Bild & 90-Tage-Regel"
+  description="MagentaTV oder waipu.tv? Direkter Vergleich von 24-Monats-Kosten, RTL+/Netflix-Bundles, 60-/90-Tage-Aufnahmefrist, Stream-Technik & Hardware."
+  canonicalPath="/vergleich/waipu-vs-magentatv/"
+  ogImage="/images/brand/iptv-home-cinema-1536.webp"
+  breadcrumbs={[
+    { label: 'Startseite', href: '/' },
+    { label: 'Vergleich', href: '/vergleich/' },
+    { label: 'waipu.tv vs. MagentaTV' },
+  ]}
+  aboutEntities={[GERMAN_IPTV_ENTITIES.waipu, GERMAN_IPTV_ENTITIES.telekom, GERMAN_IPTV_ENTITIES.iptv]}
+  schemaExtra={[buildFaqSchema(faqs)]}
+>
+  <header class="page-header" slot="header">
+    <div class="page-header-text">
+      <h1>waipu.tv vs. MagentaTV: IPTV-Preis, Bildqualität &amp; Aufnahme im Vergleich</h1>
+      <p class="lead">
+        Deutschlands zwei größte lizenzierte IPTV-/OTT-Plattformen im direkten Praxisvergleich: 24-Monats-Kosten inklusive
+        Streaming-Bundles, Cloud-DVR-Löschfristen und Hardware mit echten Zifferntasten.
+      </p>
+      <ul class="page-meta">
+        <li>Direktvergleich</li>
+        <li>Stand: {SITE.lastVerifiedDe}</li>
+      </ul>
+    </div>
+    <PageFigure
+      src="/images/brand/iptv-home-cinema.png"
+      alt="Heimkino mit großer Leinwand und Sofalandschaft am Abend"
+      caption="Familienhaushalte profitieren bei waipu.tv von bis zu 4 parallelen Streams, bei MagentaTV Smart von günstigen 24M-Bundles inkl. RTL+."
+      priority={true}
+    />
+  </header>
+
+  <QuickAnswer
+    summary="Über 24 Monate ist MagentaTV Smart (6M 0 €, dann 11 € = 198,00 € gesamt, eff. 8,25 €/M inkl. RTL+ Premium & Mobil-Nutzung) deutlich günstiger als waipu.tv Perfect Plus (14,99 €/M Flex = 359,76 € bzw. ~311,76 € im Jahrespaket). waipu.tv gewinnt dafür bei monatlicher Kündbarkeit, ~70 Pay-TV-Sendern, 4 statt 3 Streams und 150h Speicher ohne 60-/90-Tage-Löschfrist."
+  />
+
+  <section class="content-section">
+    <h2>24-Monats-Rechenbeispiel &amp; Technik-Fakten (Stand: {SITE.lastVerifiedDe})</h2>
+    <div class="table-wrap" role="region" aria-label="Vergleichstabelle" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th>Kriterium</th>
+            <th>Telekom MagentaTV (Flex / Smart / Smart+)</th>
+            <th>waipu.tv (Comfort / Perfect Plus)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Monatlich kündbar (Flex)</strong></td>
+            <td class="num">11,00 €/Monat (24M: 264,00 €)</td>
+            <td class="num">7,49 € / 14,99 €/Monat (24M: 179,76 € / 359,76 €)</td>
+          </tr>
+          <tr>
+            <td><strong>24-Monats-Sparmodell</strong></td>
+            <td class="num">Smart: 6M 0 €, dann 11 € = <strong>198,00 €</strong> (eff. 8,25 €/M)<br />Smart+: 6M 0 €, dann ~16 € = <strong>~288,00 €</strong></td>
+            <td class="num">Perfect Plus Jahrespaket ca. 12,99 €/M (~311,76 € / 24M)<br />Comfort 24M-Aktionen teils ab 4,99 €/M</td>
+          </tr>
+          <tr>
+            <td><strong>Inkludierte Streaming-Dienste</strong></td>
+            <td>Smart: <strong>RTL+ Premium</strong> · Smart+: +1 Dienst nach Wahl (Netflix/Disney+/HBO Max m. Werbung, monatlich wechselbar)</td>
+            <td>Kein RTL+ im Basispreis; Netflix/Disney+/WOW über separate Aktions-Bundles</td>
+          </tr>
+          <tr>
+            <td><strong>Sender &amp; Pay-TV</strong></td>
+            <td>180–210+ Sender (190+ HD) + MagentaTV+ Mediathek</td>
+            <td>300+ Sender (Perfect Plus) inkl. ~70 Pay-TV-Sender &amp; Waiputhek</td>
+          </tr>
+          <tr>
+            <td><strong>Cloud-Aufnahme &amp; Löschfrist</strong></td>
+            <td>100h · <strong>Automatische Löschung nach 90 Tagen (ÖR/RTL) bzw. 60 Tagen (P7S1)</strong></td>
+            <td>150h (Perfect Plus) · <strong>Keine generelle 90-Tage-Löschfrist</strong> bei aktivem Abo</td>
+          </tr>
+          <tr>
+            <td><strong>Mobil &amp; EU-Ausland</strong></td>
+            <td class="yes-tag">Inklusive</td>
+            <td>Erfordert Mobil-Option (<strong>+3,00 €/Monat</strong>) für volle mobile Privatsender-Nutzung</td>
+          </tr>
+          <tr>
+            <td><strong>Parallele Streams</strong></td>
+            <td class="num">3 Streams</td>
+            <td class="num">2 (Comfort) / 4 (Perfect Plus)</td>
+          </tr>
+          <tr>
+            <td><strong>Hardware mit Zifferntasten</strong></td>
+            <td>MagentaTV One (2. Gen., ca. 138–199 €, LAN + Teletext)</td>
+            <td>waipu.tv Stick (2. Gen., ab ca. 85 €, beleuchtet)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="content-section prose">
+    <h2>Fazit nach Haushaltstyp</h2>
+    <ul>
+      <li><strong>Streaming- &amp; Preis-Leistungs-Haushalte:</strong> Wenn Sie RTL+ (oder zusätzlich Netflix/Disney+) ohnehin nutzen und 24 Monate Bindung nicht scheuen, ist <strong>MagentaTV Smart / Smart+</strong> rechnerisch klar günstiger.</li>
+      <li><strong>Aufnahme-Sammler &amp; Pay-TV-Fans:</strong> Wenn Sie Aufnahmen länger als 60/90 Tage behalten möchten, 4 parallele Streams brauchen oder rund 70 Pay-TV-Sender ohne 24-Monats-Vertrag suchen, punktet <strong>waipu.tv Perfect Plus</strong>.</li>
+    </ul>
+    <p>
+      Lesen Sie weiter: <a href="/vergleich/magentatv-ohne-telekom/">MagentaTV ohne Telekom-Internet im Detail</a> ·
+      <a href="/vergleich/iptv-aufnehmen-cloud-speicher/">Alle Cloud-DVR-Fristen im Vergleich</a> ·
+      <a href="/geraete-apps/iptv-fuer-senioren/">MagentaTV One 2 vs. waipu Stick 2 für Senioren</a>
+    </p>
+  </section>
+
+  <RelatedLinks
+    items={[
+      { href: '/vergleich/magentatv-ohne-telekom/', title: 'MagentaTV ohne Telekom Internet', description: 'Alle 5 OTT-Tarife von Flex bis MegaStream im Detail.', tag: 'MagentaTV' },
+      { href: '/vergleich/waipu-vs-zattoo/', title: 'waipu.tv vs. Zattoo', description: 'Die beiden größten reinen OTT-Apps im Faktencheck.', tag: 'Direktvergleich' },
+      { href: '/geraete-apps/iptv-fuer-senioren/', title: 'MagentaTV One 2 vs. waipu Stick 2', description: 'Beide Zifferntasten-Geräte für Senioren im Vergleich.', tag: 'Hardware' },
+    ]}
+  />
+
+  <FaqSection items={faqs} />
+</BaseLayout>

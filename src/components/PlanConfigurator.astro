@@ -1,0 +1,176 @@
+---
+import Icon from './Icon.astro';
+import { PACKAGE_PLANS, fmtUsd } from '../data/packages';
+
+const defaultPlan = PACKAGE_PLANS[2]; // 12 Monate
+const defaultAccounts = 1;
+---
+
+<section class="plans" id="tarif-konfigurator" aria-labelledby="plan-config-heading">
+  <div class="section-head">
+    <h2 id="plan-config-heading">Pakete &amp; Preise: 3, 6 oder 12 Monate</h2>
+    <p>
+      Wählen Sie einfach <strong>1 bis 4 Accounts</strong> und klicken Sie auf Ihr Paket — im kurzen Check-out wählen Sie Ihr
+      Gerät (TV, Smartphone, Stick oder PC) und gehen direkt zu WhatsApp.
+    </p>
+  </div>
+
+  <!-- Account Count Selector Chips -->
+  <fieldset class="chips" role="radiogroup" aria-label="Anzahl Accounts auswählen">
+    <legend>Anzahl Accounts</legend>
+    {[1, 2, 3, 4].map((count) => (
+      <label class="chip">
+        <input
+          type="radio"
+          name="pc-account-count"
+          value={count}
+          checked={count === defaultAccounts}
+        />
+        <Icon name="devices-duotone" />
+        <span>{count} {count === 1 ? 'Account' : 'Accounts'}</span>
+      </label>
+    ))}
+  </fieldset>
+
+  <!-- 3 / 6 / 12 Months Pricing Grid -->
+  <div class="plan-grid" id="pc-plan-grid">
+    {PACKAGE_PLANS.map((plan) => {
+      const isSelected = plan.id === defaultPlan.id;
+      const activeTier = plan.prices[0];
+      const effMonthly = activeTier.priceUsd / plan.months;
+      return (
+        <article
+          class={`plan-card${isSelected ? ' is-selected' : ''}`}
+          data-plan-id={plan.id}
+        >
+          <div class="plan-head">
+            <h3>{plan.title}</h3>
+            <span class={`plan-badge${plan.featured ? ' is-accent' : ''}`}>{plan.badge}</span>
+          </div>
+
+          <p class="plan-price">
+            <strong data-price-big>{fmtUsd(activeTier.priceUsd)}</strong>
+            <span data-price-unit>/ {plan.months} Monate · 1 Account</span>
+          </p>
+
+          <p class="plan-term" data-price-monthly>
+            Effektiv {fmtUsd(effMonthly)} / Monat
+          </p>
+
+          <div class="plan-tiers" role="group" aria-label={`Preisstaffel ${plan.title}`}>
+            {plan.prices.map((tier) => (
+              <button
+                type="button"
+                class={`plan-tier-row${tier.accounts === defaultAccounts ? ' is-active' : ''}`}
+                data-pick-plan={plan.id}
+                data-pick-accounts={tier.accounts}
+              >
+                <span>{tier.accounts} {tier.accounts === 1 ? 'Account' : 'Accounts'}</span>
+                <strong>{fmtUsd(tier.priceUsd)}</strong>
+              </button>
+            ))}
+          </div>
+
+          <ul class="plan-points">
+            {plan.points.map((pt) => (
+              <li>{pt}</li>
+            ))}
+          </ul>
+
+          <a
+            href={`/checkout/?plan=${plan.id}&accounts=${defaultAccounts}`}
+            class="btn btn-outline plan-select"
+            data-checkout-link={plan.id}
+            aria-pressed={isSelected ? 'true' : 'false'}
+          >
+            {plan.title} wählen · {fmtUsd(activeTier.priceUsd)} →
+          </a>
+        </article>
+      );
+    })}
+  </div>
+</section>
+
+<script is:inline define:vars={{ packagePlans: PACKAGE_PLANS }}>
+  (function () {
+    const plansById = new Map(packagePlans.map((p) => [p.id, p]));
+    let selectedPlanId = '12m';
+    let selectedAccounts = 1;
+
+    const accountRadios = Array.from(document.querySelectorAll('input[name="pc-account-count"]'));
+    const planCards = Array.from(document.querySelectorAll('.plan-card'));
+
+    function fmtUsd(v) {
+      return '$' + Number(v).toFixed(2);
+    }
+
+    function getPriceFor(plan, accounts) {
+      const found = plan.prices.find((t) => t.accounts === accounts) || plan.prices[0];
+      return found.priceUsd;
+    }
+
+    function syncUI() {
+      accountRadios.forEach((r) => {
+        r.checked = Number(r.value) === selectedAccounts;
+      });
+
+      const base3mPlan = plansById.get('3m');
+      const base3mMonthly = getPriceFor(base3mPlan, selectedAccounts) / 3;
+
+      for (const card of planCards) {
+        const id = card.getAttribute('data-plan-id');
+        const plan = plansById.get(id);
+        if (!plan) continue;
+
+        const price = getPriceFor(plan, selectedAccounts);
+        const monthly = price / plan.months;
+        const isSelected = id === selectedPlanId;
+
+        card.classList.toggle('is-selected', isSelected);
+
+        const bigEl = card.querySelector('[data-price-big]');
+        const unitEl = card.querySelector('[data-price-unit]');
+        const monEl = card.querySelector('[data-price-monthly]');
+        const linkEl = card.querySelector('[data-checkout-link]');
+
+        if (bigEl) bigEl.textContent = fmtUsd(price);
+        if (unitEl) {
+          unitEl.textContent = `/ ${plan.months} Monate · ${selectedAccounts} ${selectedAccounts === 1 ? 'Account' : 'Accounts'}`;
+        }
+        if (monEl) {
+          const savePct = plan.months > 3 ? Math.round((1 - monthly / base3mMonthly) * 100) : 0;
+          monEl.textContent =
+            savePct > 0
+              ? `Effektiv ${fmtUsd(monthly)} / Monat (ca. ${savePct} % günstiger als 3M)`
+              : `Effektiv ${fmtUsd(monthly)} / Monat`;
+        }
+        if (linkEl) {
+          linkEl.setAttribute('href', `/checkout/?plan=${id}&accounts=${selectedAccounts}`);
+          linkEl.textContent = `${plan.title} wählen · ${fmtUsd(price)} →`;
+          linkEl.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+        }
+
+        card.querySelectorAll('[data-pick-accounts]').forEach((row) => {
+          row.classList.toggle('is-active', Number(row.getAttribute('data-pick-accounts')) === selectedAccounts);
+        });
+      }
+    }
+
+    accountRadios.forEach((r) => {
+      r.addEventListener('change', () => {
+        selectedAccounts = Number(r.value) || 1;
+        syncUI();
+      });
+    });
+
+    document.querySelectorAll('[data-pick-plan]').forEach((row) => {
+      row.addEventListener('click', () => {
+        selectedPlanId = row.getAttribute('data-pick-plan') || '12m';
+        selectedAccounts = Number(row.getAttribute('data-pick-accounts')) || 1;
+        syncUI();
+      });
+    });
+
+    syncUI();
+  })();
+</script>

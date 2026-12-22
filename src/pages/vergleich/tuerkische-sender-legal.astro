@@ -1,0 +1,153 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageFigure from '../../components/PageFigure.astro';
+import QuickAnswer from '../../components/QuickAnswer.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import { SITE } from '../../config/site';
+import { buildFaqSchema, GERMAN_IPTV_ENTITIES } from '../../utils/seo';
+
+const faqs = [
+  {
+    question: 'Welcher legale IPTV-Anbieter in Deutschland hat die meisten türkischen Sender?',
+    answer:
+      'Das waipu.tv Türk-Paketi bietet rund 38 türkische TV-Sender (über 30 in HD, u. a. ATV, EuroD, Show TV, TRT Türk) für 9,99 €/Monat — monatlich kündbar, unabhängig vom Internetanbieter und zu 100 % legal lizenziert.',
+  },
+  {
+    question: 'Kann ich türkische Sender und deutsche Privatsender in HD kombinieren?',
+    answer:
+      'Ja. Bei waipu.tv lässt sich das Türk-Paketi mit Perfect Plus für insgesamt 24,99 €/Monat (monatlich kündbar) kombinieren — dann erhalten Sie sowohl die rund 38 türkischen Kanäle als auch das komplette deutsche HD- und Pay-TV-Paket.',
+  },
+  {
+    question: 'Warum sind viele Angebote für „türkisches IPTV“ bei WhatsApp oder Google riskant?',
+    answer:
+      'Unlizenzierte Reseller werben mit „alle türkischen & deutschen Sender inkl. Süper Lig für 50 €/Jahr“. Solche Dienste verstoßen gegen das Urheberrecht (§ 106 UrhG), fallen bei Polizeirazzien (wie im Dezember 2026) plötzlich aus und gefährden Kundendaten.',
+  },
+  {
+    question: 'Welche legalen Pakete gibt es für polnische, italienische, kroatische oder serbische Sender?',
+    answer:
+      'Zattoo bietet verschiedene monatlich kündbare Fremdsprachen-Add-ons (ab ca. 2,90 € bis 11,99 €/Monat, u. a. Polnisch, Kroatisch, Serbisch, Türkisch). Auch Telekom MagentaTV, Vodafone und regionale Anbieter wie NetCologne führen offizielle Fremdsprachenpakete.',
+  },
+];
+---
+
+<BaseLayout
+  title="Türkische & internationale TV-Sender legal streamen"
+  description="Legale IPTV-Pakete mit türkischen & internationalen Sendern in Deutschland: waipu.tv Türk-Paketi (9,99 €), Zattoo, MagentaTV & NetCologne im Check."
+  canonicalPath="/vergleich/tuerkische-sender-legal/"
+  ogImage="/images/brand/iptv-deutschland-hero-1536.webp"
+  breadcrumbs={[
+    { label: 'Startseite', href: '/' },
+    { label: 'Vergleich', href: '/vergleich/' },
+    { label: 'Türkische & int. Sender legal' },
+  ]}
+  aboutEntities={[GERMAN_IPTV_ENTITIES.waipu, GERMAN_IPTV_ENTITIES.zattoo, GERMAN_IPTV_ENTITIES.telekom, GERMAN_IPTV_ENTITIES.urhg]}
+  schemaExtra={[buildFaqSchema(faqs)]}
+>
+  <header class="page-header" slot="header">
+    <div class="page-header-text">
+      <h1>IPTV türkische Sender legal in Deutschland: Offizielle Pakete &amp; Vergleich</h1>
+      <p class="lead">
+        Wer in Deutschland türkisches, polnisches, italienisches, kroatisches oder serbisches Fernsehen ohne
+        Satellitenschüssel sucht, stößt online schnell auf illegale WhatsApp-Reseller. Dabei gibt es komfortable,
+        vollständig legale und monatlich kündbare Alternativen.
+      </p>
+      <ul class="page-meta">
+        <li>100 % Lizenzierte Pakete</li>
+        <li>Stand: {SITE.lastVerifiedDe}</li>
+      </ul>
+    </div>
+    <PageFigure
+      src="/images/brand/tuerkische-sender-familie-tv-orange.webp"
+      alt="Familie beim abendlichen Fernsehen internationaler und türkischer TV-Programme im Wohnzimmer"
+      caption="Lizenzierte internationale Pakete bringen türkische und europäische Sender legal und ohne Satellitenschüssel ins Wohnzimmer."
+      priority={true}
+    />
+  </header>
+
+  <QuickAnswer
+    summary="Für legales türkisches Fernsehen über das Internet in Deutschland ist das waipu.tv Türk-Paketi (9,99 €/Monat, monatlich kündbar, ~38 Sender inkl. 30+ HD, 4 Streams) das flexibelste unabhängige Paket — in Kombination mit deutschen Privatsendern (Perfect Plus) für 24,99 €/Monat. Weitere legale Fremdsprachenpakete (u. a. Polnisch, Kroatisch, Serbisch, Italienisch) bieten Zattoo, Telekom MagentaTV und NetCologne."
+  />
+
+  <section class="content-section">
+    <h2>Geprüfte legale Türkei- &amp; Auslandspakete im Vergleich (Stand: {SITE.lastVerifiedDe})</h2>
+    <div class="table-wrap" role="region" aria-label="Vergleichstabelle" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th>Anbieter &amp; Paket</th>
+            <th>Geprüfter Preis</th>
+            <th>Senderumfang</th>
+            <th>Vertragsbindung &amp; Internet</th>
+            <th>Komfortfunktionen</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>waipu.tv Türk-Paketi</strong></td>
+            <td class="num">9,99 €/Monat<br /><small>(Kombi mit Perfect Plus: 24,99 €/M)</small></td>
+            <td>~38 türkische Sender (30+ HD, u. a. ATV, EuroD, Show TV, TRT Türk) + deutsche ÖR-Basis</td>
+            <td>Monatlich kündbar; an jedem Internetanschluss; oft 1. Monat gratis</td>
+            <td>4 Streams parallel, ca. 100h Aufnahme, Pause &amp; Restart</td>
+          </tr>
+          <tr>
+            <td><strong>Zattoo Internationale Pakete</strong></td>
+            <td class="num">ab ca. 2,90 € bis 11,99 €/Monat (Add-on)</td>
+            <td>Verschiedene Sprachpakete (u. a. Türkisch, Polnisch, Kroatisch, Serbisch, Italienisch)</td>
+            <td>Monatlich kündbar; an jedem Internetanschluss</td>
+            <td>Smart-TV, Stick, Mobil &amp; Web; kombinierbar mit Zattoo-Tarifen</td>
+          </tr>
+          <tr>
+            <td><strong>Telekom MagentaTV Sprachpakete</strong></td>
+            <td>Zubuchbare Optionen (tarifabhängig)</td>
+            <td>Fremdsprachenpakete (u. a. Türkisch, Polnisch, Italienisch, Griechisch, Russisch)</td>
+            <td>Setzt aktives MagentaTV-Abo voraus</td>
+            <td>Einheitliche Oberfläche inkl. MagentaTV One / App</td>
+          </tr>
+          <tr>
+            <td><strong>NetCologne Fremdsprachen</strong></td>
+            <td>Zusatzpaket zum NetTV-/Kabel-Tarif</td>
+            <td>Regionale internationale &amp; türkische Senderpakete</td>
+            <td>Regional gebunden (Raum Köln/Bonn/Aachen)</td>
+            <td>Über NetCologne-Anschluss und NetTV-App</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="content-section prose">
+    <h2>Wichtiger Hinweis: Europa-Versionen (Avrupa) &amp; Live-Sportrechte</h2>
+    <p>
+      Bei legalen türkischen TV-Paketen in Deutschland handelt es sich bei vielen Privatsendern um die offiziell für Europa
+      lizenzierten Ausstrahlungen (z. B. EuroD, Euro Star, ATV Avrupa, Show Türk). Exklusive Sportrechte wie die türkische
+      Süper Lig liegen in der Regel bei separaten Rechteinhabern (z. B. Digiturk/beIN) und sind aus lizenzrechtlichen
+      Gründen nicht in günstigen Basis-TV-Paketen enthalten.
+    </p>
+    <div class="callout callout-danger">
+      <strong class="callout-title">Warnung vor unlizenzierten „Türkei-IPTV-Boxen“</strong>
+      <p>
+        Billige Jahres-Abos über Kleinanzeigen, Instagram oder WhatsApp ohne deutsches Impressum sind illegal.
+        Neben plötzlichen Abschaltungen drohen empfindliche rechtliche Konsequenzen — alle Fakten lesen Sie in unserem
+        <a href="/recht-wissen/ist-iptv-legal/">Rechtsratgeber zu IPTV in Deutschland</a>.
+      </p>
+    </div>
+    <p>
+      Tipp für ältere Angehörige: Das waipu.tv Türk-Paketi lässt sich hervorragend mit dem
+      <a href="/geraete-apps/iptv-fuer-senioren/">waipu.tv Stick (2. Gen.) mit physischen Zifferntasten</a> kombinieren.<br />
+      Offizielle Paketseiten:
+      <a href="https://www.waipu.tv/turk/" target="_blank" rel="noopener noreferrer">waipu.tv Türk-Paketi</a> ·
+      <a href="https://zattoo.com/de/angebote" target="_blank" rel="noopener noreferrer">Zattoo Deutschland</a>
+    </p>
+  </section>
+
+  <RelatedLinks
+    items={[
+      { href: '/recht-wissen/ist-iptv-legal/', title: 'Ist IPTV in Deutschland legal?', description: 'Rechtslage (§ 106 UrhG), 7 Betrugs-Warnsignale & Schutz vor Abmahnungen.', tag: 'Recht' },
+      { href: '/geraete-apps/iptv-fuer-senioren/', title: 'waipu.tv Stick mit Zifferntasten', description: 'Komfortable Steuerung türkischer und deutscher Sender per 0–9 Tasten.', tag: 'Hardware' },
+      { href: '/regional-nischen/', title: 'Glasfaser & Regionalanbieter', description: 'NetCologne, Deutsche Glasfaser, M-net & EWE im Überblick.', tag: 'Regional' },
+    ]}
+  />
+
+  <FaqSection items={faqs} />
+</BaseLayout>

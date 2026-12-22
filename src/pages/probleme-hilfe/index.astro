@@ -1,0 +1,144 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageFigure from '../../components/PageFigure.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import { SITE } from '../../config/site';
+import { buildFaqSchema, GERMAN_IPTV_ENTITIES } from '../../utils/seo';
+
+const faqs = [
+  {
+    question: 'Wie erkenne ich schnell, ob mein Internet oder der TV-Anbieter schuld ist?',
+    answer:
+      'Öffnen Sie dieselbe TV-App kurz auf dem Smartphone im Mobilfunknetz (WLAN am Handy abschalten). Läuft der Sender dort ruckelfrei, liegt die Ursache eindeutig in Ihrem Heimnetz, Router oder am Fernseher.',
+  },
+  {
+    question: 'Warum ruckelt Live-TV trotz schneller 100-Mbit/s- oder Glasfaser-Leitung?',
+    answer:
+      'Es gibt zwei Hauptursachen: entweder steht Ihr Streaming-Gerät auf 60 Hz statt 50 Hz (erkennbar an zuckenden Laufschriften ohne Ladekreis), oder ein schwaches 2,4-GHz-WLAN bzw. Powerline/dLAN verursacht Paketverluste.',
+  },
+  {
+    question: 'Hilft ein Router-Neustart wirklich bei IPTV-Störungen?',
+    answer:
+      'Ein echter Kaltstart (Router, TV und Streaming-Stick 60 Sekunden vom Strom trennen) löst temporäre HDCP-Handshake-Fehler, hängende App-Caches und blockierte DHCP-/IGMP-Tabellen überraschend oft innerhalb von zwei Minuten.',
+  },
+];
+---
+
+<BaseLayout
+  title="IPTV Probleme & Hilfe: Diagnose für Bild, Ton & Netz"
+  description="IPTV ruckelt, lädt nicht oder kein Ton? Symptom-Diagnose für 50 Hz / 60 Hz Laufschrift-Ruckler, FRITZ!Box IGMP/WLAN, Powerline/dLAN & Buffering."
+  canonicalPath="/probleme-hilfe/"
+  ogImage="/images/brand/iptv-remote-control-1536.webp"
+  breadcrumbs={[{ label: 'Startseite', href: '/' }, { label: 'Probleme & Hilfe' }]}
+  articleType="CollectionPage"
+  aboutEntities={[GERMAN_IPTV_ENTITIES.iptv, GERMAN_IPTV_ENTITIES.fritzbox]}
+  schemaExtra={[buildFaqSchema(faqs)]}
+>
+  <header class="page-header" slot="header">
+    <div class="page-header-text">
+      <h1>IPTV Probleme lösen: Ruckeln, Buffering, 50 Hz &amp; FRITZ!Box-Hilfe</h1>
+      <p class="lead">
+        Bevor Sie Ihren Anbieter wechseln oder eine teurere Internetleitung buchen: Über 80 % der Live-TV-Störungen
+        entstehen durch falsche Bildwiederholraten (60 Hz statt 50 Hz), überlastetes 2,4-GHz-WLAN, Powerline-Adapter
+        oder fehlende Router-Priorisierung. Wählen Sie Ihr Symptom:
+      </p>
+      <ul class="page-meta">
+        <li>Technik-Diagnose</li>
+        <li>Stand: {SITE.lastVerifiedDe}</li>
+      </ul>
+    </div>
+    <PageFigure
+      src="/images/brand/iptv-remote-control.png"
+      alt="Fernbedienung auf einem Holztisch vor einem unscharfen Fernsehbild"
+      caption="Systematische Ursachenforschung trennt Bildraten-Ruckler (50 Hz), Router-Störungen und echte Anbieter-Ausfälle."
+      priority={true}
+    />
+  </header>
+
+  <section class="content-section">
+    <h2>Schnell-Diagnose nach Symptom</h2>
+    <div class="grid-3">
+      <article class="card">
+        <h3>Laufschrift &amp; Fußball ruckeln leicht (ohne Ladekreis)</h3>
+        <p>
+          Das Bild stoppt nicht, wirkt aber unruhig oder zuckt bei Kameraschwenks — selbst mit Glasfaser? Ursache ist
+          fast immer eine <strong>60-Hz-Ausgabe bei europäischem 50-fps-TV</strong>.
+        </p>
+        <span class="badge">Häufigster Fehler</span>
+        <a href="/probleme-hilfe/iptv-50hz-60hz-ruckelt/" class="card-link">50-Hz-/60-Hz-Problem beheben</a>
+      </article>
+
+      <article class="card">
+        <h3>Bild friert nach Sekunden ein, WLAN-/dLAN-Abbrüche</h3>
+        <p>
+          Verbindungsabbrüche im Heimnetz, IGMPv3/Multicast-Fehler an Switches, Powerline/dLAN-Störungen oder
+          FRITZ!Box-Cable-DVB-C-Streaming.
+        </p>
+        <span class="badge">Router &amp; Heimnetz</span>
+        <a href="/probleme-hilfe/fritzbox-iptv-einstellungen/" class="card-link">FRITZ!Box für IPTV optimieren</a>
+      </article>
+
+      <article class="card">
+        <h3>Ladekreis (Buffering), schwarzer Bildschirm oder kein Ton</h3>
+        <p>
+          Unsere 7-Schritte-Diagnose für schwache Smart-TV-WLAN-Module, HDCP-Kopierschutz-Fehler, AC-3/PCM-Tonprobleme,
+          DNS und DS-Lite.
+        </p>
+        <span class="badge">Akute Störung</span>
+        <a href="/probleme-hilfe/iptv-ruckelt-buffering/" class="card-link">Zur 7-Schritte-Diagnose</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>Fehlersuche im Überblick: Heimnetz, Gerät oder Anbieter?</h2>
+    <div class="table-wrap" role="region" aria-label="Vergleichstabelle" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th>Fehlerbild</th>
+            <th>Typische Ursache</th>
+            <th>Schnell-Check</th>
+            <th>Passender Ratgeber</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Laufschrift / Sport zuckt gleichmäßig</strong></td>
+            <td>60-Hz-Ausgabe bei europäischem 50-fps-Signal</td>
+            <td>Laufschrift auf WELT/ntv beobachten</td>
+            <td><a href="/probleme-hilfe/iptv-50hz-60hz-ruckelt/">50-Hz-Guide</a></td>
+          </tr>
+          <tr>
+            <td><strong>Ladekreis / Buffering am Abend</strong></td>
+            <td>Schwaches 2,4-GHz-WLAN, Powerline oder volle Leitung</td>
+            <td>Gegenprobe auf Smartphone im Mobilfunk</td>
+            <td><a href="/probleme-hilfe/iptv-ruckelt-buffering/">7-Schritte-Diagnose</a></td>
+          </tr>
+          <tr>
+            <td><strong>Bild friert nach 5–10 Sekunden ein</strong></td>
+            <td>Switch ohne IGMPv3-Snooping (klassisches Multicast)</td>
+            <td>Receiver testweise direkt an FRITZ!Box LAN 1</td>
+            <td><a href="/probleme-hilfe/fritzbox-iptv-einstellungen/">FRITZ!Box-Guide</a></td>
+          </tr>
+          <tr>
+            <td><strong>Schwarzes Bild / kein Ton auf HD</strong></td>
+            <td>HDCP-Handshake oder AC-3/Dolby-5.1-Tonspur</td>
+            <td>60 Sek. stromlos + Ton auf PCM/Stereo stellen</td>
+            <td><a href="/probleme-hilfe/iptv-ruckelt-buffering/">Bild- &amp; Ton-Fix</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="content-section prose">
+    <h2>Spezialfälle: Fire TV Vega OS &amp; Bandbreiten-Check</h2>
+    <ul>
+      <li><strong>MagentaTV oder TV-App ruckelt auf einem neuen 2026er Fire TV Stick?</strong> Prüfen Sie unseren <a href="/geraete-apps/fire-tv-stick-vega-os-iptv/">Vega-OS-Ratgeber</a> auf App-Updates und Alternativen.</li>
+      <li><strong>Reicht Ihre Leitung bei mehreren Fernsehern überhaupt aus?</strong> Messen und berechnen Sie Ihren realen Bedarf im <a href="/recht-wissen/bandbreite-datenverbrauch-rechner/">Mbit/s- &amp; Datenverbrauchs-Rechner</a>.</li>
+    </ul>
+  </section>
+
+  <FaqSection items={faqs} />
+</BaseLayout>

@@ -1,0 +1,158 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageFigure from '../../components/PageFigure.astro';
+import QuickAnswer from '../../components/QuickAnswer.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import { SITE } from '../../config/site';
+import { buildFaqSchema, buildHowToSchema, GERMAN_IPTV_ENTITIES } from '../../utils/seo';
+
+const upgradeSteps = [
+  { name: 'Streaming-Stick in HDMI-Port einstecken', text: 'Stecken Sie den TV-Stick in einen freien HDMI-Eingang (bei engem Wandabstand das kurze HDMI-Verlängerungskabel nutzen).' },
+  { name: 'Über das Steckdosen-Netzteil mit Strom versorgen', text: 'Verwenden Sie immer das mitgelieferte Netzteil statt der schwachen TV-USB-Buchse.' },
+  { name: 'HDMI-Eingang am Fernseher wählen', text: 'Wechseln Sie über die Source-/Input-Taste der alten TV-Fernbedienung auf den belegten HDMI-Port.' },
+  { name: 'WLAN verbinden & legale TV-App anmelden', text: 'WLAN-Passwort eingeben, System-Updates installieren und die gewünschte legale TV-App einrichten.' },
+  { name: '50 Hz und HDMI-CEC aktivieren', text: 'Stellen Sie 50 Hz gegen Ruckler ein und schalten Sie HDMI-CEC (Anynet+, SIMPLINK, BRAVIA Sync etc.) für Ein-Fernbedienungs-Steuerung ein.' },
+];
+
+const faqs = [
+  {
+    question: 'Was braucht ein alter Fernseher mindestens für Internet-TV?',
+    answer:
+      'Ein freier HDMI-Anschluss genügt vollständig. Der Fernseher selbst braucht weder WLAN noch einen eingebauten App-Store — die gesamte Internet- und App-Technik übernimmt der angesteckte TV-Stick oder die Streaming-Box.',
+  },
+  {
+    question: 'Funktioniert ein Streaming-Stick auch an einem sehr alten Fernseher mit SCART-Anschluss?',
+    answer:
+      'Technisch nur über einen aktiven HDMI-zu-SCART-Konverter (ca. 15–25 €), allerdings leidet die Bildschärfe deutlich und HDCP-Kopierschutz kann bei manchen Apps Probleme machen. Bei reinen SCART-Röhren- oder Früh-LCD-Geräten ist ein günstiger gebrauchter HDMI-Fernseher meist die stabilere Lösung.',
+  },
+  {
+    question: 'Reicht die USB-Buchse am alten Fernseher als Stromversorgung für den Stick?',
+    answer:
+      'Oft nicht. Ältere TV-USB-Ports liefern häufig nur 500 mA — zu wenig für moderne 4K-Sticks, was zu plötzlichen Neustarts oder Rucklern führt. Nutzen Sie immer das mitgelieferte Steckdosen-Netzteil.',
+  },
+];
+---
+
+<BaseLayout
+  title="Alten Fernseher fit für Internet-TV machen: Sticks & Setup"
+  description="Fernsehen über Internet auf einem alten Fernseher ohne Smart-TV: HDMI-Check, geprüfte TV-Sticks ab ca. 37 €, Stromversorgung & HDMI-CEC."
+  canonicalPath="/geraete-apps/alter-fernseher-internet/"
+  ogImage="/images/brand/iptv-deutschland-hero-1536.webp"
+  breadcrumbs={[
+    { label: 'Startseite', href: '/' },
+    { label: 'Geräte & Apps', href: '/geraete-apps/' },
+    { label: 'Alter Fernseher & Internet-TV' },
+  ]}
+  aboutEntities={[GERMAN_IPTV_ENTITIES.hdmi, GERMAN_IPTV_ENTITIES.iptv]}
+  schemaExtra={[
+    buildHowToSchema(
+      'Alten Fernseher in 5 Schritten für Internet-TV nachrüsten',
+      'Praxis-Anleitung für ältere HDMI-Fernseher ohne Smart-TV-Apps inklusive HDMI-CEC-Einrichtung.',
+      upgradeSteps
+    ),
+    buildFaqSchema(faqs),
+  ]}
+>
+  <header class="page-header" slot="header">
+    <div class="page-header-text">
+      <h1>IPTV auf altem Fernseher nachrüsten: Internet-TV per HDMI einrichten</h1>
+      <p class="lead">
+        Ein älterer Fernseher ohne Smart-TV-Apps oder mit veralteter Software muss nach dem Kabel-Ausstieg nicht
+        entsorgt werden. Mit einem freien HDMI-Eingang und einem modernen Streaming-Stick läuft legales Live-TV in wenigen Minuten.
+      </p>
+      <ul class="page-meta">
+        <li>Nachrüsten statt Neukauf</li>
+        <li>Stand: {SITE.lastVerifiedDe}</li>
+      </ul>
+    </div>
+    <PageFigure
+      src="/images/brand/alter-fernseher-hdmi-stick-orange.webp"
+      alt="HDMI-Streaming-Stick angeschlossen an einem älteren Flachbild-Fernseher"
+      caption="Ein einziger freier HDMI-Anschluss genügt, um ältere Fernseher vollständig für legales Internet-TV nachzurüsten."
+      priority={true}
+    />
+  </header>
+
+  <QuickAnswer
+    summary="Jeder ältere Flachbild-Fernseher mit einem freien HDMI-Anschluss lässt sich ab ca. 37 bis 85 € mit einem Streaming-Stick (z. B. HD+ IP TV-Stick oder waipu.tv Stick 2. Gen.) vollständig für legales Internet-TV nachrüsten — ganz ohne neuen Smart-TV. Über HDMI-CEC genügt danach meist eine einzige Fernbedienung."
+  />
+
+  <section class="content-section prose">
+    <h2>1. Der 60-Sekunden-Anschluss-Check</h2>
+    <ul>
+      <li><strong>HDMI-Buchse vorhanden?</strong> Fast alle Flachbild-Fernseher ab Baujahr ca. 2007 besitzen mindestens eine HDMI-Buchse (meist seitlich oder hinten). Damit ist Ihr Gerät sofort bereit für jeden modernen TV-Stick.</li>
+      <li><strong>Steckdose in Reichweite:</strong> Planen Sie einen freien Platz an der Mehrfachsteckdose für das Netzteil des Sticks ein.</li>
+      <li><strong>WLAN-Empfang am TV-Standort prüfen:</strong> Testen Sie mit dem Smartphone direkt neben dem Fernseher, ob das WLAN stabil ankommt — bei schwachem Signal hilft eine Box mit LAN-Buchse (z. B. MagentaTV One 2. Gen. oder Google TV Streamer) oder ein sauber eingerichteter <a href="/probleme-hilfe/fritzbox-iptv-einstellungen/">FRITZ!Repeater</a>.</li>
+    </ul>
+  </section>
+
+  <section class="content-section">
+    <h2>2. Geprüfte Nachrüst-Geräte für ältere HDMI-Fernseher (Stand: {SITE.lastVerifiedDe})</h2>
+    <div class="grid-3">
+      <article class="card" data-icon="piggy-bank-duotone">
+        <h3>Günstigster TV-Einstieg</h3>
+        <p><strong>HD+ IP TV-Stick</strong> (ca. 37–69 €) — inklusive 10er-Zifferntastatur und Android TV. Ideal für klassisches HD-Fernsehen ohne Aufnahmebedarf.</p>
+      </article>
+      <article class="card" data-icon="numpad-duotone">
+        <h3>Allround-Stick mit Zifferntasten</h3>
+        <p><strong>waipu.tv Stick (2. Gen.)</strong> (ab ca. 85 €) — beleuchtete Zifferntasten-Fernbedienung, starkes Live-TV-Erlebnis und Google Play Store.</p>
+      </article>
+      <article class="card" data-icon="television-simple-duotone">
+        <h3>Box mit LAN-Anschluss</h3>
+        <p><strong>MagentaTV One (2. Gen.)</strong> (ca. 138–199 €, mit Zifferntasten) oder <strong>Google TV Streamer 4K</strong> (ca. 150–177 €, ohne Zifferntasten) für stabile Kabelverbindung.</p>
+      </article>
+    </div>
+    <p>
+      <strong>Achtung beim Kauf günstiger Amazon-Sticks:</strong> Lesen Sie vorab unseren Hinweis zu
+      <a href="/geraete-apps/fire-tv-stick-vega-os-iptv/">Fire TV 2026 &amp; Vega OS</a>.
+    </p>
+  </section>
+
+  <section class="content-section prose">
+    <h2>3. Einrichtung in 5 einfachen Schritten</h2>
+    <ol>
+      <li>Stick in HDMI 1 einstecken (bei engem Wandabstand beiliegendes kurzes HDMI-Verlängerungskabel nutzen — verbessert oft auch den WLAN-Empfang).</li>
+      <li>Mitgeliefertes USB-Netzteil in die Steckdose stecken.</li>
+      <li>Am Fernseher über die Taste „Source“ / „Input“ den genutzten HDMI-Eingang auswählen.</li>
+      <li>WLAN-Passwort eingeben, System-Updates installieren und gewünschte legale TV-App (ARD, ZDF, Joyn, waipu.tv, Zattoo, MagentaTV oder HD+ IP) anmelden.</li>
+      <li>In den Bildeinstellungen <strong>50 Hz</strong> aktivieren (<a href="/probleme-hilfe/iptv-50hz-60hz-ruckelt/">Anleitung</a>) und im TV-Menü <strong>HDMI-CEC</strong> einschalten, damit eine Fernbedienung genügt.</li>
+    </ol>
+  </section>
+
+  <section class="content-section">
+    <h2>HDMI-CEC aktivieren: So heißt die Funktion je TV-Hersteller</h2>
+    <p>
+      Damit Sie Ihren alten Fernseher und den neuen Streaming-Stick über eine einzige Fernbedienung einschalten und
+      in der Lautstärke regeln können, muss im TV-Menü <strong>HDMI-CEC</strong> eingeschaltet sein:
+    </p>
+    <div class="table-wrap" role="region" aria-label="Vergleichstabelle" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th>TV-Hersteller</th>
+            <th>Bezeichnung für HDMI-CEC im TV-Menü</th>
+            <th>Typischer Menüpfad</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Samsung</strong></td><td>Anynet+ (HDMI-CEC)</td><td>Einstellungen → Allgemein → Externe Geräteverwaltung</td></tr>
+          <tr><td><strong>LG</strong></td><td>SIMPLINK (HDMI-CEC)</td><td>Einstellungen → Allgemein → Geräte → HDMI-Einstellungen</td></tr>
+          <tr><td><strong>Sony</strong></td><td>BRAVIA Sync</td><td>Einstellungen → Kanäle &amp; Eingänge → Externe Eingänge</td></tr>
+          <tr><td><strong>Panasonic</strong></td><td>VIERA Link</td><td>Menü → Setup → VIERA Link-Einstellungen</td></tr>
+          <tr><td><strong>Philips</strong></td><td>EasyLink</td><td>Einstellungen → Allgemeine Einstellungen → EasyLink</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <RelatedLinks
+    items={[
+      { href: '/geraete-apps/iptv-fuer-senioren/', title: 'IPTV für Senioren (Zifferntasten)', description: 'Welche Nachrüst-Sticks echte 0–9 Zahlentasten und Teletext bieten.', tag: 'Senioren' },
+      { href: '/kabel-alternativen/nebenkostenprivileg-wechsel/', title: 'Kabel-TV kündigen', description: 'Nach dem Umrüsten den alten Kabel-Einzelvertrag rechtssicher beenden.', tag: 'Kabel-Exit' },
+      { href: '/probleme-hilfe/iptv-50hz-60hz-ruckelt/', title: '50 Hz richtig einstellen', description: 'So laufen Live-TV und Laufschriften auf dem nachgerüsteten TV absolut flüssig.', tag: '50-Hz-Fix' },
+    ]}
+  />
+
+  <FaqSection items={faqs} />
+</BaseLayout>

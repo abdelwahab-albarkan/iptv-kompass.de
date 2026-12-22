@@ -1,0 +1,605 @@
+/* Home page stage: hero, moving catalogue, entry points, closing scene.
+   The pictures are graded to black, grey and orange, so they need no tint or glow here. */
+
+.cinema {
+  position: relative;
+  isolation: isolate;
+  margin-top: calc(-1 * var(--header-h));
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: clamp(600px, 94svh, 900px);
+  padding-top: var(--header-h);
+  overflow: clip;
+}
+
+.hero-screen {
+  position: absolute;
+  inset: calc(var(--header-h) * 0.7) 0 0 18%;
+  z-index: -2;
+  overflow: hidden;
+  mask: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.25) 24%, #000 54%);
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+  transform-origin: 50% 0;
+  opacity: 0;
+}
+
+.hero-slide.is-active {
+  opacity: 1;
+  transition: opacity 1.6s ease;
+}
+
+.hero-slide.is-leaving {
+  opacity: 0;
+  transition: opacity 1.6s ease;
+}
+
+/* Shade that lets the picture sink into the page */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, #000 5%, transparent 24%),
+    linear-gradient(0deg, #000 3%, rgb(0 0 0 / 0.6) 22%, transparent 48%);
+}
+
+.hero-inner {
+  align-self: center;
+  padding-block: clamp(2.5rem, 7vh, 5rem) 2rem;
+}
+
+.hero h1 {
+  max-width: 10.8em;
+  font-size: var(--h-hero);
+  line-height: 1;
+}
+
+.hero .lead {
+  max-width: 44ch;
+  margin: 1.5rem 0 2.1rem;
+  color: #dedede;
+}
+
+.hero-note {
+  margin: 1.4rem 0 0;
+  color: var(--ink-2);
+  font-size: var(--text-s);
+}
+
+.hero-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-bottom: 1.75rem;
+}
+
+.hero-now {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-s);
+  line-height: 1.45;
+}
+
+.hero-now strong {
+  display: block;
+  color: #fff;
+  font-size: 1.0625rem;
+}
+
+.hero-controls {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.hero-cue {
+  width: clamp(28px, 4vw, 52px);
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.hero-cue i {
+  display: block;
+  height: 3px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: rgb(255 255 255 / 0.26);
+  transition: background-color 160ms ease;
+}
+
+.hero-cue:hover i {
+  background: rgb(255 255 255 / 0.55);
+}
+
+.hero-cue i::before {
+  content: '';
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--orange);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.hero-cue[aria-current] i::before {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-slide.is-active,
+  .hero-slide.is-leaving {
+    animation: drift 11s linear both;
+  }
+
+  .hero-slide:nth-of-type(even) {
+    --from: scale(1.12) translate(1.5%, 0);
+    --to: scale(1.02) translate(-1%, 0);
+  }
+
+  .is-running .hero-cue[aria-current] i::before {
+    animation: cue 8s linear both;
+  }
+
+  /* While paused the line only marks the current picture */
+  .is-paused .hero-cue[aria-current] i::before {
+    animation: none;
+  }
+
+  .is-paused .hero-slide,
+  .is-offscreen .hero-slide,
+  .is-offscreen .hero-cue i::before {
+    animation-play-state: paused !important;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .hero-screen {
+      animation: recede linear both;
+      animation-timeline: scroll();
+      animation-range: 0 90vh;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .motion-toggle {
+    display: none;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: var(--from, scale(1.03) translate(1%, 0));
+  }
+  to {
+    transform: var(--to, scale(1.12) translate(-1.5%, 0));
+  }
+}
+
+@keyframes cue {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes recede {
+  to {
+    opacity: 0.25;
+    transform: translateY(14%);
+  }
+}
+
+/* ---------- Round icon buttons ---------- */
+.round-btn {
+  --icon: var(--i-arrow);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #4a4a4a;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.45);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 160ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .round-btn:hover {
+    border-color: var(--orange);
+    background: var(--orange);
+    color: var(--on-orange);
+  }
+}
+
+.round-btn:active {
+  transform: scale(0.94);
+}
+
+.round-btn:focus-visible {
+  border-radius: 50%;
+}
+
+.round-btn::before {
+  content: '';
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.round-btn.is-prev::before {
+  transform: scaleX(-1);
+}
+
+.round-btn.motion-toggle {
+  --icon: var(--i-pause);
+  margin-left: 0.6rem;
+}
+
+.round-btn.motion-toggle[aria-pressed='true'] {
+  --icon: var(--i-play);
+}
+
+/* ---------- Moving catalogue ---------- */
+.catalog {
+  position: relative;
+  padding-block: clamp(2.5rem, 5vw, 5rem) 0;
+  overflow-x: clip;
+}
+
+.catalog-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+}
+
+.catalog-head p {
+  max-width: 60ch;
+  margin: 0.8rem 0 0;
+  color: var(--ink-2);
+}
+
+.reel {
+  --card: clamp(250px, 25vw, 372px);
+  --gap: clamp(0.9rem, 1.5vw, 1.4rem);
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.reel-poster {
+  --card: clamp(148px, 14.5vw, 216px);
+}
+
+.reel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.reel-head h3 {
+  font-size: 1.375rem;
+}
+
+.reel-nav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Room above and below so the ring around a card is not cut off */
+.reel-window {
+  margin-block: -0.75rem;
+  padding-block: 1.75rem 1.25rem;
+  overflow-x: auto;
+  mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+
+.is-moving .reel-window {
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+
+.is-moving .reel-window.is-dragging {
+  cursor: grabbing;
+}
+
+.reel-track {
+  display: flex;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.is-moving .reel-track {
+  will-change: transform;
+}
+
+.reel-card {
+  flex: none;
+  width: var(--card);
+  margin-right: var(--gap);
+}
+
+.reel-frame {
+  position: relative;
+  border-radius: 12px;
+  background: var(--surface-2);
+  transition: box-shadow 200ms ease;
+}
+
+.reel-frame > img:first-child {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+
+/* Shade under the title lettering */
+.reel-still .reel-frame::before {
+  content: '';
+  position: absolute;
+  inset: 40% 0 0;
+  border-radius: 0 0 12px 12px;
+  background: linear-gradient(0deg, rgb(0 0 0 / 0.85), transparent);
+}
+
+.reel-logo {
+  position: absolute;
+  left: 6%;
+  bottom: 9%;
+  width: auto;
+  height: auto;
+  max-width: 54%;
+  max-height: 34%;
+  filter: grayscale(1) brightness(1.5);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .reel-card:hover .reel-frame {
+    box-shadow: 0 0 0 3px #000, 0 0 0 5px var(--orange);
+  }
+}
+
+.reel-card h4 {
+  margin-top: 0.95rem;
+  overflow: hidden;
+  font-size: 1rem;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  text-overflow: ellipsis;
+  text-wrap: nowrap;
+  white-space: nowrap;
+}
+
+.reel-meta,
+.reel-where {
+  margin: 0.15rem 0 0;
+  font-size: var(--text-s);
+  line-height: 1.45;
+}
+
+.reel-meta {
+  color: var(--ink-2);
+}
+
+.reel-rating {
+  margin-left: 0.5rem;
+  color: var(--orange);
+  font-weight: 700;
+}
+
+.reel-where {
+  color: #fff;
+  font-weight: 600;
+}
+
+.reel-where.is-none {
+  color: var(--ink-2);
+  font-weight: 400;
+}
+
+.catalog-source {
+  margin: 1.75rem auto 0;
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
+}
+
+/* ---------- Entry points after the prices ---------- */
+.intents .container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
+/* One quiet row split by hairlines; the whole field turns orange under the pointer */
+.intent,
+.intent:hover {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+  padding: clamp(1.5rem, 2.6vw, 2.5rem);
+  border: 1px solid var(--line);
+  margin: 0 0 -1px -1px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.intent:first-child {
+  border-radius: var(--radius-l) 0 0 var(--radius-l);
+}
+
+.intent:last-child {
+  border-radius: 0 var(--radius-l) var(--radius-l) 0;
+}
+
+.intent .icon {
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: clamp(1.5rem, 4vw, 3.5rem);
+  color: var(--orange);
+  transition: color 200ms ease;
+}
+
+.intent strong {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-stretch: 108%;
+  font-weight: 650;
+  letter-spacing: -0.022em;
+  line-height: 1.2;
+}
+
+.intent span {
+  color: var(--ink-2);
+  font-size: 1rem;
+  line-height: 1.5;
+  transition: color 200ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .intent:hover {
+    background: var(--orange);
+    color: var(--on-orange);
+  }
+
+  .intent:hover :is(.icon, span) {
+    color: inherit;
+  }
+}
+
+/* ---------- Closing scene, runs into the footer ---------- */
+.finale {
+  margin-bottom: -1px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.finale-image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 100% 45%;
+}
+
+.finale::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(0deg, #000, transparent 45%),
+    linear-gradient(180deg, #000, transparent 30%),
+    linear-gradient(90deg, #000 14%, rgb(0 0 0 / 0.8) 42%, transparent 74%);
+}
+
+.finale-inner {
+  padding-block: clamp(5rem, 11vw, 9.5rem);
+}
+
+.finale h2 {
+  max-width: 13em;
+}
+
+.finale p {
+  max-width: 44ch;
+  margin: 1.1rem 0 1.9rem;
+  color: #dedede;
+  font-size: var(--text-l);
+}
+
+/* ---------- Small screens: picture on top, text over its fading lower edge ---------- */
+@media (max-width: 899px) {
+  .intent:first-child {
+    border-radius: var(--radius-l) var(--radius-l) 0 0;
+  }
+
+  .intent:last-child {
+    border-radius: 0 0 var(--radius-l) var(--radius-l);
+  }
+
+  .intent .icon {
+    margin-bottom: 0.75rem;
+  }
+
+  .intents .container {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: 0;
+    padding-top: calc(var(--header-h) + clamp(215px, 48vw, 400px));
+  }
+
+  .hero-screen {
+    inset: var(--header-h) 0 auto;
+    height: clamp(300px, 70vw, 580px);
+    mask: linear-gradient(180deg, #000 55%, transparent);
+  }
+
+  .hero::before {
+    background: none;
+  }
+
+  .hero-inner {
+    padding-block: 0 1.5rem;
+  }
+
+  .finale::before {
+    background: linear-gradient(0deg, #000 8%, rgb(0 0 0 / 0.65) 40% 75%, #000);
+  }
+}
+
+@media (max-width: 719px) {
+  .hero .btn-row .btn,
+  .finale .btn-row .btn {
+    flex: 1 1 100%;
+  }
+
+  .hero .lead {
+    margin: 1.1rem 0 1.5rem;
+    font-size: 1.0625rem;
+  }
+
+  .hero-bar {
+    flex-wrap: wrap;
+  }
+
+  .hero-now,
+  .hero-controls {
+    flex: 1 1 100%;
+  }
+
+  .hero-cue {
+    flex: 1;
+  }
+}

@@ -1,0 +1,57 @@
+---
+import { calc24MonthTco, formatEur, type ProviderPlan } from '../data/providers';
+
+export interface Props {
+  plans: ProviderPlan[];
+}
+
+const PX_PER_EURO = 3.5;
+
+const rows = Astro.props.plans
+  .map((plan) => {
+    const tco = calc24MonthTco(plan, false);
+    const regularMonths = 24 - plan.promoMonths;
+    const blocks = [
+      ...(plan.promoMonths > 0 ? [{ months: plan.promoMonths, price: plan.promoPriceEur, promo: true }] : []),
+      { months: regularMonths, price: plan.regularPriceEur, promo: false },
+    ];
+    return { plan, tco, blocks };
+  })
+  .sort((a, b) => a.tco.total24Months - b.tco.total24Months);
+---
+
+<figure class="timeline">
+  <div class="timeline-axis" aria-hidden="true">
+    <span>Monat 1</span><span>7</span><span>13</span><span>19</span>
+  </div>
+  <ol>
+    {rows.map(({ plan, tco, blocks }, index) => (
+      <li class:list={['timeline-row', { 'is-best': index === 0 }]}>
+        <div class="timeline-plan">
+          <strong>{plan.planName.replace(/ \((Flex|24M|frei buchbar)\)$/, '')}</strong>
+          <span>{plan.monthlyCancellable ? 'monatlich kündbar' : `${plan.minTermMonths} Monate Laufzeit`}</span>
+        </div>
+        <div class="timeline-track">
+          {blocks.map((block) => (
+            <span
+              class:list={['timeline-block', { 'is-promo': block.promo, 'is-free': block.price === 0 }]}
+              style={`--months:${block.months}; --height:${Math.round(block.price * PX_PER_EURO)}px`}
+            >
+              <span>{block.promo && <span class="timeline-months">{block.months} Mon. </span>}{formatEur(block.price)}</span>
+            </span>
+          ))}
+        </div>
+        <div class="timeline-sum">
+          <strong>{formatEur(tco.total24Months)}</strong>
+          <span>Ø {formatEur(tco.effectiveMonthly)} im Monat</span>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <figcaption>
+    Breite = Monate, Höhe = Monatspreis. Die Fläche entspricht dem, was Sie in zwei Jahren bezahlen.
+    <span class="timeline-key"><i class="is-best"></i> günstigster Tarif</span>
+    <span class="timeline-key"><i class="is-promo"></i> Aktionspreis</span>
+    <span class="timeline-key"><i></i> regulärer Preis</span>
+  </figcaption>
+</figure>

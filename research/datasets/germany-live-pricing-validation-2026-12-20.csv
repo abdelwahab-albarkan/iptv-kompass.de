@@ -1,0 +1,28 @@
+﻿category,provider_or_device,plan_or_model,price_eur,billing_or_term,verified_specs_and_caveats,verification_date,source_domains
+Provider,MagentaTV (Telekom),MagentaTV Flex,11.00/Monat,Monatlich kuendbar,"180-210+ Sender (190+ HD), 100h Cloud-DVR (90T OeR/RTL, 60T P7S1), 3 Streams, anbieterunabhaengig",2026-12-20,telekom.de; handyhase.de
+Provider,MagentaTV (Telekom),MagentaTV Smart,0.00 (1-6M) / 11.00 (7-24M),24 Monate (24M TCO: 198.00 EUR),Wie Flex + RTL+ Premium inklusive; effektiv 8.25 EUR/Monat ueber 24 Monate,2026-12-20,telekom.de; t-online.de; handyhase.de
+Provider,MagentaTV (Telekom),MagentaTV Smart+,0.00 (1-6M) / ~16.00 (7-24M),24 Monate (24M TCO: ~288.00 EUR),Wie Smart + 1 monatlich wechselbarer Dienst (Netflix/Disney+/HBO Max mit Werbung),2026-12-20,telekom.de; verivox.de
+Provider,waipu.tv,Comfort,7.49/Monat (24M-Aktion teils ab 4.99),Monatlich kuendbar,"250+ Sender (210+ HD), 2 Streams, 50h DVR; Mobil-Option +3.00 EUR/Monat",2026-12-20,freenet.de; internetanbieter.de
+Provider,waipu.tv,Perfect Plus,14.99/Monat (Jahrespaket ~12.99),Monatlich kuendbar (1M gratis Test),"300+ Sender (~300 HD, 70+ Pay-TV), 4 Streams, 150h DVR; Mobil-Option +3.00 EUR/Monat",2026-12-20,dslweb.de; computerbild.de
+Provider,waipu.tv,Tuerk-Paketi,9.99/Monat (mit Perfect Plus 24.99),Monatlich kuendbar,"~38 tuerkische Sender (30+ HD), 4 Streams, 100h Aufnahme, 100% legal lizenziert",2026-12-20,waipu.tv; dslweb.de; spiegel.de
+Provider,Zattoo,Free,0.00/Monat,Dauerhaft kostenlos,"230+ Sender (SD, ohne RTL/P7S1), Smart-TV max. 30h/Monat, Werbung",2026-12-20,zattoo.com; matthesv.de
+Provider,Zattoo,Smart HD,6.99/Monat (Jahr ~79.99),Monatlich kuendbar,"250+ Sender (720p HD), 1 Stream, RTL/P7S1 nur auf Smart-TV, keine Aufnahmen",2026-12-20,zattoo.com; matthesv.de
+Provider,Zattoo,Premium,9.99/Monat (Jahr ~99.99),Monatlich kuendbar,"2 Streams, alle Geraete inkl. Mobil/Web, keine Aufnahmen",2026-12-20,zattoo.com; computerbild.de
+Provider,Zattoo,Ultimate,13.99/Monat (Jahr ~149.99),Monatlich kuendbar,"4 Streams, ~63 Full-HD 1080p Sender, 100 Aufnahmeplaetze (+50 fuer 1.99 EUR/M), Replay",2026-12-20,zattoo.com; filme.de
+Provider,1&1 TV,1&1 TV / HD TV / HD TV plus,4.99 (mit 1&1 DSL) / 6.99 & 9.99 (frei),Flexibel / mit Anschluss,"170+ Sender (120+ HD), bis zu 4 Geraete (plus), optional TV-Box ~4.99 EUR/Monat",2026-12-20,1und1.de; dslweb.de; verivox.de
+Provider,o2 TV,Classic / Smart / Premium,4.99-6.99 / 8.99-9.99 / 14.99-24.99,24M oder Flex (o2-Vertrag noetig),"150+ HD-Sender, 100h-150h DVR, eigene Telefonica-Plattform, Smart inkl. EU/Mobil",2026-12-20,telefonica.de; stadt-bremerhaven.de
+Provider,Vodafone,GigaTV Net,9.99 (1-6M) / 14.99 (7-24M),12M (14.99) oder 24M (TCO: 329.76 EUR),"Inkl. GigaTV Home Box & Mobile App, anbieterunabhaengiges Internet",2026-12-20,vodafone.de; tariffuxx.de
+Provider,HD+ IP,HD+ IP Abo,6.99/Monat,Monatlich kuendbar,"100+ HD-Sender (Private + OeR), Restart/Mediatheken, keine Cloud-Aufnahme",2026-12-20,hd-plus.de; verivox.de
+Provider,Sky Stream,Sky TV / Entertainment Plus / Kombi,~10-15 / ab ~15 / 25-40,12-24 Monate (+ ~12.90 EUR Logistik),"Sky Stream Box, Free-TV HD + Pay-TV/Netflix/Sport, keine klassische DVR-Aufnahme",2026-12-20,computerbild.de; sky-angebote.info
+Provider,Joyn,Free / Joyn PLUS+,0.00 / 8.99 (Jahr 6.99),Monatlich kuendbar / Jahr,Free: 60+ Live-Sender mit Werbung; PLUS+: Pay-TV & Originals (ohne RTL-Gruppe),2026-12-20,joyn.de; chip.de; bild.de
+Provider,RTL+,Free / Basic / Premium / Max,0.00 / 5.99 / 9.99 / 12.99,Monatlich kuendbar,Live-TV (RTL-Gruppe) ab Premium (9.99 EUR/Monat),2026-12-20,computerbild.de; focus.de
+Regional ISP,Deutsche Glasfaser,waipu.tv Perfect Plus Partner,14.99/Monat,Zusatzoption Glasfaser,"270-300+ Sender, 300h Aufnahmespeicher, 4 Geraete",2026-12-20,deutsche-glasfaser.de
+Regional ISP,NetCologne,NetTV Basis + HD-Option,~9.99 Basis (+ ~6.99 HD),Regionaler NetCologne-Anschluss,"Zattoo-B2B-Plattform, ~80 Basis-Sender, lokale Netzbindung",2026-12-20,connect-living.de; netcologne.de
+Regional ISP,EWE,ZuhauseTV,9.99/Monat (+ ~49.99 Box),Monatlich kuendbar (EWE-Anschluss),"100+ Sender, 50h Aufnahme, Ocilion-Plattform",2026-12-20,ewe.de; connect-living.de
+Regional ISP,M-net,TVplus,Abhaengig vom M-net Tarif,Regionaler M-net-Anschluss,"120+ Sender, Replay, Cloud-Aufnahme, Ocilion-Plattform",2026-12-20,m-net.de; verivox.de
+Hardware,waipu.tv Stick (2. Gen.),4K Streaming Stick,ab ca. 85.00 EUR,Einmalig,Physische Zifferntasten (0-9): JA; Tastenbeleuchtung: JA; Android TV,2026-12-20,waipu.tv; idealo.de
+Hardware,MagentaTV One (2. Gen.),4K Streaming Box,ca. 138.00-199.00 EUR (UVP 199),Einmalig (oder Miete),Physische Zifferntasten (0-9): JA (Taste 5 fuehlbar); Sensor-Beleuchtung & Teletext: JA,2026-12-20,telekom.de; idealo.de; stadt-bremerhaven.de
+Hardware,HD+ IP TV-Stick,4K Android TV Stick,ca. 37.00-69.00 EUR,Einmalig (oft inkl. Gratismonate),Physische Zifferntasten (0-9): JA (10er-Tastatur); Android TV,2026-12-20,hd-plus.de; idealo.de; digitalfernsehen.de
+Hardware,Google TV Streamer (4K),4K Streaming Box,ca. 149.99-177.10 EUR,Einmalig,Physische Zifferntasten: NEIN; Ethernet-Port; Google TV,2026-12-20,mediamarkt.de; geizhals.de
+Hardware,Apple TV 4K,3. Gen. / 4. Gen.,ab ~153 (3. Gen) / ~346-349 (4. Gen),Einmalig,Physische Zifferntasten: NEIN; tvOS; sehr praezise 50-Hz-Bildratenanpassung,2026-12-20,idealo.de; macwelt.de
+Hardware,Amazon Fire TV Stick (2026 Vega OS),Fire TV Stick HD 2026 / 4K Select,Modellabhaengig,Einmalig,Linux-basiertes Vega OS: KEINE Android-APKs / kein klassisches Sideloading; keine Zifferntasten,2026-12-20,basic-tutorials.com; flatpanelshd.com; amazon.com

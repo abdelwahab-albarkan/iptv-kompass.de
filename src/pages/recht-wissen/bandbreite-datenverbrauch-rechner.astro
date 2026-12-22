@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageFigure from '../../components/PageFigure.astro';
+import QuickAnswer from '../../components/QuickAnswer.astro';
+import BandwidthCalculator from '../../components/BandwidthCalculator.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import { SITE } from '../../config/site';
+import { buildFaqSchema, buildWebAppSchema, GERMAN_IPTV_ENTITIES } from '../../utils/seo';
+
+const faqs = [
+  {
+    question: 'Wie viel Mbit/s braucht man wirklich für einen HD-Stream bei IPTV?',
+    answer:
+      'Für einen einzelnen HD-Stream (720p/1080p) benötigen deutsche Anbieter real etwa 5 bis 9 Mbit/s. Mit Sicherheitsreserve für WLAN-Schwankungen und paralleles Surfen sind ab 16–25 Mbit/s für einen TV, ab 50 Mbit/s für 2–3 gleichzeitige HD-Streams und ab 100 Mbit/s für Haushalte mit 4K-Streaming ideal.',
+  },
+  {
+    question: 'Wie viel Datenvolumen verbraucht IPTV pro Stunde unterwegs oder im Wohnmobil?',
+    answer:
+      'In HD-Qualität fallen je nach Anbieter etwa 2,2 GB/h (Joyn) bis 3,7 GB/h (Zattoo Full-HD) an; MagentaTV (~3,4 GB/h) und waipu.tv (~3,5 GB/h) liegen dazwischen. Wer im Wohnmobil oder über einen Mobilfunk-Tarif 3 Stunden täglich HD schaut, verbraucht rund 10 GB pro Tag (ca. 300 GB im Monat).',
+  },
+  {
+    question: 'Wie spare ich Datenvolumen beim Camping oder über 5G-Homespots?',
+    answer:
+      'Reduzieren Sie in den Einstellungen der TV-App die Stream-Qualität manuell auf „SD“ oder „Niedrig“ (ca. 1,0–1,4 GB/h statt 3,5 GB/h) — das spart über 60 % Datenvolumen und reicht auf kleineren Camping-TVs (24–32 Zoll) oder Tablets völlig aus.',
+  },
+];
+---
+
+<BaseLayout
+  title="IPTV Bandbreite & Datenverbrauch: Mbit/s- & GB-Rechner"
+  description="Wie viel Mbit/s und GB pro Stunde verbraucht IPTV? Interaktiver Rechner mit realen Werten für Zattoo, waipu.tv, MagentaTV & Joyn (SD/HD/4K)."
+  canonicalPath="/recht-wissen/bandbreite-datenverbrauch-rechner/"
+  ogImage="/images/brand/iptv-mobile-streaming-1536.webp"
+  breadcrumbs={[
+    { label: 'Startseite', href: '/' },
+    { label: 'Recht & Wissen', href: '/recht-wissen/' },
+    { label: 'Bandbreite & Datenverbrauch' },
+  ]}
+  articleType="TechArticle"
+  aboutEntities={[GERMAN_IPTV_ENTITIES.iptv, GERMAN_IPTV_ENTITIES.ott]}
+  schemaExtra={[
+    buildWebAppSchema(
+      'IPTV Bandbreiten- & Datenverbrauchs-Rechner (Mbit/s & GB/h)',
+      'Berechnet empfohlene Internetgeschwindigkeit (Mbit/s) und realen Datenverbrauch (GB/h, GB/Tag, GB/Monat) für deutsche IPTV-Anbieter.',
+      '/recht-wissen/bandbreite-datenverbrauch-rechner/'
+    ),
+    buildFaqSchema(faqs),
+  ]}
+>
+  <header class="page-header" slot="header">
+    <div class="page-header-text">
+      <h1>IPTV Bandbreite &amp; Datenverbrauch: Wie viel Mbit/s und GB pro Stunde?</h1>
+      <p class="lead">
+        Ob DSL 16, VDSL 50, Glasfaser oder begrenzter 5G-Camping-Tarif: Unser Rechner kalkuliert auf Basis realer
+        deutscher HD-Datenraten, welche Leitung Sie brauchen und wie viele Gigabyte im Monat anfallen.
+      </p>
+      <ul class="page-meta">
+        <li>Interaktives Tool</li>
+        <li>Stand: {SITE.lastVerifiedDe}</li>
+      </ul>
+    </div>
+    <PageFigure
+      src="/images/brand/iptv-mobile-streaming.png"
+      alt="Frau schaut im Zug auf dem Smartphone fern, draußen zieht das Rheintal vorbei"
+      caption="Die reale HD-Datenrate deutscher TV-Anbieter liegt zwischen ca. 5 und 9 Mbit/s (2,2 bis 3,7 GB pro Stunde)."
+      priority={true}
+    />
+  </header>
+
+  <QuickAnswer
+    summary="Ein deutscher HD-TV-Stream benötigt real ca. 5 bis 9 Mbit/s bzw. 2,2 bis 3,7 GB pro Stunde (Joyn ~2,2 GB/h, MagentaTV ~3,4 GB/h, waipu.tv ~3,5 GB/h, Zattoo Full-HD ~3,7 GB/h). Für 2–3 parallele Fernseher plus Homeoffice sind ab 50 Mbit/s optimal; für 4K-Streams (ca. 25 Mbit/s / 11,25 GB/h) empfehlen sich 100 Mbit/s."
+  />
+
+  <BandwidthCalculator />
+
+  <section class="content-section">
+    <h2>Reale HD-Richtwerte führender deutscher TV-Dienste im Vergleich</h2>
+    <div class="table-wrap" role="region" aria-label="Vergleichstabelle" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th>Anbieter</th>
+            <th>Typischer HD-Datenverbrauch / Stunde</th>
+            <th>Typische HD-Bitrate</th>
+            <th>Einordnung für Mobil &amp; Camping</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Zattoo (HD / Full-HD)</strong></td>
+            <td class="num">ca. 3,7 GB/h</td>
+            <td class="num">ca. 8,2 Mbit/s</td>
+            <td>Hohe Bildqualität &amp; zügiges Zapping, aber höchster HD-Datenbedarf</td>
+          </tr>
+          <tr>
+            <td><strong>waipu.tv (1080p50)</strong></td>
+            <td class="num">ca. 3,5 GB/h</td>
+            <td class="num">ca. 7,8 Mbit/s</td>
+            <td>Scharfes 1080p50-Bild; unterwegs Datenbegrenzung in App aktivieren</td>
+          </tr>
+          <tr>
+            <td><strong>Telekom MagentaTV</strong></td>
+            <td class="num">ca. 3,4 GB/h</td>
+            <td class="num">ca. 7,6 Mbit/s</td>
+            <td>Ausgewogenes Verhältnis aus Bildschärfe und Datenrate</td>
+          </tr>
+          <tr>
+            <td><strong>Joyn (HD)</strong></td>
+            <td class="num">ca. 2,2 GB/h</td>
+            <td class="num">ca. 5,0 Mbit/s</td>
+            <td>Sparsamster HD-Stream für schwache Leitungen &amp; mobiles Datenvolumen</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine-print">
+      Umrechnungsformel: <code>Datenverbrauch (GB/h) ≈ Bitrate (Mbit/s) × 0,45</code>. Tatsächliche Werte schwanken durch
+      Adaptive Bitrate (ABR), Sendertyp (schneller Sport vs. ruhige Talkshow) und Codec (H.264 vs. HEVC/AV1).
+    </p>
+    <p>
+      Weiterführend: <a href="/regional-nischen/">Camping, EU-Ausland &amp; Glasfaser-IPTV</a> ·
+      <a href="/probleme-hilfe/iptv-ruckelt-buffering/">Ruckeln trotz ausreichender Leitung beheben</a>
+    </p>
+  </section>
+
+  <RelatedLinks
+    items={[
+      { href: '/regional-nischen/', title: 'Glasfaser-IPTV, EU-Urlaub & Camping', description: 'EU-Portabilität und Datenverbrauch im Wohnmobil richtig planen.', tag: 'Mobil & FTTH' },
+      { href: '/probleme-hilfe/fritzbox-iptv-einstellungen/', title: 'FRITZ!Box für IPTV optimieren', description: '5-GHz-WLAN und Geräte-Priorisierung gegen Engpässe im Heimnetz.', tag: 'Router' },
+      { href: '/vergleich/iptv-anbieter/', title: 'IPTV-Anbieter im Vergleich', description: 'Alle legalen Tarife nach 24-Monats-Kosten vergleichen.', tag: 'Vergleich' },
+    ]}
+  />
+
+  <FaqSection items={faqs} />
+</BaseLayout>

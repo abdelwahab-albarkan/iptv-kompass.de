@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageFigure from '../../components/PageFigure.astro';
+import QuickAnswer from '../../components/QuickAnswer.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import { SITE } from '../../config/site';
+import { VERIFIED_PLANS, formatEur } from '../../data/providers';
+import { buildFaqSchema, buildItemListSchema, GERMAN_IPTV_ENTITIES } from '../../utils/seo';
+
+const flexPlans = VERIFIED_PLANS.filter((p) => p.monthlyCancellable);
+
+const faqs = [
+  {
+    question: 'Wie schnell kann ich ein monatlich kündbares IPTV-Abo beenden?',
+    answer:
+      'Monatlich kündbare Tarife (z. B. waipu.tv Flex, Zattoo Monatsabo, MagentaTV Flex, HD+ IP, 1&1 HD TV) lassen sich jeweils zum Ende des laufenden Abrechnungsmonats per Online-Kündigungsbutton (§ 312k BGB) beenden.',
+  },
+  {
+    question: 'Lohnt sich ein monatlich kündbarer Tarif oder ein 24-Monats-Vertrag?',
+    answer:
+      'Wer flexibel bleiben, Dienste nur saisonal nutzen (z. B. Wintermonate oder Urlaub) oder vorab testen möchte, fährt mit Flex-Tarifen besser. Wer dauerhaft 2 Jahre plant, spart bei MagentaTV Smart (198 € statt 264 € bei Flex) rund 66 € über 24 Monate.',
+  },
+  {
+    question: 'Bieten monatlich kündbare IPTV-Anbieter eine kostenlose Testphase?',
+    answer:
+      'Ja, viele OTT-Dienste wie waipu.tv (häufig 1 Monat kostenlos) und Zattoo (30 Tage Test bei kostenpflichtigen Paketen) erlauben einen unverbindlichen Testzeitraum für Neukunden. Kündigen Sie rechtzeitig vor Ablauf, falls Sie das Abo nicht fortführen möchten.',
+  },
+];
+---
+
+<BaseLayout
+  title="IPTV monatlich kündbar: Alle legalen Tarife ohne Laufzeit"
+  description="Alle monatlich kündbaren legalen IPTV-Anbieter in Deutschland (Stand: 12/2026): HD+ IP, Zattoo, waipu.tv, 1&1 TV, o2 TV & MagentaTV Flex im Check."
+  canonicalPath="/vergleich/iptv-monatlich-kuendbar/"
+  ogImage="/images/brand/iptv-tablet-streaming-1536.webp"
+  breadcrumbs={[
+    { label: 'Startseite', href: '/' },
+    { label: 'Vergleich', href: '/vergleich/' },
+    { label: 'IPTV monatlich kündbar' },
+  ]}
+  aboutEntities={[GERMAN_IPTV_ENTITIES.iptv, GERMAN_IPTV_ENTITIES.ott, GERMAN_IPTV_ENTITIES.waipu, GERMAN_IPTV_ENTITIES.zattoo, GERMAN_IPTV_ENTITIES.telekom]}
+  schemaExtra={[
+    buildItemListSchema(
+      'Monatlich kündbare legale IPTV-Tarife in Deutschland',
+      flexPlans.map((p) => ({ name: `${p.provider} – ${p.planName}`, url: p.officialUrl, description: `${formatEur(p.regularPriceEur)}/Monat · ${p.channelsSummary}` }))
+    ),
+    buildFaqSchema(faqs),
+  ]}
+>
+  <header class="page-header" slot="header">
+    <div class="page-header-text">
+      <h1>IPTV monatlich kündbar: Alle flexiblen IPTV-Anbieter ohne Laufzeit</h1>
+      <p class="lead">
+        Sie möchten Fernsehen über das Internet nutzen, ohne sich zwei Jahre an einen Kabel- oder Telekom-Vertrag zu binden?
+        Diese Übersicht listet alle geprüften legalen Flex-Tarife mit Kündigungsfrist von maximal einem Monat.
+      </p>
+      <ul class="page-meta">
+        <li>Keine 24-Monats-Bindung</li>
+        <li>Stand: {SITE.lastVerifiedDe}</li>
+      </ul>
+    </div>
+    <PageFigure
+      src="/images/brand/iptv-tablet-streaming.png"
+      alt="Tablet mit Streaming-App und Kopfhörer auf einem Schreibtisch, im Hintergrund der Kölner Dom"
+      caption="Flexibles Internet-TV ohne 24-Monats-Bindung lässt sich direkt per App monatlich buchen und kündigen."
+      priority={true}
+    />
+  </header>
+
+  <QuickAnswer
+    summary="Legale monatlich kündbare IPTV-Tarife ohne 24-Monats-Bindung starten bei 6,99 €/Monat (HD+ IP, Zattoo Smart HD, 1&1 HD TV Flex). Für mehr Streams und Aufnahmen stehen waipu.tv Comfort (7,49 €), Zattoo Premium (9,99 €), 1&1 HD TV plus (9,99 €), MagentaTV Flex (11,00 €), Zattoo Ultimate (13,99 €) und waipu.tv Perfect Plus (14,99 €) zur Wahl."
+  />
+
+  <section class="content-section">
+    <h2>Geprüfte monatlich kündbare IPTV-Tarife (Stand: {SITE.lastVerifiedDe})</h2>
+    <div class="table-wrap" role="region" aria-label="Vergleichstabelle" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th>Anbieter &amp; Flex-Tarif</th>
+            <th>Monatspreis</th>
+            <th>Sender</th>
+            <th>Streams</th>
+            <th>Cloud-Aufnahme</th>
+            <th>Mobil / EU</th>
+            <th>Besonderheit</th>
+          </tr>
+        </thead>
+        <tbody>
+          {flexPlans.map((p) => (
+            <tr>
+              <td>
+                <strong>{p.provider}</strong><br />
+                <span>{p.planName}</span>
+              </td>
+              <td class="num">{formatEur(p.regularPriceEur)}</td>
+              <td>{p.channelsSummary}</td>
+              <td class="num">{p.parallelStreams}</td>
+              <td>{p.hasCloudDvr ? p.dvrSummary : 'Nein'}</td>
+              <td>{p.mobileIncluded ? 'Inklusive' : p.mobileAddonEur > 0 ? `+${formatEur(p.mobileAddonEur)} Option` : 'Nur Smart-TV (Private)'}</td>
+              <td>{p.caveatShort}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Für einen exakten Vergleich zwischen Flex-Tarifen und rabattierten 24-Monats-Verträgen nutzen Sie unseren
+      <a href="/vergleich/iptv-anbieter/#tco-rechner">interaktiven 24-Monats-Kostenrechner</a>.
+    </p>
+  </section>
+
+  <section class="content-section prose">
+    <h2>Wann sich Flex statt 24 Monate besonders auszahlt</h2>
+    <ul>
+      <li><strong>Direkt nach dem Kabel-Ausstieg:</strong> Testen Sie erst 1–2 Monate, wie gut WLAN und App auf Ihrem Fernseher laufen, bevor Sie sich langfristig binden.</li>
+      <li><strong>Camping, Zweitwohnung &amp; Saisonnutzung:</strong> Buchen Sie Zattoo Premium oder HD+ IP nur für die Reisemonate und kündigen Sie danach per Klick.</li>
+      <li><strong>Warten auf DVB-I (2026/2027):</strong> Wenn Sie 2027 einen neuen Fernseher mit <a href="/recht-wissen/dvb-i-deutschland/">DVB-I-Unterstützung</a> planen, bleiben Sie ohne lange Vertragsbindung maximal beweglich.</li>
+    </ul>
+  </section>
+
+  <RelatedLinks
+    items={[
+      { href: '/vergleich/iptv-anbieter/', title: '24-Monats-Gesamtkostenrechner', description: 'Monatlich kündbare Tarife direkt gegen rabattierte 24M-Verträge rechnen.', tag: 'Rechner' },
+      { href: '/vergleich/waipu-vs-zattoo/', title: 'waipu.tv vs. Zattoo', description: 'Die zwei flexibelsten OTT-Anbieter im direkten Praxisvergleich.', tag: 'Duell' },
+      { href: '/kabel-alternativen/nebenkostenprivileg-wechsel/', title: 'Kabel-TV kündigen', description: 'Rechtssicher vom Kabelvertrag zu einem flexiblen Flex-Tarif wechseln.', tag: 'Kabel-Exit' },
+    ]}
+  />
+
+  <FaqSection items={faqs} />
+</BaseLayout>

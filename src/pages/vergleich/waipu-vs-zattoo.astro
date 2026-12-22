@@ -1,0 +1,169 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageFigure from '../../components/PageFigure.astro';
+import QuickAnswer from '../../components/QuickAnswer.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import { SITE } from '../../config/site';
+import { buildFaqSchema, GERMAN_IPTV_ENTITIES } from '../../utils/seo';
+
+const faqs = [
+  {
+    question: 'Was ist günstiger: waipu.tv oder Zattoo?',
+    answer:
+      'Im günstigen Einstieg liegt Zattoo Smart HD (6,99 €/Monat) minimal unter waipu.tv Comfort (7,49 €/Monat), sperrt jedoch Privatsender auf Mobilgeräten/Web und bietet nur 1 Stream sowie keine Aufnahmen. Im großen Paket kostet Zattoo Ultimate 13,99 €/Monat (inkl. Mobil/EU), während waipu.tv Perfect Plus bei 14,99 €/Monat liegt — mit Mobil-Option sogar bei 17,99 €/Monat.',
+  },
+  {
+    question: 'Welcher Dienst hat mehr Sender und Pay-TV?',
+    answer:
+      'waipu.tv Perfect Plus bietet mit über 300 Sendern (inkl. rund 70 Pay-TV-Programmen) das deutlich größere Gesamtangebot als Zattoo Ultimate (ca. 250+ Sender, Pay-TV-Pakete kosten bei Zattoo extra: Plus Entertainment ca. 9,90 €/M, Plus Sport ca. 5,90 €/M).',
+  },
+  {
+    question: 'Wie funktionieren waipu.tv und Zattoo im EU-Urlaub?',
+    answer:
+      'Bei Zattoo Premium und Ultimate ist die EU-Nutzung (bis 90 Tage vorübergehender Aufenthalt) im regulären Tarif enthalten. Bei waipu.tv erfordert das uneingeschränkte mobile Streaming privater Sender unterwegs und im EU-Ausland die kostenpflichtige Mobil-Option (+3,00 €/Monat).',
+  },
+  {
+    question: 'Welcher Anbieter hat die bessere Bildqualität und geringere Latenz?',
+    answer:
+      'Beide bieten Full-HD (1080p) — waipu.tv bei Perfect Plus flächendeckend in 1080p50 (~3,5 GB/h), Zattoo Ultimate auf ca. 63 Hauptsendern (~3,7 GB/h). Zattoo punktet mit sehr kurzen Umschaltzeiten und oft etwas geringerer Live-Verzögerung (~10–20 s je Gerät).',
+  },
+];
+---
+
+<BaseLayout
+  title="waipu.tv vs. Zattoo: Preise, HD-Sender, Latenz & EU-Urlaub"
+  description="waipu.tv oder Zattoo? Direkter Vergleich nach 24-Monats-Kosten (inkl. +3 € Mobil-Option), Full-HD 1080p50, Cloud-Aufnahme, Pay-TV & EU-Ausland."
+  canonicalPath="/vergleich/waipu-vs-zattoo/"
+  ogImage="/images/brand/iptv-4k-uhd-1536.webp"
+  breadcrumbs={[
+    { label: 'Startseite', href: '/' },
+    { label: 'Vergleich', href: '/vergleich/' },
+    { label: 'waipu.tv vs. Zattoo' },
+  ]}
+  aboutEntities={[GERMAN_IPTV_ENTITIES.waipu, GERMAN_IPTV_ENTITIES.zattoo, GERMAN_IPTV_ENTITIES.ott]}
+  schemaExtra={[buildFaqSchema(faqs)]}
+>
+  <header class="page-header" slot="header">
+    <div class="page-header-text">
+      <h1>waipu.tv vs. Zattoo: Der große IPTV-Vergleich für Deutschland</h1>
+      <p class="lead">
+        Zwei der etabliertesten reinen OTT-Dienste Deutschlands im direkten Check — inklusive der oft übersehenen
+        waipu.tv Mobil-Option (+3,00 €/Monat), Zattoo-Gerätesperren und realer Cloud-Aufnahmegrenzen.
+      </p>
+      <ul class="page-meta">
+        <li>Direktvergleich</li>
+        <li>Stand: {SITE.lastVerifiedDe}</li>
+      </ul>
+    </div>
+    <PageFigure
+      src="/images/brand/iptv-4k-uhd.png"
+      alt="Großer 4K-Fernseher mit Berglandschaft in einem abendlich beleuchteten Wohnzimmer"
+      caption="waipu.tv und Zattoo zählen zu den bekanntesten anbieterunabhängigen Live-TV-Diensten auf dem deutschen Markt."
+      priority={true}
+    />
+  </header>
+
+  <QuickAnswer
+    summary="waipu.tv punktet bei Sendervielfalt (300+ Sender inkl. ~70 Pay-TV bei Perfect Plus für 14,99 €/M), 150h Cloud-Speicher und eigenem Zifferntasten-Stick — verlangt aber +3,00 €/Monat extra für unbeschränktes mobiles/EU-Streaming privater Sender. Zattoo ist im EU-Urlaub und mobil günstiger (Premium 9,99 € / Ultimate 13,99 € inkl. EU bis 90 Tage), bietet Cloud-Aufnahmen aber erst ab Ultimate."
+  />
+
+  <section class="content-section">
+    <h2>Entscheidung in 30 Sekunden</h2>
+    <div class="grid-2">
+      <div class="callout callout-legal">
+        <strong class="callout-title">waipu.tv passt besser, wenn Sie …</strong>
+        <ul>
+          <li>über 300 Sender inkl. ~70 Pay-TV-Kanälen ohne Extra-Pakete suchen,</li>
+          <li>auch schon im günstigen Tarif (Comfort) 50h Cloud-Aufnahme wünschen,</li>
+          <li>eine eigene Fernbedienung mit echten Zifferntasten (waipu.tv Stick 2. Gen.) bevorzugen,</li>
+          <li>oder das offizielle <a href="/vergleich/tuerkische-sender-legal/">waipu.tv Türk-Paketi</a> nutzen möchten.</li>
+        </ul>
+      </div>
+      <div class="callout">
+        <strong class="callout-title">Zattoo passt besser, wenn Sie …</strong>
+        <ul>
+          <li>häufig mobil oder im EU-Ausland streamen — ohne +3,00 €/Monat Aufpreis,</li>
+          <li>einen dauerhaft kostenlosen Einstieg (Zattoo Free, SD ohne Private) suchen,</li>
+          <li>sehr schnelle Umschaltzeiten und etwas geringere Live-Latenz schätzen,</li>
+          <li>oder über Jahresabos (z. B. Premium ~99,99 €/Jahr) gezielt sparen möchten.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>Direktvergleich aller Fakten (Stand: {SITE.lastVerifiedDe})</h2>
+    <div class="table-wrap" role="region" aria-label="Vergleichstabelle" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th>Kriterium</th>
+            <th>waipu.tv (Comfort / Perfect Plus)</th>
+            <th>Zattoo (Smart HD / Premium / Ultimate)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Monatspreis (Flex)</strong></td>
+            <td class="num">7,49 € / 14,99 € (Jahrespaket teils ~12,99 €)</td>
+            <td class="num">6,99 € / 9,99 € / 13,99 € (Free: 0,00 €)</td>
+          </tr>
+          <tr>
+            <td><strong>24M-Gesamt (Top-Tarif, ohne Mobil)</strong></td>
+            <td class="num">359,76 € (Flex)</td>
+            <td class="num">335,76 € (Flex) / ~299,98 € (2× Jahresabo)</td>
+          </tr>
+          <tr>
+            <td><strong>24M-Gesamt (Top-Tarif, mit Mobil/EU)</strong></td>
+            <td class="num">431,76 € (inkl. +3,00 €/M Mobil-Option)</td>
+            <td class="num">335,76 € (Mobil &amp; EU bis 90 Tage inklusive)</td>
+          </tr>
+          <tr>
+            <td><strong>Senderanzahl</strong></td>
+            <td>250+ (Comfort) / 300+ inkl. ~70 Pay-TV (Perfect Plus)</td>
+            <td>250+ Sender; Pay-TV nur als Add-on (+5,90 € / +9,90 €)</td>
+          </tr>
+          <tr>
+            <td><strong>Auflösung &amp; Datenverbrauch</strong></td>
+            <td>1080p50 (HD/Full-HD), ca. 3,5 GB/h</td>
+            <td>720p (Smart HD/Premium) · 1080p (~63 Sender, Ultimate), ca. 3,7 GB/h</td>
+          </tr>
+          <tr>
+            <td><strong>Parallele Streams</strong></td>
+            <td>2 (Comfort) / 4 (Perfect Plus)</td>
+            <td>1 (Smart HD) / 2 (Premium) / 4 (Ultimate)</td>
+          </tr>
+          <tr>
+            <td><strong>Cloud-Aufnahmen</strong></td>
+            <td>50h (Comfort) / 150h (Perfect Plus) — dauerhaft bei aktivem Abo</td>
+            <td>Smart HD &amp; Premium: <strong>keine</strong> · Ultimate: 100 Plätze (bis zu 2 Jahre in DE; +50 für 1,99 €/M)</td>
+          </tr>
+          <tr>
+            <td><strong>Eigene Hardware mit Zifferntasten</strong></td>
+            <td class="yes-tag">Ja (waipu.tv Stick 2. Gen. ab ca. 85 €)</td>
+            <td class="no-tag">Nein (nutzt Smart-TVs &amp; freie Sticks)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Weitere Vergleiche: <a href="/vergleich/waipu-vs-magentatv/">waipu.tv vs. MagentaTV</a> ·
+      <a href="/vergleich/iptv-aufnehmen-cloud-speicher/">Cloud-DVR-Vergleich</a> ·
+      <a href="/recht-wissen/bandbreite-datenverbrauch-rechner/">Datenverbrauchs-Rechner</a><br />
+      Offizielle Tarifseiten:
+      <a href="https://www.waipu.tv/" target="_blank" rel="noopener noreferrer">waipu.tv</a> ·
+      <a href="https://zattoo.com/de/angebote" target="_blank" rel="noopener noreferrer">Zattoo Deutschland</a>
+    </p>
+  </section>
+
+  <RelatedLinks
+    items={[
+      { href: '/vergleich/waipu-vs-magentatv/', title: 'waipu.tv vs. MagentaTV', description: 'Wie schlägt sich waipu.tv gegen Telekom MagentaTV mit RTL+?', tag: 'Direktvergleich' },
+      { href: '/vergleich/iptv-aufnehmen-cloud-speicher/', title: 'Cloud-Aufnahme im Vergleich', description: '150h Dauer-Speicher vs. 100 Aufnahmeplätze (bis 2 Jahre) & 90-Tage-Frist.', tag: 'Cloud-DVR' },
+      { href: '/vergleich/iptv-anbieter/', title: '24-Monats-Kostenrechner', description: 'Alle 12 Tarife inkl. Mobil-Option und Jahresabos berechnen.', tag: 'Rechner' },
+    ]}
+  />
+
+  <FaqSection items={faqs} />
+</BaseLayout>

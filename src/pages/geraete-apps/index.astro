@@ -1,0 +1,151 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageFigure from '../../components/PageFigure.astro';
+import DeviceAndPlayerShowcase from '../../components/DeviceAndPlayerShowcase.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import { SITE } from '../../config/site';
+import { VERIFIED_HARDWARE } from '../../data/providers';
+import { buildFaqSchema, buildItemListSchema, GERMAN_IPTV_ENTITIES } from '../../utils/seo';
+
+const faqs = [
+  {
+    question: 'Brauche ich für IPTV zwingend einen Streaming-Stick oder eine TV-Box?',
+    answer:
+      'Nicht auf neueren Smart-TVs (Samsung Tizen, LG webOS, Android/Google TV) — dort laufen die offiziellen Apps von MagentaTV, waipu.tv, Zattoo, Joyn und ARD/ZDF direkt. Ein externer Stick lohnt sich jedoch für ältere HDMI-Fernseher, bei ruckelnden internen TV-Apps (60-Hz-Zwang) oder wenn Sie physische Zifferntasten (0–9) wünschen.',
+  },
+  {
+    question: 'Welche Streaming-Box ist am besten, wenn ich einen LAN-Anschluss will?',
+    answer:
+      'Direkte Ethernet-Buchsen ohne Adapter bieten u. a. die MagentaTV One (2. Generation, inkl. Zifferntasten), der Google TV Streamer (4K) sowie die Ethernet-Varianten von Apple TV 4K.',
+  },
+  {
+    question: 'Warum sollte man bei günstigen 2026er Fire TV Sticks genau hinsehen?',
+    answer:
+      'Neuere 2026er Fire-TV-Modelle (wie Fire TV Stick HD 2026 / 4K Select) laufen mit Linux-basiertem Vega OS statt Android (Fire OS). Dadurch funktionieren klassische Android-APKs/Downloader nicht mehr, und die App-Verfügbarkeit sollte vor dem Kauf im Detail geprüft werden.',
+  },
+];
+---
+
+<BaseLayout
+  title="IPTV Geräte & Apps: TV-Sticks, Boxen & Smart-TV-Ratgeber"
+  description="Geprüfte Streaming-Hardware für legales IPTV in Deutschland: Zifferntasten-Check, 2026 Fire TV Vega OS, Senioren-Boxen & Alt-TV-Upgrades."
+  canonicalPath="/geraete-apps/"
+  ogImage="/images/brand/iptv-devices-guide-1536.webp"
+  breadcrumbs={[{ label: 'Startseite', href: '/' }, { label: 'Geräte & Apps' }]}
+  articleType="CollectionPage"
+  aboutEntities={[GERMAN_IPTV_ENTITIES.hdmi, GERMAN_IPTV_ENTITIES.firetv, GERMAN_IPTV_ENTITIES.appletv]}
+  schemaExtra={[
+    buildItemListSchema(
+      'Geprüfte Streaming-Geräte für legales IPTV in Deutschland',
+      VERIFIED_HARDWARE.map((hw) => ({ name: hw.name, description: `${hw.os} · ${hw.priceRangeEur} · ${hw.bestFor}` }))
+    ),
+    buildFaqSchema(faqs),
+  ]}
+>
+  <header class="page-header" slot="header">
+    <div class="page-header-text">
+      <h1>IPTV Geräte &amp; Apps im Vergleich: Smart-TV, Stick, Box &amp; Smartphone</h1>
+      <p class="lead">
+        Nicht jeder Streaming-Stick eignet sich gleich gut für deutsches Live-TV: Wer klassische 0–9 Zifferntasten,
+        stabiles 50-Hz-Bild oder Android-App-Freiheit erwartet, sollte vor dem Kauf genau auf Betriebssystem und Fernbedienung achten.
+      </p>
+      <ul class="page-meta">
+        <li>Hardware-Stand: {SITE.lastVerifiedDe}</li>
+      </ul>
+    </div>
+    <PageFigure
+      src="/images/brand/iptv-devices-guide.png"
+      alt="Smart-TV, TV-Stick mit Fernbedienung, Smartphone und Tablet in einem hellen Wohnzimmer"
+      caption="Legales Internet-TV funktioniert geräteübergreifend auf Smart-TVs, HDMI-Sticks, Smartphones, Tablets und Computern."
+      priority={true}
+    />
+  </header>
+
+  <section class="content-section">
+    <h2>Geprüfter Hardware-Vergleich für deutsches Internet-TV (Stand: {SITE.lastVerifiedDe})</h2>
+    <div class="table-wrap" role="region" aria-label="Vergleichstabelle" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th>Gerät</th>
+            <th>System</th>
+            <th>Preisrahmen (DE)</th>
+            <th>Zifferntasten (0–9)</th>
+            <th>LAN-Port</th>
+            <th>Ideal für</th>
+          </tr>
+        </thead>
+        <tbody>
+          {VERIFIED_HARDWARE.map((hw) => (
+            <tr>
+              <td><strong>{hw.name}</strong></td>
+              <td>{hw.os}</td>
+              <td class="num">{hw.priceRangeEur}</td>
+              <td class={hw.hasNumberKeys ? 'yes-tag' : 'no-tag'}>
+                {hw.hasNumberKeys ? 'Ja (0–9)' : 'Nein'}
+              </td>
+              <td>{hw.ethernetPort ? 'Ja' : 'Nur WLAN (Adapter opt.)'}</td>
+              <td>{hw.bestFor}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <div class="callout callout-danger">
+      <strong class="callout-title">Warnung vor unzertifizierten No-Name-Android-Boxen</strong>
+      <p>
+        Billige No-Name-Boxen aus Online-Marktplätzen verzichten oft auf offizielle Widevine-L1-Zertifizierung (wodurch
+        HD-Streams legaler Apps blockiert werden) und fallen immer wieder durch vorinstallierte Schadsoftware auf.
+        Setzen Sie ausschließlich auf zertifizierte Marken-Hardware.
+      </p>
+    </div>
+  </section>
+
+  <section class="content-section prose">
+    <h2>Smart-TV-Betriebssysteme im Kurzcheck: Wann lohnt ein externer Stick?</h2>
+    <ul>
+      <li><strong>Samsung Tizen &amp; LG webOS (ab Baujahr ~2020):</strong> Alle großen legalen Apps (MagentaTV, waipu.tv, Zattoo, Joyn, RTL+, ARD/ZDF) sind direkt im TV-Store verfügbar. Bei älteren Modellen oder 60-Hz-App-Rucklern lohnt ein externer HDMI-Stick.</li>
+      <li><strong>Android TV / Google TV (Sony, Philips, TCL u. a.):</strong> Sehr breite App-Auswahl im Google Play Store, gute 50-Hz-Steuerung ab Android TV 12+.</li>
+      <li><strong>Hisense VIDAA OS &amp; ältere Panasonic/Grundig-Geräte:</strong> Einige deutsche TV-Apps fehlen oder werden verspätet gepflegt — hier sorgt ein externer Stick für deutlich mehr Auswahl und Updatesicherheit.</li>
+    </ul>
+  </section>
+
+  <DeviceAndPlayerShowcase />
+
+  <section class="content-section">
+    <h2>Spezial-Ratgeber im Bereich Geräte &amp; Apps</h2>
+    <div class="grid-3">
+      <article class="card">
+        <h3>Fire TV Stick 2026 &amp; Vega OS</h3>
+        <p>
+          Welche Fire-TV-Sticks jetzt mit Linux-basiertem Vega OS laufen, warum Android-APKs/Downloader nicht mehr
+          funktionieren und welche Geräte noch offen bleiben.
+        </p>
+        <span class="badge">Wichtig 2026</span>
+        <a href="/geraete-apps/fire-tv-stick-vega-os-iptv/" class="card-link">Zum Vega-OS-Check</a>
+      </article>
+
+      <article class="card">
+        <h3>IPTV für Senioren</h3>
+        <p>
+          Der Praxis-Leitfaden für Angehörige: waipu.tv Stick (2. Gen.), MagentaTV One (2. Gen.) und HD+ IP Stick mit
+          echten Zahlentasten, Teletext und HDMI-CEC.
+        </p>
+        <span class="badge">Geprüfte Zifferntasten</span>
+        <a href="/geraete-apps/iptv-fuer-senioren/" class="card-link">Zum Senioren-Ratgeber</a>
+      </article>
+
+      <article class="card">
+        <h3>Alten Fernseher fit für Internet-TV machen</h3>
+        <p>
+          So bringen Sie ARD, ZDF, RTL &amp; ProSieben ohne neuen Fernseher per HDMI-Stick auf ein älteres Gerät —
+          inklusive Ein-Fernbedienungs-Steuerung (HDMI-CEC).
+        </p>
+        <span class="badge">Nachrüsten ab ~37 €</span>
+        <a href="/geraete-apps/alter-fernseher-internet/" class="card-link">Zur Alt-TV-Anleitung</a>
+      </article>
+    </div>
+  </section>
+
+  <FaqSection items={faqs} />
+</BaseLayout>

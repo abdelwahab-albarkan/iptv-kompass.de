@@ -1,0 +1,102 @@
+---
+import Icon from './Icon.astro';
+---
+
+<section class="content-section" id="kuendigungsvorlage">
+  <h2>Kostenlose Kündigungsvorlage für Kabel-TV-Einzelverträge</h2>
+  <p>
+    Erstellen Sie ein rechtssicheres Kündigungsschreiben in Textform (§ 126b BGB) für Ihren bestehenden Kabel-TV-Einzelvertrag
+    (z. B. Vodafone TV Connect / PŸUR / regionaler Netzbetreiber).
+    <strong>Datenschutz-Garantie:</strong> Ihre Eingaben werden ausschließlich lokal in Ihrem Browser zusammengesetzt und niemals an einen Server übertragen.
+  </p>
+
+  <div class="tool-panel">
+    <div class="controls-grid controls-grid-2">
+      <div class="control-group">
+        <label for="cn-provider">Kabelanbieter</label>
+        <select id="cn-provider">
+          <option value="Vodafone Deutschland GmbH">Vodafone Deutschland GmbH</option>
+          <option value="Tele Columbus AG (PŸUR)">Tele Columbus AG (PŸUR)</option>
+          <option value="NetCologne Gesellschaft für Telekommunikation mbH">NetCologne</option>
+          <option value="Anderer Kabelnetzbetreiber">[Name Ihres Kabelanbieters]</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="cn-customer">Ihr Vor- und Nachname</label>
+        <input id="cn-customer" name="name" type="text" autocomplete="name" placeholder="Max Mustermann" />
+      </div>
+      <div class="control-group">
+        <label for="cn-address">Ihre Anschrift (Straße, PLZ, Ort)</label>
+        <input id="cn-address" name="address" type="text" autocomplete="street-address" placeholder="Musterstraße 12, 10115 Berlin" />
+      </div>
+      <div class="control-group">
+        <label for="cn-number">Kunden- / Vertragsnummer</label>
+        <input id="cn-number" name="contract" type="text" autocomplete="off" spellcheck="false" placeholder="z. B. 123456789" />
+      </div>
+    </div>
+
+    <div class="letter-preview" id="cn-preview"></div>
+
+    <div class="btn-row">
+      <button type="button" class="btn btn-primary" id="cn-copy-btn"><Icon name="copy-bold" />Text in Zwischenablage kopieren</button>
+      <span id="cn-copy-status" role="status" class="tool-status"></span>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const prov = document.getElementById('cn-provider');
+    const name = document.getElementById('cn-customer');
+    const addr = document.getElementById('cn-address');
+    const num = document.getElementById('cn-number');
+    const preview = document.getElementById('cn-preview');
+    const copyBtn = document.getElementById('cn-copy-btn');
+    const status = document.getElementById('cn-copy-status');
+
+    if (!prov || !preview) return;
+
+    function buildLetter() {
+      const today = new Date().toLocaleDateString('de-DE');
+      const p = prov.value;
+      const n = name.value.trim() || '[Ihr Vor- und Nachname]';
+      const a = addr.value.trim() || '[Ihre Straße, PLZ Ort]';
+      const k = num.value.trim() || '[Ihre Kunden- / Vertragsnummer]';
+
+      preview.textContent = `${n}
+${a}
+
+An: ${p}
+Datum: ${today}
+
+Betreff: Ordentliche Kündigung meines Kabel-TV-Vertrags — Kunden-/Vertragsnummer: ${k}
+
+Sehr geehrte Damen und Herren,
+
+hiermit kündige ich meinen bestehenden Kabel-TV-Vertrag (Vertrags-/Kundennummer: ${k}) fristgerecht zum nächstmöglichen Zeitpunkt.
+
+Sollte ein SEPA-Lastschriftmandat ausschließlich für diesen TV-Vertrag erteilt worden sein, widerrufe ich dieses mit Wirkung zum Vertragsende. Ein eventuell bestehender separater Internet- oder Telefonvertrag bleibt von dieser Kündigung ausdrücklich unberührt.
+
+Bitte senden Sie mir eine schriftliche Kündigungsbestätigung unter Angabe des genauen Beendigungsdatums in Textform (per E-Mail oder Post) zu.
+
+Mit freundlichen Grüßen
+
+${n}`;
+    }
+
+    [prov, name, addr, num].forEach((el) => el.addEventListener('input', buildLetter));
+    prov.addEventListener('change', buildLetter);
+    buildLetter();
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(preview.textContent || '');
+          status.textContent = 'Vorlage kopiert — Sie können sie nun direkt per E-Mail oder über den Kündigungsbutton Ihres Anbieters absenden.';
+        } catch {
+          status.textContent = 'Bitte markieren und kopieren Sie den Text manuell (Strg+C).';
+        }
+      });
+    }
+  })();
+</script>

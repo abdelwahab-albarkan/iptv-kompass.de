@@ -1,0 +1,89 @@
+---
+---
+
+<section class="content-section" id="geraete-einstellung">
+  <h2>50 Hz an Ihrem Gerät einstellen</h2>
+  <p>
+    Wählen Sie Ihr Streaming-Gerät oder Smart-TV-System aus, um den exakten Menüpfad gegen Laufschrift- und Sport-Ruckler (50 fps auf 60 Hz) anzuzeigen.
+  </p>
+
+  <div class="tool-panel">
+    <div class="control-group">
+      <label for="hz-device">Ihr Streaming-Gerät / Fernseher</label>
+      <select id="hz-device">
+        <option value="appletv">Apple TV 4K (tvOS)</option>
+        <option value="firetv">Amazon Fire TV Stick (Fire OS &amp; Vega OS)</option>
+        <option value="androidtv">Android TV / Google TV / waipu.tv Stick / MagentaTV One</option>
+        <option value="lgwebos">LG Smart TV (webOS)</option>
+        <option value="samsung">Samsung Smart TV (Tizen)</option>
+      </select>
+    </div>
+
+    <div id="hz-output" class="callout callout-legal" aria-live="polite">
+      <strong class="callout-title">Apple TV 4K (tvOS) — Empfohlene 50-Hz-Einstellung</strong>
+      <ol>
+        <li>Öffnen Sie <strong>Einstellungen → Video und Audio → Format</strong> und wählen Sie <strong>4K SDR 50 Hz</strong> (oder 1080p SDR 50 Hz).</li>
+        <li>Aktivieren Sie unter <strong>An Inhalt anpassen</strong> die Option <strong>An Bildrate anpassen: Ein</strong> (und Dynamikbereich anpassen: Ein).</li>
+        <li>Ergebnis: Deutsches Live-TV läuft nativ mit 50 Hz ohne Pulldown-Ruckler; Filme/Serien (24p) schalten automatisch um.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const GUIDES = {
+      appletv: {
+        title: 'Apple TV 4K (tvOS) — Empfohlene 50-Hz-Einstellung',
+        steps: [
+          'Öffnen Sie <strong>Einstellungen → Video und Audio → Format</strong> und wählen Sie <strong>4K SDR 50 Hz</strong> (oder 1080p SDR 50 Hz).',
+          'Aktivieren Sie unter <strong>An Inhalt anpassen</strong> die Option <strong>An Bildrate anpassen: Ein</strong> (und Dynamikbereich anpassen: Ein).',
+          'Ergebnis: Deutsches Live-TV läuft nativ mit 50 Hz ohne Pulldown-Ruckler; Filme/Serien (24p) schalten automatisch um.'
+        ]
+      },
+      firetv: {
+        title: 'Amazon Fire TV Stick — 50 Hz erzwingen',
+        steps: [
+          'Gehen Sie auf <strong>Einstellungen → Töne und Bildschirm → Bildschirm → Videoauflösung</strong>.',
+          'Stellen Sie statt „Automatisch“ gezielt <strong>2160p 50 Hz</strong> oder <strong>1080p 50 Hz</strong> ein.',
+          'Aktivieren Sie zusätzlich <strong>Original-Bildrate anpassen: Ein</strong>. Hinweis: Auf 2026er Vega-OS-Modellen zudem prüfen, ob die TV-App (z. B. MagentaTV) das aktuelle Update installiert hat.'
+        ]
+      },
+      androidtv: {
+        title: 'Android TV / Google TV / waipu.tv Stick / MagentaTV One',
+        steps: [
+          'Öffnen Sie <strong>Einstellungen → Display &amp; Ton → Auflösung</strong>.',
+          'Deaktivieren Sie „Automatisch an beste Auflösung anpassen“ und wählen Sie fest <strong>4K 50 Hz</strong> bzw. <strong>1080p 50 Hz</strong>.',
+          'Ab Android TV 12+: Unter <strong>An Bildrate des Inhalts anpassen</strong> die Option „Immer“ oder „Nahtlos“ testen und bei Live-TV-Rucklern fest bei 50 Hz bleiben.'
+        ]
+      },
+      lgwebos: {
+        title: 'LG Smart TV (webOS) — Interne Apps &amp; TruMotion',
+        steps: [
+          'Öffnen Sie <strong>Einstellungen → Bild → Erweiterte Einstellungen → Klarheit → TruMotion</strong>.',
+          'Testen Sie bei ruckelnden Laufschriften (z. B. WELT/ntv) die Einstellung <strong>Aus</strong> oder <strong>Benutzer → Entruckeln (De-Judder): 2–3</strong>.',
+          'Tritt das Ruckeln nur in einer internen webOS-App (z. B. MagentaTV) auf, ist ein externer 50-Hz-fähiger Stick per HDMI oft die stabilere Lösung.'
+        ]
+      },
+      samsung: {
+        title: 'Samsung Smart TV (Tizen) — Picture Clarity &amp; HDMI',
+        steps: [
+          'Öffnen Sie <strong>Einstellungen → Bild → Experteneinstellungen → Einstellungen für Bildschärfe (Picture Clarity)</strong>.',
+          'Schalten Sie „Auto“ auf <strong>Benutzerdefiniert</strong> und reduzieren Sie <strong>Judder-Minderung</strong> schrittweise (Wert 0–3) — hohe Werte erzeugen Artefakte bei Sport.',
+          'Bei externen TV-Boxen: Aktivieren Sie <strong>Eingangssignal erweitern</strong> für den genutzten HDMI-Port.'
+        ]
+      }
+    };
+
+    const select = document.getElementById('hz-device');
+    const output = document.getElementById('hz-output');
+    if (!select || !output) return;
+
+    select.addEventListener('change', () => {
+      const g = GUIDES[select.value] || GUIDES.appletv;
+      output.innerHTML = `<strong class="callout-title">${g.title}</strong><ol>${g.steps
+        .map((s) => `<li>${s}</li>`)
+        .join('')}</ol>`;
+    });
+  })();
+</script>

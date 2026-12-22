@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout
+  title="Impressum & Anbieterkennzeichnung (§ 5 DDG)"
+  description="Gesetzliche Anbieterkennzeichnung gemäß § 5 DDG und redaktionelle Verantwortlichkeit nach § 18 Abs. 2 MStV (Vorab-Entwurf mit Platzhaltern)."
+  canonicalPath="/impressum/"
+  breadcrumbs={[{ label: 'Startseite', href: '/' }, { label: 'Impressum' }]}
+  articleType="WebPage"
+>
+  <header class="page-header" slot="header">
+    <div class="page-header-text">
+      <h1>Impressum</h1>
+      <p class="lead">
+        Pflichtangaben gemäß § 5 Digitale-Dienste-Gesetz (DDG) sowie § 18 Abs. 2 Medienstaatsvertrag (MStV).
+        Alle Betreiberdaten sind bewusst als Platzhalter markiert und müssen vor der Freischaltung durch Ihre realen Angaben ersetzt werden.
+      </p>
+      <ul class="page-meta is-open">
+        <li>Vorab-Entwurf</li>
+        <li>Pflichtangaben vor Livegang ausfüllen</li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="content-section prose">
+    <h2>Angaben gemäß § 5 DDG</h2>
+    <p>
+      <strong>Betreiber / Unternehmen:</strong> <span class="placeholder-mark">{SITE.legal.operatorName}</span><br />
+      <strong>Rechtsform:</strong> <span class="placeholder-mark">{SITE.legal.legalForm}</span><br />
+      <strong>Anschrift:</strong> <span class="placeholder-mark">{SITE.legal.streetAddress}</span>, <span class="placeholder-mark">{SITE.legal.postalCity}</span>
+    </p>
+
+    <h2>Kontakt</h2>
+    <p>
+      <strong>E-Mail:</strong> <span class="placeholder-mark">{SITE.legal.email}</span><br />
+      <strong>Telefon:</strong> <span class="placeholder-mark">{SITE.legal.phone}</span>
+    </p>
+
+    <h2>Registereintrag &amp; Umsatzsteuer-ID (falls einschlägig)</h2>
+    <p>
+      <strong>Registergericht / Nummer:</strong> <span class="placeholder-mark">{SITE.legal.registerEntry}</span><br />
+      <strong>USt-IdNr. gemäß § 27a UStG:</strong> <span class="placeholder-mark">{SITE.legal.vatId}</span>
+    </p>
+
+    <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+    <p>
+      <span class="placeholder-mark">{SITE.legal.mstvResponsible}</span>
+    </p>
+
+    <h2>Redaktioneller Hinweis &amp; Haftung für externe Links</h2>
+    <p>
+      Dieses Angebot informiert unabhängig über legale, in Deutschland lizenzierte IPTV- und Internet-TV-Dienste sowie
+      technische Grundlagen. Es werden keine eigenen TV-Streams angeboten und keine unlizenzierten Dienste vermittelt.
+      Trotz sorgfältiger inhaltlicher Kontrolle übernehmen wir keine Haftung für die Inhalte externer Links; für den Inhalt
+      verlinkter Seiten sind ausschließlich deren Betreiber verantwortlich.
+    </p>
+
+    <h2>Verbraucherstreitbeilegung</h2>
+    <p>
+      Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
+    </p>
+  </section>
+</BaseLayout>

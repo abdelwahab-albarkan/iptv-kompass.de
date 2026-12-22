@@ -1,0 +1,149 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageFigure from '../../components/PageFigure.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import { SITE } from '../../config/site';
+import { buildFaqSchema, GERMAN_IPTV_ENTITIES } from '../../utils/seo';
+
+const faqs = [
+  {
+    question: 'Was ist die günstigste Alternative zum Kabelfernsehen nach dem Nebenkostenprivileg?',
+    answer:
+      'Für ausschließlich öffentlich-rechtliche Sender (ARD, ZDF, Dritte) sind die offiziellen Mediatheken sowie DVB-T2 (ohne Private) mit 0 € laufenden Zusatzkosten am günstigsten. Sollen RTL und ProSieben in HD dabei sein, starten legale Internet-TV-Tarife bei 6,99 €/Monat (HD+ IP, Zattoo Smart HD) bzw. effektiv 8,25 €/Monat über 24 Monate (MagentaTV Smart inkl. RTL+).',
+  },
+  {
+    question: 'Brauche ich eine Antennen- oder Kabeldose für Fernsehen über WLAN?',
+    answer:
+      'Nein. Beim Fernsehen über das Internet (OTT/IPTV) genügt ein WLAN- oder LAN-Signal Ihres Routers — Sie können Ihren Fernseher in jedem Raum frei aufstellen, unabhängig von vorhandenen Wanddosen.',
+  },
+  {
+    question: 'Muss ich trotzdem den Rundfunkbeitrag zahlen, wenn ich Kabel-TV kündige?',
+    answer:
+      'Ja. Der gesetzliche Rundfunkbeitrag (18,36 €/Monat pro Wohnung) ist unabhängig vom gewählten Empfangsweg (Kabel, Satellit, Antenne oder Internet-TV). Er finanziert die öffentlich-rechtlichen Programme, die Sie über ARD/ZDF-Mediatheken ohne Zusatzabo in HD empfangen.',
+  },
+];
+---
+
+<BaseLayout
+  title="Kabelfernsehen Alternativen: Fernsehen ohne Kabelanschluss"
+  description="Kabelfernsehen rechtssicher ersetzen nach dem Nebenkostenprivileg: IPTV, kostenloses Live-TV (ARD/ZDF/Joyn/Zattoo Free), DVB-T2 & Satellit im Check."
+  canonicalPath="/kabel-alternativen/"
+  ogImage="/images/brand/iptv-cable-switch-1536.webp"
+  breadcrumbs={[{ label: 'Startseite', href: '/' }, { label: 'Kabel-Alternativen' }]}
+  articleType="CollectionPage"
+  aboutEntities={[GERMAN_IPTV_ENTITIES.betrkv, GERMAN_IPTV_ENTITIES.iptv, GERMAN_IPTV_ENTITIES.ott]}
+  schemaExtra={[buildFaqSchema(faqs)]}
+>
+  <header class="page-header" slot="header">
+    <div class="page-header-text">
+      <h1>Kabelfernsehen Alternative IPTV: Alle legalen Empfangswege im Überblick</h1>
+      <p class="lead">
+        Durch den Wegfall des Nebenkostenprivilegs (§ 2 Nr. 15 BetrKV) entscheiden Mieterinnen und Mieter selbst, wie sie
+        fernsehen. Hier finden Sie den kompletten Vergleich aller Empfangswege — von 0 € kostenlos bis HD-Komplettpaket.
+      </p>
+      <ul class="page-meta">
+        <li>Stand: {SITE.lastVerifiedDe}</li>
+      </ul>
+    </div>
+    <PageFigure
+      src="/images/brand/iptv-cable-switch.png"
+      alt="Illustration: Antennenkabel an der Wanddose wird durch einen Smart-TV mit Apps ersetzt"
+      caption="Nach dem Wegfall des Nebenkostenprivilegs funktioniert Fernsehen ohne Kabelanschluss flexibel per WLAN, Antenne oder Satellit."
+      priority={true}
+    />
+  </header>
+
+  <section class="content-section">
+    <h2>Die vier Empfangswege im direkten Kosten- und Praxisvergleich</h2>
+    <div class="table-wrap" role="region" aria-label="Vergleichstabelle" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th>Empfangsweg</th>
+            <th>Monatliche Kosten</th>
+            <th>Hardware / Installation</th>
+            <th>Stärken &amp; Grenzen</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Internet-TV / IPTV (OTT)</strong></td>
+            <td class="num">0,00 € (Free) bis 6,99–14,99 € (HD-Komplett)</td>
+            <td>Smart-TV-App oder Stick (ab ~37–85 €), kein Kabel nötig</td>
+            <td>Flexibel in jedem Raum per WLAN/LAN, monatlich kündbar, Cloud-Aufnahme &amp; EU-Nutzung möglich</td>
+          </tr>
+          <tr>
+            <td><strong>Kabel-Einzelvertrag (DVB-C)</strong></td>
+            <td class="num">oft ca. 9–13 €/Monat (+ HD-Private extra)</td>
+            <td>Vorhandene Kabeldose im Wohnzimmer</td>
+            <td>Kein Internet nötig, aber an die Wanddose gebunden und meist teurer als moderne OTT-Tarife</td>
+          </tr>
+          <tr>
+            <td><strong>Antenne (DVB-T2 HD)</strong></td>
+            <td class="num">0 € (ÖR) / ca. 8 €/Monat (freenet TV Private)</td>
+            <td>Zimmer-/Dachantenne + DVB-T2-Tuner/CI+-Modul</td>
+            <td>Unabhängig vom Internet; Empfang je nach Wohnlage und Stockwerk unterschiedlich</td>
+          </tr>
+          <tr>
+            <td><strong>Satellit (DVB-S2)</strong></td>
+            <td class="num">0 € (SD/ÖR-HD) / HD+ optional</td>
+            <td>Sat-Schüssel (oft Genehmigung des Vermieters nötig)</td>
+            <td>Keine laufenden Grundkosten für ÖR/SD, aber auf Balkon/Fassade für Mieter oft nicht erlaubt</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>Kostenloses legales Live-TV im Internet (0 €): Was geht — und was nicht?</h2>
+    <div class="grid-3">
+      <article class="card" data-icon="play-circle-duotone">
+        <h3>ARD &amp; ZDF Mediatheken</h3>
+        <p>Alle öffentlich-rechtlichen Programme (Das Erste, ZDF, 3sat, arte, KiKA, Dritte) dauerhaft kostenlos in HD — finanziert über den Rundfunkbeitrag.</p>
+      </article>
+      <article class="card" data-icon="film-slate-duotone">
+        <h3>Joyn Free (0 €)</h3>
+        <p>Über 60 Live-TV-Sender kostenlos mit Werbung (inkl. ProSieben, SAT.1, Kabel Eins, ÖR). Keine Sender der RTL-Gruppe enthalten.</p>
+      </article>
+      <article class="card" data-icon="monitor-play-duotone">
+        <h3>Zattoo Free (0 €)</h3>
+        <p>Über 230 Sender in SD mit Werbung, aber ohne RTL &amp; ProSiebenSat.1 und auf max. 30 Stunden/Monat am Smart-TV begrenzt.</p>
+      </article>
+    </div>
+    <div class="callout callout-warning">
+      <strong class="callout-title">Realitäts-Check für RTL &amp; ProSieben in HD</strong>
+      <p>
+        RTL, VOX, ProSieben und SAT.1 in HD gibt es legal nicht dauerhaft kostenlos — der günstigste lizenzierte Einstieg
+        startet bei <strong>6,99 €/Monat</strong> (HD+ IP oder Zattoo Smart HD) bzw. ab 4,99 €/Monat in 1&amp;1-/o2-Kombis.
+        <a href="/vergleich/iptv-anbieter/">Alle legalen HD-Tarife vergleichen</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>Nächste Schritte für Kabel-Umsteiger</h2>
+    <div class="grid-2">
+      <article class="card">
+        <h3>Nebenkostenprivileg: Abrechnung prüfen &amp; Kabel-TV kündigen</h3>
+        <p>
+          Prüfen Sie Ihre Nebenkostenabrechnung 2025/2026 auf unzulässige Kabelgebühren oder Sperrfilter-Kosten und
+          erstellen Sie eine lokale Kündigungsvorlage in Textform.
+        </p>
+        <span class="badge">Leitfaden + Generator</span>
+        <a href="/kabel-alternativen/nebenkostenprivileg-wechsel/" class="card-link">Zum Nebenkosten-Check &amp; Generator</a>
+      </article>
+      <article class="card">
+        <h3>Alten Fernseher fit für Internet-TV machen</h3>
+        <p>
+          Kein neuer Smart-TV nötig: So rüsten Sie ältere HDMI-Fernseher günstig nach — auf Wunsch mit klassischer
+          Fernbedienung samt 0–9 Zifferntasten.
+        </p>
+        <span class="badge">Hardware-Hilfe</span>
+        <a href="/geraete-apps/alter-fernseher-internet/" class="card-link">Zur Alt-TV-Anleitung</a>
+      </article>
+    </div>
+  </section>
+
+  <FaqSection items={faqs} />
+</BaseLayout>

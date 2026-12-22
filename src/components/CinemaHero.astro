@@ -1,0 +1,127 @@
+---
+import { heroItems, platforms } from '../utils/catalog';
+
+const slides = heroItems.map((item) => ({
+  ...item,
+  caption: `${item.mediaType === 'tv' ? 'Serie' : 'Film'}, ${item.year}, bei ${platforms(item.deProviders).join(' und ')}`,
+}));
+const [first, ...rest] = slides;
+---
+
+{/* The first picture is plain HTML; the others wait in a template until the page has loaded */}
+<section class="hero" data-hero>
+  <div class="hero-screen">
+    <img
+      class="hero-slide is-active"
+      src={first.image}
+      srcset={`${first.imageSmall} 960w, ${first.image} 1920w`}
+      sizes="(min-width: 900px) 82vw, 100vw"
+      width="1920"
+      height="1080"
+      alt={`Szenenbild aus ${first.title}`}
+      fetchpriority="high"
+      decoding="async"
+    />
+    <template>
+      {rest.map((item) => (
+        <img
+          class="hero-slide"
+          data-src={item.image}
+          data-srcset={`${item.imageSmall} 960w, ${item.image} 1920w`}
+          sizes="(min-width: 900px) 82vw, 100vw"
+          width="1920"
+          height="1080"
+          alt={`Szenenbild aus ${item.title}`}
+          decoding="async"
+        />
+      ))}
+    </template>
+  </div>
+
+  <div class="container hero-inner">
+    <slot />
+  </div>
+
+  <div class="container hero-bar">
+    <p class="hero-now">
+      <strong data-hero-title>{first.title}</strong>
+      <span data-hero-caption>{first.caption}</span>
+    </p>
+    <div class="hero-controls" role="group" aria-label="Szenenbilder">
+      {slides.map((item, index) => (
+        <button
+          type="button"
+          class="hero-cue"
+          data-title={item.title}
+          data-caption={item.caption}
+          aria-label={`Szenenbild ${index + 1}: ${item.title}`}
+          aria-current={index === 0 ? 'true' : undefined}
+        ><i></i></button>
+      ))}
+      <button type="button" class="round-btn motion-toggle" data-hero-pause aria-pressed="false" aria-label="Bildwechsel anhalten"></button>
+    </div>
+  </div>
+</section>
+
+<script>
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const screen = hero?.querySelector('.hero-screen');
+
+  if (hero && screen) {
+    const cues = [...hero.querySelectorAll<HTMLButtonElement>('.hero-cue')];
+    const pauseBtn = hero.querySelector<HTMLButtonElement>('[data-hero-pause]')!;
+    const title = hero.querySelector('[data-hero-title]')!;
+    const caption = hero.querySelector('[data-hero-caption]')!;
+    let slides = [...screen.querySelectorAll<HTMLImageElement>('.hero-slide')];
+    let current = 0;
+
+    const hydrateSlide = (img: HTMLImageElement | undefined) => {
+      if (!img || img.getAttribute('src')) return;
+      const ds = img.dataset.src;
+      const dss = img.dataset.srcset;
+      if (dss) img.setAttribute('srcset', dss);
+      if (ds) img.setAttribute('src', ds);
+    };
+
+    const show = async (index: number) => {
+      const next = slides[index];
+      if (!next || index === current) return;
+      hydrateSlide(next);
+      // Never fade to a half-loaded picture
+      await next.decode().catch(() => {});
+      const previous = slides[current];
+      current = index;
+      slides.forEach((slide) => slide.classList.remove('is-leaving'));
+      previous.classList.replace('is-active', 'is-leaving');
+      next.classList.add('is-active');
+      cues.forEach((cue, i) => (i === index ? cue.setAttribute('aria-current', 'true') : cue.removeAttribute('aria-current')));
+      title.textContent = cues[index].dataset.title ?? '';
+      caption.textContent = cues[index].dataset.caption ?? '';
+      // Pre-warm only the single upcoming slide
+      hydrateSlide(slides[(index + 1) % slides.length]);
+    };
+
+    const start = () => {
+      const template = screen.querySelector('template');
+      if (template) screen.append(template.content);
+      slides = [...screen.querySelectorAll<HTMLImageElement>('.hero-slide')];
+      hero.classList.add('is-running');
+    };
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, { once: true });
+
+    // The progress line is the clock: when it has filled, the next picture follows
+    hero.addEventListener('animationend', (event) => {
+      if (event.animationName === 'cue') show((current + 1) % slides.length);
+    });
+    cues.forEach((cue, index) => cue.addEventListener('click', () => show(index)));
+
+    pauseBtn.addEventListener('click', () => {
+      const paused = hero.classList.toggle('is-paused');
+      pauseBtn.setAttribute('aria-pressed', String(paused));
+      pauseBtn.setAttribute('aria-label', paused ? 'Bildwechsel fortsetzen' : 'Bildwechsel anhalten');
+    });
+
+    new IntersectionObserver(([entry]) => hero.classList.toggle('is-offscreen', !entry.isIntersecting)).observe(hero);
+  }
+</script>
