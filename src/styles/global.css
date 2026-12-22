@@ -2725,7 +2725,8 @@ h3.block-title {
   .site-header,
   .staging-banner,
   .site-footer,
-  .toc {
+  .toc,
+  .wa-fab {
     display: none;
   }
 
@@ -2740,4 +2741,64 @@ h3.block-title {
 
 .nowrap {
   white-space: nowrap;
+}
+
+/* ---------- Floating WhatsApp Button ---------- */
+.wa-fab {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 54px;
+  padding: 0 1.25rem;
+  border: 1px solid rgb(0 0 0 / 0.25);
+  border-radius: 999px;
+  background: #25d366;
+  color: #000;
+  font-size: 0.95rem;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 10px 28px rgb(0 0 0 / 0.45);
+  transition: transform 160ms var(--ease-out), background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.wa-fab:hover {
+  background: #2ee673;
+  color: #000;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgb(37 211 102 / 0.35);
+}
+
+.wa-fab:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.wa-fab-icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+@media (max-width: 640px) {
+  .wa-fab {
+    right: 1rem;
+    bottom: 1rem;
+    width: 56px;
+    height: 56px;
+    padding: 0;
+  }
+
+  .wa-fab-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
