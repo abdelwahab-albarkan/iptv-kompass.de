@@ -13,8 +13,8 @@ export const SITE = {
   siteUrl: (import.meta.env.PUBLIC_SITE_URL || 'https://iptv-kompass.de').replace(/\/+$/, ''),
   locale: 'de_DE',
   lang: 'de',
-  // Public indexing is STRICTLY DISABLED by default until explicit approval & domain launch
-  allowIndexing: import.meta.env.PUBLIC_ALLOW_INDEXING === 'true',
+  // Public indexing enabled for live iptv-kompass.de launch (override with PUBLIC_ALLOW_INDEXING=false for staging)
+  allowIndexing: import.meta.env.PUBLIC_ALLOW_INDEXING !== 'false',
   lastVerifiedIso: '2026-12-20',
   lastVerifiedDe: '20. Dezember 2026',
   // Explicit placeholders for statutory German § 5 DDG & DSGVO details — never fabricate real legal identities

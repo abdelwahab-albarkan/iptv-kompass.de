@@ -23,6 +23,9 @@ function walkHtml(dir) {
 const errors = [];
 const warnings = [];
 const htmlFiles = walkHtml(distDir);
+const allowIndexing = fs.existsSync(path.resolve('.env'))
+  ? !/PUBLIC_ALLOW_INDEXING\s*=\s*false/i.test(fs.readFileSync(path.resolve('.env'), 'utf8'))
+  : process.env.PUBLIC_ALLOW_INDEXING !== 'false';
 
 console.log(`Auditing ${htmlFiles.length} built HTML pages in dist/...`);
 
@@ -69,9 +72,10 @@ for (const file of htmlFiles) {
     errors.push(`${route}: Missing lang="de" on <html>`);
   }
 
-  // 2. Strict noindex safeguard (public indexing must remain disabled by default)
-  if (!/<meta[^>]*name="robots"[^>]*content="noindex,\s*nofollow"/i.test(html)) {
-    errors.push(`${route}: Missing strict noindex, nofollow robots meta tag`);
+  // 2. Robots meta directive check (index, follow when live; noindex, nofollow when staging)
+  const expectedRobots = allowIndexing ? /<meta[^>]*name="robots"[^>]*content="index,\s*follow"/i : /<meta[^>]*name="robots"[^>]*content="noindex,\s*nofollow"/i;
+  if (!expectedRobots.test(html)) {
+    errors.push(`${route}: Missing expected robots meta tag (${allowIndexing ? 'index, follow' : 'noindex, nofollow'})`);
   }
 
   // 3. hreflang="de-DE" & x-default
@@ -269,14 +273,18 @@ for (const [route, callers] of incomingLinks.entries()) {
   }
 }
 
-// 14. robots.txt verification (must disallow crawling by default)
+// 14. robots.txt verification
 const robotsPath = path.join(distDir, 'robots.txt');
 if (!fs.existsSync(robotsPath)) {
   errors.push('Missing dist/robots.txt');
 } else {
   const robots = fs.readFileSync(robotsPath, 'utf8');
-  if (!/Disallow:\s*\//i.test(robots)) {
-    errors.push('dist/robots.txt does not contain Disallow: / (public indexing must stay disabled)');
+  if (allowIndexing) {
+    if (!/Allow:\s*\//i.test(robots) || !/Sitemap:\s*https:\/\/iptv-kompass\.de\/sitemap_index\.xml/i.test(robots)) {
+      errors.push('dist/robots.txt missing Allow: / or Sitemap directive in live indexing mode');
+    }
+  } else if (!/Disallow:\s*\//i.test(robots)) {
+    errors.push('dist/robots.txt does not contain Disallow: / (staging mode)');
   }
 }
 
